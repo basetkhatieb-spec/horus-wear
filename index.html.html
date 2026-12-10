@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HORUS WEAR | المتجر الرسمي للملابس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f7f8;
+    --surface-2: #eeeeef;
+    --text: #0a0a0c;
+    --muted: #52525b;
+    --border: rgba(10, 10, 12, 0.14);
+    --border-strong: rgba(10, 10, 12, 0.36);
+    --gold: #c69c2b;
+    --gold-soft: rgba(198, 156, 43, 0.14);
+    --btn-bg: #0a0a0c;
+    --btn-text: #ffffff;
+    --overlay: rgba(10, 10, 12, 0.58);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    --font-ar: "Cairo", system-ui, -apple-system, sans-serif;
+    --font-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #09090b;
+    --surface: #121216;
+    --surface-2: #1a1a20;
+    --text: #f5f5f7;
+    --muted: #a1a1aa;
+    --border: rgba(245, 245, 247, 0.15);
+    --border-strong: rgba(245, 245, 247, 0.42);
+    --gold: #dfb43c;
+    --gold-soft: rgba(223, 180, 60, 0.16);
+    --btn-bg: #f5f5f7;
+    --btn-text: #09090b;
+    --overlay: rgba(0, 0, 0, 0.75);
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ar);
+    line-height: 1.65;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-en);
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-logo-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--gold);
+    background: #09090b;
+  }
+
+  .brand-title-wrap {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .icon-btn {
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface);
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+
+  .icon-btn.primary {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
+  }
+
+  .cart-badge {
+    background: var(--gold);
+    color: #09090b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  /* Filter & Search Bar */
+  .filter-bar-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 18px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .search-input {
+    flex: 1;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    border-radius: 2px;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .filter-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-inline-end: 4px;
+  }
+
+  .chip-btn {
+    padding: 6px 13px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+
+  .chip-btn:hover {
+    border-color: var(--border-strong);
+  }
+
+  .chip-btn.active {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
+  }
+
+  .feed-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Single Column Vertical Product Feed */
+  .products-feed {
+    max-width: 780px;
+    margin: 16px auto 48px;
+    padding: 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .product-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .product-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+
+  .product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    inset-inline-start: 12px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .product-edit-btn {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .product-edit-btn:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+  }
+
+  .product-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .product-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .product-cat {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .product-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+
+  .product-price {
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .product-desc {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .swatches-row, .sizes-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .color-chip.selected {
+    border-color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--text);
+  }
+
+  .color-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.5);
+  }
+
+  .size-btn {
+    min-width: 44px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .size-btn.selected {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
+  }
+
+  .product-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  .add-btn {
+    flex: 1;
+    height: 44px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    transition: opacity 0.15s ease;
+  }
+
+  .add-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* Drawer & Modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    z-index: 60;
+    display: none;
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+
+  html[dir="rtl"] .backdrop.drawer-backdrop {
+    justify-content: flex-start;
+  }
+
+  .backdrop.open {
+    display: flex;
+  }
+
+  .backdrop.modal-backdrop {
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .drawer-panel {
+    width: min(420px, 92vw);
+    background: var(--bg);
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+    border-inline-end: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  html[dir="ltr"] .drawer-panel {
+    border-inline-end: none;
+    border-inline-start: 1px solid var(--border);
+  }
+
+  .modal-panel {
+    width: min(640px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-title {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .close-x {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .drawer-section-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .drawer-link-btn {
+    text-align: start;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drawer-link-btn:hover {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+
+  /* Form controls */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 13px;
+    border-radius: 2px;
+  }
+
+  .form-textarea {
+    min-height: 70px;
+    resize: vertical;
+  }
+
+  /* Cart Items */
+  .cart-item {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cart-item-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .cart-item-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .qty-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 2px solid var(--text);
+    background: var(--bg);
+    padding: 36px 18px 28px;
+  }
+
+  .footer-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .newsletter-box {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    font-size: 13px;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-col button.link-item {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: start;
+  }
+
+  .footer-col button.link-item:hover, .footer-col a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  .payment-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .payment-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 100;
+    display: none;
+    box-shadow: var(--shadow);
+  }
+
+  .toast.show {
+    display: block;
+  }
+
+  @media (max-width: 720px) {
+    .footer-cols {
+      grid-template-columns: 1fr;
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .brand-sub {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">☰ <span data-i18n="menu">القائمة</span></button>
+      <a href="#top" class="brand-link" id="top">
+        <img id="headerLogo" class="brand-logo-img" alt="HORUS WEAR" />
+        <div class="brand-title-wrap">
+          <span class="brand-name">HORUS WEAR</span>
+          <span class="brand-sub" data-i18n="officialStore">المتجر الرسمي للملابس</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="header-right">
+      <button class="icon-btn" id="themeBtn" title="Toggle Theme">🌓 <span id="themeLabel">أسود</span></button>
+      <button class="icon-btn" id="langBtn" title="Switch Language">🌐 <span id="langLabel">EN</span></button>
+      <button class="icon-btn primary" id="studioBtn">＋ <span data-i18n="addProduct">إضافة منتج</span></button>
+      <button class="icon-btn" id="cartBtn">🛍️ <span data-i18n="bag">السلة</span> <span class="cart-badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar-wrap">
+  <div class="search-row">
+    <input type="search" class="search-input" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن منتج، كوليكشن، أو مقاس..." />
+    <button class="icon-btn" id="resetFiltersBtn" data-i18n="resetFilters">إعادة ضبط</button>
+  </div>
+  <div class="filter-row" id="categoryFilters">
+    <span class="filter-label" data-i18n="departments">الأقسام:</span>
+  </div>
+  <div class="filter-row" id="collectionFilters">
+    <span class="filter-label" data-i18n="collections">الكوليكشن:</span>
+  </div>
+  <div class="feed-meta">
+    <span id="productsCountLabel"></span>
+    <span data-i18n="verticalFeedHint">تصفح عمودي — انزل لأسفل لاستعراض جميع المنتجات</span>
+  </div>
+</div>
+
+<main class="products-feed" id="productsFeed"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="newsletter-box">
+      <h3 style="font-size:16px;font-weight:800;" data-i18n="newsletterTitle">انضم إلى نشرة HORUS WEAR البريدية</h3>
+      <p style="font-size:13px;color:var(--muted);" data-i18n="newsletterDesc">كن أول من يعلم بإطلاق الكوليكشن الجديد والعروض الحصرية في مصر.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" required data-i18n-placeholder="emailPlaceholder" placeholder="أدخل بريدك الإلكتروني..." />
+        <button type="submit" class="icon-btn primary" style="padding:0 20px;height:40px;" data-i18n="subscribe">اشتراك</button>
+      </form>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4 data-i18n="departments">الأقسام</h4>
+        <ul>
+          <li><button class="link-item" onclick="setCategory('WOMEN')" data-i18n="catWomen">تشكيلة الحريمي</button></li>
+          <li><button class="link-item" onclick="setCategory('MEN')" data-i18n="catMen">تشكيلة الرجالي</button></li>
+          <li><button class="link-item" onclick="setCategory('KIDS')" data-i18n="catKids">تشكيلة الأطفال</button></li>
+          <li><button class="link-item" onclick="setCollection('GOLD')" data-i18n="colGold">الإصدار الذهبي</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="customerService">خدمة العملاء</h4>
+        <ul>
+          <li><button class="link-item" onclick="openInfoModal('sizeGuide')" data-i18n="sizeGuide">دليل المقاسات (Size Guide)</button></li>
+          <li><button class="link-item" onclick="openInfoModal('shipping')" data-i18n="shippingEgypt">الشحن والتوصيل في مصر</button></li>
+          <li><button class="link-item" onclick="openInfoModal('returns')" data-i18n="returnsPolicy">سياسة الاستبدال والاسترجاع</button></li>
+          <li><button class="link-item" onclick="openInfoModal('branches')" data-i18n="branches">فروعنا</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="aboutHorus">عن HORUS WEAR</h4>
+        <ul>
+          <li><button class="link-item" onclick="openInfoModal('story')" data-i18n="ourStory">قصتنا وهويتنا</button></li>
+          <li><button class="link-item" onclick="openInfoModal('cotton')" data-i18n="egyptianCotton">الاستدامة والقطن المصري</button></li>
+          <li><button class="link-item" onclick="openInfoModal('terms')" data-i18n="terms">الشروط والأحكام</button></li>
+          <li><button class="link-item" onclick="openInfoModal('privacy')" data-i18n="privacy">سياسة الخصوصية</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-section-title" data-i18n="paymentMethods">وسائل الدفع المتاحة</div>
+      <div class="payment-grid">
+        <span class="payment-pill" data-i18n="cod">الدفع عند الاستلام</span>
+        <span class="payment-pill">VISA / MasterCard</span>
+        <span class="payment-pill">Vodafone Cash</span>
+        <span class="payment-pill">InstaPay</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span data-i18n="copyright">© 2026 HORUS WEAR جميع الحقوق محفوظة.</span>
+      <div style="display:flex;gap:14px;font-weight:700;">
+        <a href="https://facebook.com" target="_blank" rel="noreferrer">FACEBOOK</a>
+        <a href="https://instagram.com" target="_blank" rel="noreferrer">INSTAGRAM</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Navigation Drawer -->
+<div class="backdrop drawer-backdrop" id="menuDrawer">
+  <div class="drawer-panel">
+    <div class="panel-head">
+      <span class="panel-title">HORUS WEAR</span>
+      <button class="close-x" onclick="closeBackdrop('menuDrawer')">✕</button>
+    </div>
+
+    <div>
+      <div class="drawer-section-title" data-i18n="mainDepartments">الأقسام الرئيسية</div>
+      <div class="drawer-list" id="drawerCategories"></div>
+    </div>
+
+    <div>
+      <div class="drawer-section-title" data-i18n="collections">الكوليكشن</div>
+      <div class="drawer-list" id="drawerCollections"></div>
+    </div>
+
+    <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;font-size:13px;">
+      <button class="drawer-link-btn" onclick="closeBackdrop('menuDrawer');openInfoModal('sizeGuide');">🏷️ <span data-i18n="certifiedSizeGuide">دليل المقاسات المعتمد</span></button>
+      <div style="padding:6px 10px;color:var(--muted);font-weight:700;" data-i18n="customerHotline">خدمة العملاء: 19840 (مصر)</div>
+    </div>
+  </div>
+</div>
+
+<!-- Shopping Bag Drawer -->
+<div class="backdrop drawer-backdrop" id="cartDrawer">
+  <div class="drawer-panel">
+    <div class="panel-head">
+      <span class="panel-title" data-i18n="shoppingBag">سلة التسوق</span>
+      <button class="close-x" onclick="closeBackdrop('cartDrawer')">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" style="display:flex;flex-direction:column;gap:10px;flex:1;"></div>
+
+    <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;">
+        <span data-i18n="total">الإجمالي</span>
+        <span id="cartTotal">0 EGP</span>
+      </div>
+      <button class="add-btn" id="checkoutToggleBtn" onclick="toggleCheckoutForm()" data-i18n="checkout">إتمام الطلب</button>
+
+      <form id="checkoutForm" style="display:none;flex-direction:column;gap:10px;background:var(--surface);padding:12px;border:1px solid var(--border);">
+        <input type="text" class="form-input" id="custName" required data-i18n-placeholder="fullName" placeholder="الاسم بالكامل" />
+        <input type="tel" class="form-input" id="custPhone" required data-i18n-placeholder="phoneEg" placeholder="رقم الهاتف (مثال: 010xxxxxxxx)" />
+        <input type="text" class="form-input" id="custAddress" required data-i18n-placeholder="addressEg" placeholder="المحافظة / العنوان بالتفصيل" />
+        <select class="form-select" id="custPayment">
+          <option value="COD" data-i18n="cod">الدفع عند الاستلام</option>
+          <option value="VISA / MasterCard">VISA / MasterCard</option>
+          <option value="Vodafone Cash">Vodafone Cash</option>
+          <option value="InstaPay">InstaPay</option>
+        </select>
+        <button type="submit" class="add-btn" data-i18n="confirmOrder">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Product Modal -->
+<div class="backdrop modal-backdrop" id="productModal">
+  <div class="modal-panel">
+    <div class="panel-head">
+      <span class="panel-title" id="productModalTitle">إضافة منتج جديد</span>
+      <button class="close-x" onclick="closeBackdrop('productModal')">✕</button>
+    </div>
+
+    <form id="productForm" class="form-grid">
+      <input type="hidden" id="editProductId" />
+
+      <div class="form-group">
+        <label data-i18n="nameAr">اسم المنتج (عربي)</label>
+        <input type="text" class="form-input" id="pNameAr" required placeholder="مثال: هودي حورس الذهبي" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="nameEn">Product Name (English)</label>
+        <input type="text" class="form-input" id="pNameEn" required placeholder="e.g. Horus Gold Hoodie" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="deptLabel">القسم</label>
+        <select class="form-select" id="pCategory">
+          <option value="MEN">رجالي (MEN)</option>
+          <option value="WOMEN">حريمي (WOMEN)</option>
+          <option value="KIDS">أطفالي (KIDS)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="colLabel">الكوليكشن</label>
+        <select class="form-select" id="pCollection">
+          <option value="NEW_2026">وصل حديثاً 2026</option>
+          <option value="GOLD">الإصدار الذهبي (Gold Edition)</option>
+          <option value="ESSENTIALS">أساسيات يومية (Essentials)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="priceLabel">السعر (EGP)</label>
+        <input type="number" class="form-input" id="pPrice" min="1" required placeholder="1450" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="sizesLabel">المقاسات (مفصولة بفاصلة)</label>
+        <input type="text" class="form-input" id="pSizes" value="S, M, L, XL, XXL" required />
+      </div>
+
+      <div class="form-group full">
+        <label data-i18n="colorsLabel">الألوان (الاسم:كود اللون مفصولة بفاصلة)</label>
+        <input type="text" class="form-input" id="pColors" value="أسود:#111111, ذهبي:#c69c2b, أبيض:#f5f5f5" required />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="imgUrlLabel">رابط صورة المنتج</label>
+        <input type="text" class="form-input" id="pImageUrl" placeholder="https://... أو ارفع صورة" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="uploadImgLabel">أو ارفع صورة من جهازك</label>
+        <input type="file" class="form-input" id="pImageFile" accept="image/*" />
+      </div>
+
+      <div class="form-group full">
+        <label data-i18n="descAr">الوصف (عربي)</label>
+        <textarea class="form-textarea" id="pDescAr" required placeholder="خامة قطن مصري فاخر بقصّة عصرية..."></textarea>
+      </div>
+
+      <div class="form-group full">
+        <label data-i18n="descEn">Description (English)</label>
+        <textarea class="form-textarea" id="pDescEn" required placeholder="Premium Egyptian cotton with modern cut..."></textarea>
+      </div>
+
+      <div class="form-group full" style="flex-direction:row;justify-content:space-between;gap:10px;padding-top:6px;">
+        <button type="button" class="icon-btn" id="deleteProductBtn" style="display:none;color:#b91c1c;border-color:#b91c1c;" onclick="deleteCurrentEditingProduct()" data-i18n="deleteProduct">حذف المنتج</button>
+        <div style="display:flex;gap:10px;margin-inline-start:auto;">
+          <button type="button" class="icon-btn" onclick="closeBackdrop('productModal')" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="icon-btn primary" data-i18n="saveProduct">حفظ المنتج</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Info Modal -->
+<div class="backdrop modal-backdrop" id="infoModal">
+  <div class="modal-panel">
+    <div class="panel-head">
+      <span class="panel-title" id="infoModalTitle"></span>
+      <button class="close-x" onclick="closeBackdrop('infoModal')">✕</button>
+    </div>
+    <div id="infoModalBody" style="font-size:14px;color:var(--muted);line-height:1.8;"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function createHorusLogoDataUrl() {
+    const c = document.createElement("canvas");
+    c.width = 240;
+    c.height = 240;
+    const ctx = c.getContext("2d");
+
+    ctx.fillStyle = "#09090b";
+    ctx.beginPath();
+    ctx.arc(120, 120, 118, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(120, 120, 108, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(120, 120, 88, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "#dfb43c";
+    for (let i = 0; i < 24; i++) {
+      const a = (i * Math.PI * 2) / 24;
+      const x1 = 120 + Math.cos(a) * 92;
+      const y1 = 120 + Math.sin(a) * 92;
+      const x2 = 120 + Math.cos(a) * 104;
+      const y2 = 120 + Math.sin(a) * 104;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.lineWidth = i % 3 === 0 ? 3 : 1.5;
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = "#dfb43c";
+    ctx.fillStyle = "#dfb43c";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(64, 112);
+    ctx.quadraticCurveTo(120, 72, 174, 108);
+    ctx.quadraticCurveTo(125, 134, 64, 112);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(120, 106, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(116, 120);
+    ctx.lineTo(116, 152);
+    ctx.quadraticCurveTo(116, 166, 100, 166);
+    ctx.stroke();
+
+    ctx.font = "800 18px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("HORUS", 120, 192);
+    ctx.font = "600 10px sans-serif";
+    ctx.fillText("WEAR", 120, 207);
+
+    return c.toDataURL("image/png");
+  }
+
+  function createGarmentImageDataUrl(titleText, bgHex, accentHex) {
+    const c = document.createElement("canvas");
+    c.width = 800;
+    c.height = 600;
+    const ctx = c.getContext("2d");
+
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, 800, 600);
+
+    ctx.strokeStyle = accentHex;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(28, 28, 744, 544);
+
+    ctx.fillStyle = accentHex;
+    ctx.globalAlpha = 0.16;
+    ctx.beginPath();
+    ctx.moveTo(310, 145);
+    ctx.lineTo(490, 145);
+    ctx.lineTo(565, 225);
+    ctx.lineTo(520, 275);
+    ctx.lineTo(485, 235);
+    ctx.lineTo(485, 455);
+    ctx.lineTo(315, 455);
+    ctx.lineTo(315, 235);
+    ctx.lineTo(280, 275);
+    ctx.lineTo(235, 225);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = accentHex;
+    ctx.font = "800 22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("HORUS WEAR", 400, 92);
+
+    ctx.fillStyle = bgHex === "#111114" ? "#f5f5f7" : "#111114";
+    ctx.font = "700 28px sans-serif";
+    ctx.fillText(titleText, 400, 520);
+
+    return c.toDataURL("image/png");
+  }
+
+  const HORUS_LOGO = createHorusLogoDataUrl();
+  document.getElementById("headerLogo").src = HORUS_LOGO;
+
+  const DEFAULT_PRODUCTS = [
+    {
+      id: "hw-1",
+      nameAr: "هودي حورس الذهبي الثقيل",
+      nameEn: "Horus Gold Heavyweight Hoodie",
+      category: "MEN",
+      collection: "GOLD",
+      price: 1650,
+      sizes: ["S", "M", "L", "XL", "XXL"],
+      colors: [
+        { name: "أسود / Black", hex: "#111111" },
+        { name: "ذهبي / Gold", hex: "#c69c2b" }
+      ],
+      image: createGarmentImageDataUrl("HORUS GOLD HOODIE", "#111114", "#dfb43c"),
+      descAr: "قطن مصري 100% بوزن ثقيل 450 GSM مع تطريز عين حورس الذهبية وقصّة مريحة.",
+      descEn: "100% heavy 450 GSM Egyptian cotton with gold Horus embroidery and relaxed fit."
+    },
+    {
+      id: "hw-2",
+      nameAr: "تيشيرت أوفرسايز أساسيات 2026",
+      nameEn: "2026 Essentials Oversized Tee",
+      category: "MEN",
+      collection: "ESSENTIALS",
+      price: 790,
+      sizes: ["S", "M", "L", "XL"],
+      colors: [
+        { name: "أبيض / White", hex: "#f4f4f6" },
+        { name: "أسود / Black", hex: "#121214" },
+        { name: "رمادي / Grey", hex: "#71717a" }
+      ],
+      image: createGarmentImageDataUrl("ESSENTIALS OVERSIZED TEE", "#f4f4f6", "#18181b"),
+      descAr: "تيشيرت يومي ناعم الملمس مصمم للاستخدام اليومي والمناخ المصري.",
+      descEn: "Soft-touch daily tee tailored for everyday wear and effortless layering."
+    },
+    {
+      id: "hw-3",
+      nameAr: "معطف سهرة عصري حريمي",
+      nameEn: "Modern Evening Tailored Coat",
+      category: "WOMEN",
+      collection: "NEW_2026",
+      price: 2450,
+      sizes: ["S", "M", "L"],
+      colors: [
+        { name: "أسود / Black", hex: "#0f0f12" },
+        { name: "بيج / Sand", hex: "#d6c7b2" }
+      ],
+      image: createGarmentImageDataUrl("WOMEN TAILORED COAT", "#ece8e1", "#18181b"),
+      descAr: "تصميم أنيق بخطوط حادة وخامة ناعمة تناسب الإطلالات المسائية والرسمية.",
+      descEn: "Sharp architectural tailoring with a smooth drape for evening and modern edits."
+    },
+    {
+      id: "hw-4",
+      nameAr: "طقم أطفالي كاجوال قطني",
+      nameEn: "Kids Cotton Casual Set",
+      category: "KIDS",
+      collection: "NEW_2026",
+      price: 920,
+      sizes: ["6Y", "8Y", "10Y", "12Y"],
+      colors: [
+        { name: "ذهبي / Gold", hex: "#c69c2b" },
+        { name: "أبيض / White", hex: "#f5f5f5" }
+      ],
+      image: createGarmentImageDataUrl("KIDS CASUAL SET", "#18181b", "#dfb43c"),
+      descAr: "مريح وعملي للأطفال مع قطن طبيعي يسمح بالتهوية طوال اليوم.",
+      descEn: "Breathable natural cotton set built for active kids and everyday movement."
+    }
+  ];
+
+  const I18N = {
+    ar: {
+      officialStore: "المتجر الرسمي للملابس",
+      menu: "القائمة",
+      addProduct: "إضافة منتج",
+      bag: "السلة",
+      departments: "الأقسام",
+      collections: "الكوليكشن",
+      searchPlaceholder: "ابحث عن منتج، كوليكشن، أو مقاس...",
+      resetFilters: "إعادة ضبط",
+      verticalFeedHint: "تصفح عمودي — انزل لأسفل لاستعراض جميع المنتجات",
+      all: "جميع المنتجات (ALL)",
+      catWomen: "حريمي (WOMEN)",
+      catMen: "رجالي (MEN)",
+      catKids: "أطفالي (KIDS)",
+      colNew2026: "وصل حديثاً 2026",
+      colGold: "الإصدار الذهبي (Gold Edition)",
+      colEssentials: "أساسيات يومية (Essentials)",
+      colorLabel: "اللون",
+      sizeLabel: "المقاس",
+      addToBag: "إضافة إلى السلة",
+      editProduct: "تعديل المنتج",
+      deleteProduct: "حذف المنتج",
+      saveProduct: "حفظ المنتج",
+      cancel: "إلغاء",
+      shoppingBag: "سلة التسوق",
+      emptyBag: "السلة فارغة حالياً.",
+      total: "الإجمالي",
+      checkout: "إتمام الطلب",
+      fullName: "الاسم بالكامل",
+      phoneEg: "رقم الهاتف (مثال: 010xxxxxxxx)",
+      addressEg: "المحافظة / العنوان بالتفصيل",
+      confirmOrder: "تأكيد الطلب",
+      newsletterTitle: "انضم إلى نشرة HORUS WEAR البريدية",
+      newsletterDesc: "كن أول من يعلم بإطلاق الكوليكشن الجديد والعروض الحصرية في مصر.",
+      emailPlaceholder: "أدخل بريدك الإلكتروني...",
+      subscribe: "اشتراك",
+      customerService: "خدمة العملاء",
+      sizeGuide: "دليل المقاسات (Size Guide)",
+      shippingEgypt: "الشحن والتوصيل في مصر",
+      returnsPolicy: "سياسة الاستبدال والاسترجاع",
+      branches: "فروعنا",
+      aboutHorus: "عن HORUS WEAR",
+      ourStory: "قصتنا وهويتنا",
+      egyptianCotton: "الاستدامة والقطن المصري",
+      terms: "الشروط والأحكام",
+      privacy: "سياسة الخصوصية",
+      paymentMethods: "وسائل الدفع المتاحة",
+      cod: "الدفع عند الاستلام",
+      copyright: "© 2026 HORUS WEAR جميع الحقوق محفوظة.",
+      mainDepartments: "الأقسام الرئيسية",
+      certifiedSizeGuide: "دليل المقاسات المعتمد",
+      customerHotline: "خدمة العملاء: 19840 (مصر)",
+      nameAr: "اسم المنتج (عربي)",
+      nameEn: "Product Name (English)",
+      deptLabel: "القسم",
+      colLabel: "الكوليكشن",
+      priceLabel: "السعر (EGP)",
+      sizesLabel: "المقاسات (مفصولة بفاصلة)",
+      colorsLabel: "الألوان (الاسم:كود اللون مفصولة بفاصلة)",
+      imgUrlLabel: "رابط صورة المنتج",
+      uploadImgLabel: "أو ارفع صورة من جهازك",
+      descAr: "الوصف (عربي)",
+      descEn: "Description (English)",
+      addNewModalTitle: "إضافة منتج جديد",
+      editModalTitle: "تعديل المنتج",
+      showingCount: (n) => `عرض ${n} منتج`
+    },
+    en: {
+      officialStore: "OFFICIAL APPAREL STORE",
+      menu: "Menu",
+      addProduct: "Add Product",
+      bag: "Bag",
+      departments: "Departments",
+      collections: "Collections",
+      searchPlaceholder: "Search product, collection, or size...",
+      resetFilters: "Reset",
+      verticalFeedHint: "Vertical feed — scroll down to browse all items",
+      all: "ALL PRODUCTS",
+      catWomen: "WOMEN",
+      catMen: "MEN",
+      catKids: "KIDS",
+      colNew2026: "NEW IN 2026",
+      colGold: "GOLD EDITION",
+      colEssentials: "ESSENTIALS",
+      colorLabel: "Color",
+      sizeLabel: "Size",
+      addToBag: "ADD TO BAG",
+      editProduct: "Edit Product",
+      deleteProduct: "Delete Product",
+      saveProduct: "Save Product",
+      cancel: "Cancel",
+      shoppingBag: "Shopping Bag",
+      emptyBag: "Your bag is currently empty.",
+      total: "Total",
+      checkout: "Checkout",
+      fullName: "Full Name",
+      phoneEg: "Phone Number (e.g. 010xxxxxxxx)",
+      addressEg: "Governorate / Street Address",
+      confirmOrder: "Confirm Order",
+      newsletterTitle: "Join the HORUS WEAR Newsletter",
+      newsletterDesc: "Be the first to know about new 2026 drops and exclusive offers in Egypt.",
+      emailPlaceholder: "Enter your email address...",
+      subscribe: "Subscribe",
+      customerService: "Customer Service",
+      sizeGuide: "Size Guide",
+      shippingEgypt: "Shipping & Delivery in Egypt",
+      returnsPolicy: "Exchange & Return Policy",
+      branches: "Our Stores",
+      aboutHorus: "About HORUS WEAR",
+      ourStory: "Our Story & Identity",
+      egyptianCotton: "Sustainability & Egyptian Cotton",
+      terms: "Terms & Conditions",
+      privacy: "Privacy Policy",
+      paymentMethods: "Available Payment Methods",
+      cod: "Cash on Delivery",
+      copyright: "© 2026 HORUS WEAR. All rights reserved.",
+      mainDepartments: "Main Departments",
+      certifiedSizeGuide: "Certified Size Guide",
+      customerHotline: "Customer Care: 19840 (Egypt)",
+      nameAr: "Product Name (Arabic)",
+      nameEn: "Product Name (English)",
+      deptLabel: "Department",
+      colLabel: "Collection",
+      priceLabel: "Price (EGP)",
+      sizesLabel: "Sizes (comma-separated)",
+      colorsLabel: "Colors (Name:#Hex, comma-separated)",
+      imgUrlLabel: "Product Image URL",
+      uploadImgLabel: "Or Upload Image File",
+      descAr: "Description (Arabic)",
+      descEn: "Description (English)",
+      addNewModalTitle: "Add New Product",
+      editModalTitle: "Edit Product",
+      showingCount: (n) => `Showing ${n} items`
+    }
+  };
+
+  let state = {
+    lang: "ar",
+    theme: "light",
+    category: "ALL",
+    collection: "ALL",
+    search: "",
+    products: JSON.parse(localStorage.getItem("horus_products_v1") || "null") || DEFAULT_PRODUCTS,
+    selections: {},
+    cart: JSON.parse(localStorage.getItem("horus_cart_v1") || "[]")
+  };
+
+  function persistState() {
+    localStorage.setItem("horus_products_v1", JSON.stringify(state.products));
+    localStorage.setItem("horus_cart_v1", JSON.stringify(state.cart));
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function t(key) {
+    return I18N[state.lang][key] || key;
+  }
+
+  function applyLangAndTheme() {
+    const isAr = state.lang === "ar";
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = isAr ? "rtl" : "ltr";
+    document.documentElement.setAttribute("data-theme", state.theme);
+
+    document.getElementById("langLabel").textContent = isAr ? "EN" : "AR";
+    document.getElementById("themeLabel").textContent = state.theme === "light"
+      ? (isAr ? "أسود" : "DARK")
+      : (isAr ? "أبيض" : "LIGHT");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-placeholder");
+      if (I18N[state.lang][k]) el.placeholder = I18N[state.lang][k];
+    });
+
+    renderFilters();
+    renderProducts();
+    renderCart();
+  }
+
+  function setCategory(cat) {
+    state.category = cat;
+    renderFilters();
+    renderProducts();
+  }
+
+  function setCollection(col) {
+    state.collection = col;
+    renderFilters();
+    renderProducts();
+  }
+
+  function renderFilters() {
+    const cats = [
+      { id: "ALL", label: t("all") },
+      { id: "WOMEN", label: t("catWomen") },
+      { id: "MEN", label: t("catMen") },
+      { id: "KIDS", label: t("catKids") }
+    ];
+
+    const cols = [
+      { id: "ALL", label: t("all") },
+      { id: "NEW_2026", label: t("colNew2026") },
+      { id: "GOLD", label: t("colGold") },
+      { id: "ESSENTIALS", label: t("colEssentials") }
+    ];
+
+    const catRow = document.getElementById("categoryFilters");
+    catRow.innerHTML = `<span class="filter-label">${t("departments")}:</span>` + cats.map((c) =>
+      `<button class="chip-btn ${state.category === c.id ? "active" : ""}" onclick="setCategory('${c.id}')">${c.label}</button>`
+    ).join("");
+
+    const colRow = document.getElementById("collectionFilters");
+    colRow.innerHTML = `<span class="filter-label">${t("collections")}:</span>` + cols.map((c) =>
+      `<button class="chip-btn ${state.collection === c.id ? "active" : ""}" onclick="setCollection('${c.id}')">${c.label}</button>`
+    ).join("");
+
+    document.getElementById("drawerCategories").innerHTML = cats.map((c) =>
+      `<button class="drawer-link-btn" onclick="setCategory('${c.id}');closeBackdrop('menuDrawer');"><span>${c.label}</span><span>›</span></button>`
+    ).join("");
+
+    document.getElementById("drawerCollections").innerHTML = cols.map((c) =>
+      `<button class="drawer-link-btn" onclick="setCollection('${c.id}');closeBackdrop('menuDrawer');"><span>${c.label}</span><span>›</span></button>`
+    ).join("");
+  }
+
+  function getSelection(prod) {
+    if (!state.selections[prod.id]) {
+      state.selections[prod.id] = {
+        size: prod.sizes[0] || "M",
+        color: (prod.colors[0] && prod.colors[0].name) || "Black"
+      };
+    }
+    return state.selections[prod.id];
+  }
+
+  function selectSize(prodId, size) {
+    const prod = state.products.find((p) => p.id === prodId);
+    if (!prod) return;
+    getSelection(prod).size = size;
+    renderProducts();
+  }
+
+  function selectColor(prodId, colorName) {
+    const prod = state.products.find((p) => p.id === prodId);
+    if (!prod) return;
+    getSelection(prod).color = colorName;
+    renderProducts();
+  }
+
+  function renderProducts() {
+    const q = state.search.trim().toLowerCase();
+    const filtered = state.products.filter((p) => {
+      const okCat = state.category === "ALL" || p.category === state.category;
+      const okCol = state.collection === "ALL" || p.collection === state.collection;
+      const hay = `${p.nameAr} ${p.nameEn} ${p.descAr} ${p.descEn} ${p.sizes.join(" ")}`.toLowerCase();
+      const okSearch = !q || hay.includes(q);
+      return okCat && okCol && okSearch;
+    });
+
+    document.getElementById("productsCountLabel").textContent = I18N[state.lang].showingCount(filtered.length);
+
+    const feed = document.getElementById("productsFeed");
+    feed.innerHTML = filtered.map((p) => {
+      const sel = getSelection(p);
+      const title = state.lang === "ar" ? p.nameAr : p.nameEn;
+      const desc = state.lang === "ar" ? p.descAr : p.descEn;
+      const colLabel = p.collection === "GOLD" ? t("colGold") : p.collection === "ESSENTIALS" ? t("colEssentials") : t("colNew2026");
+
+      return `
+        <article class="product-card">
+          <div class="product-media">
+            <img src="${p.image || HORUS_LOGO}" alt="${title}" />
+            <span class="product-badge">${colLabel}</span>
+            <button class="product-edit-btn" onclick="openEditModal('${p.id}')">✎ ${t("editProduct")}</button>
+          </div>
+          <div class="product-body">
+            <div class="product-top">
+              <div>
+                <div class="product-cat">${p.category}</div>
+                <h2 class="product-title">${title}</h2>
+              </div>
+              <div class="product-price">${Number(p.price).toLocaleString()} EGP</div>
+            </div>
+
+            <p class="product-desc">${desc}</p>
+
+            <div class="option-group">
+              <span class="option-label">${t("colorLabel")}: <strong>${sel.color}</strong></span>
+              <div class="swatches-row">
+                ${p.colors.map((c) => `
+                  <button class="color-chip ${sel.color === c.name ? "selected" : ""}" onclick="selectColor('${p.id}', '${c.name.replace(/'/g, "\\'")}')">
+                    <span class="color-dot" style="background:${c.hex}"></span>
+                    <span>${c.name}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="option-group">
+              <span class="option-label">${t("sizeLabel")}: <strong>${sel.size}</strong></span>
+              <div class="sizes-row">
+                ${p.sizes.map((sz) => `
+                  <button class="size-btn ${sel.size === sz ? "selected" : ""}" onclick="selectSize('${p.id}', '${sz.replace(/'/g, "\\'")}')">${sz}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="product-actions">
+              <button class="add-btn" onclick="addToCart('${p.id}')">${t("addToBag")} — ${Number(p.price).toLocaleString()} EGP</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function addToCart(prodId) {
+    const prod = state.products.find((p) => p.id === prodId);
+    if (!prod) return;
+    const sel = getSelection(prod);
+    const title = state.lang === "ar" ? prod.nameAr : prod.nameEn;
+
+    const existing = state.cart.find(
+      (item) => item.id === prod.id && item.size === sel.size && item.color === sel.color
+    );
+
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.cart.push({
+        id: prod.id,
+        name: title,
+        price: Number(prod.price),
+        size: sel.size,
+        color: sel.color,
+        qty: 1
+      });
+    }
+
+    persistState();
+    renderCart();
+    showToast(state.lang === "ar" ? `تمت إضافة "${title}" للسلة` : `Added "${title}" to bag`);
+  }
+
+  function updateQty(idx, delta) {
+    if (!state.cart[idx]) return;
+    state.cart[idx].qty += delta;
+    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+    persistState();
+    renderCart();
+  }
+
+  function renderCart() {
+    const container = document.getElementById("cartItemsContainer");
+    const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+    const totalPrice = state.cart.reduce((s, i) => s + i.qty * i.price, 0);
+
+    document.getElementById("cartCount").textContent = totalQty;
+    document.getElementById("cartTotal").textContent = `${totalPrice.toLocaleString()} EGP`;
+
+    if (!state.cart.length) {
+      container.innerHTML = `<p style="color:var(--muted);font-size:14px;">${t("emptyBag")}</p>`;
+      return;
+    }
+
+    container.innerHTML = state.cart.map((item, idx) => `
+      <div class="cart-item">
+        <div class="cart-item-top">
+          <span>${item.name}</span>
+          <span>${(item.price * item.qty).toLocaleString()} EGP</span>
+        </div>
+        <div class="cart-item-meta">${t("sizeLabel")}: ${item.size} | ${t("colorLabel")}: ${item.color}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="qty-box">
+            <button onclick="updateQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button onclick="updateQty(${idx}, 1)">+</button>
+          </div>
+          <button style="font-size:12px;color:var(--muted);" onclick="updateQty(${idx}, -999)">✕</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function toggleCheckoutForm() {
+    if (!state.cart.length) {
+      showToast(t("emptyBag"));
+      return;
+    }
+    const form = document.getElementById("checkoutForm");
+    form.style.display = form.style.display === "none" ? "flex" : "none";
+  }
+
+  document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    state.cart = [];
+    persistState();
+    renderCart();
+    e.target.reset();
+    e.target.style.display = "none";
+    closeBackdrop("cartDrawer");
+    showToast(state.lang === "ar" ? "تم تسجيل طلبك بنجاح! سنتواصل معك قريباً." : "Order confirmed! We will contact you shortly.");
+  });
+
+  function openAddModal() {
+    document.getElementById("editProductId").value = "";
+    document.getElementById("productModalTitle").textContent = t("addNewModalTitle");
+    document.getElementById("deleteProductBtn").style.display = "none";
+    document.getElementById("productForm").reset();
+    document.getElementById("pSizes").value = "S, M, L, XL, XXL";
+    document.getElementById("pColors").value = "أسود:#111111, ذهبي:#c69c2b, أبيض:#f5f5f5";
+    openBackdrop("productModal");
+  }
+
+  function openEditModal(prodId) {
+    const p = state.products.find((item) => item.id === prodId);
+    if (!p) return;
+    document.getElementById("editProductId").value = p.id;
+    document.getElementById("productModalTitle").textContent = t("editModalTitle");
+    document.getElementById("deleteProductBtn").style.display = "inline-flex";
+    document.getElementById("pNameAr").value = p.nameAr;
+    document.getElementById("pNameEn").value = p.nameEn;
+    document.getElementById("pCategory").value = p.category;
+    document.getElementById("pCollection").value = p.collection;
+    document.getElementById("pPrice").value = p.price;
+    document.getElementById("pSizes").value = p.sizes.join(", ");
+    document.getElementById("pColors").value = p.colors.map((c) => `${c.name}:${c.hex}`).join(", ");
+    document.getElementById("pImageUrl").value = p.image || "";
+    document.getElementById("pDescAr").value = p.descAr;
+    document.getElementById("pDescEn").value = p.descEn;
+    openBackdrop("productModal");
+  }
+
+  function deleteCurrentEditingProduct() {
+    const id = document.getElementById("editProductId").value;
+    if (!id) return;
+    state.products = state.products.filter((p) => p.id !== id);
+    persistState();
+    renderProducts();
+    closeBackdrop("productModal");
+    showToast(state.lang === "ar" ? "تم حذف المنتج" : "Product deleted");
+  }
+
+  function parseColors(raw) {
+    const parts = raw.split(",").map((s) => s.trim()).filter(Boolean);
+    if (!parts.length) return [{ name: "Black", hex: "#111111" }];
+    return parts.map((part) => {
+      const idx = part.lastIndexOf(":");
+      if (idx > 0) {
+        return { name: part.slice(0, idx).trim(), hex: part.slice(idx + 1).trim() || "#111111" };
+      }
+      return { name: part, hex: "#111111" };
+    });
+  }
+
+  function saveProductFromForm(imageSrc) {
+    const editId = document.getElementById("editProductId").value;
+    const nameAr = document.getElementById("pNameAr").value.trim();
+    const nameEn = document.getElementById("pNameEn").value.trim();
+    const category = document.getElementById("pCategory").value;
+    const collection = document.getElementById("pCollection").value;
+    const price = Number(document.getElementById("pPrice").value);
+    const sizes = document.getElementById("pSizes").value.split(",").map((s) => s.trim()).filter(Boolean);
+    const colors = parseColors(document.getElementById("pColors").value);
+    const descAr = document.getElementById("pDescAr").value.trim();
+    const descEn = document.getElementById("pDescEn").value.trim();
+
+    if (editId) {
+      const idx = state.products.findIndex((p) => p.id === editId);
+      if (idx !== -1) {
+        state.products[idx] = {
+          ...state.products[idx],
+          nameAr, nameEn, category, collection, price, sizes, colors, descAr, descEn,
+          image: imageSrc || state.products[idx].image
+        };
+      }
+    } else {
+      state.products.unshift({
+        id: "hw-" + Date.now(),
+        nameAr, nameEn, category, collection, price, sizes, colors, descAr, descEn,
+        image: imageSrc || createGarmentImageDataUrl(nameEn.toUpperCase(), "#111114", "#dfb43c")
+      });
+    }
+
+    persistState();
+    renderProducts();
+    closeBackdrop("productModal");
+    showToast(state.lang === "ar" ? "تم حفظ المنتج بنجاح" : "Product saved successfully");
+  }
+
+  document.getElementById("productForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fileInput = document.getElementById("pImageFile");
+    const urlInput = document.getElementById("pImageUrl").value.trim();
+
+    if (fileInput.files && fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (ev) => saveProductFromForm(ev.target.result);
+      reader.readAsDataURL(fileInput.files[0]);
+    } else {
+      saveProductFromForm(urlInput);
+    }
+  });
+
+  function openInfoModal(key) {
+    const infoMap = {
+      sizeGuide: {
+        ar: ["دليل المقاسات (Size Guide)", "المقاسات متوفرة بنظام S حتى XXL للبالغين، ومن 6Y حتى 12Y للأطفال. يُنصح بمراجعة قياسات الصدر والطول قبل تأكيد الطلب."],
+        en: ["Size Guide", "Sizes range from S to XXL for adults and 6Y to 12Y for kids. Check chest and length measurements before ordering."]
+      },
+      shipping: {
+        ar: ["الشحن والتوصيل في مصر", "توصيل سريع إلى جميع محافظات مصر خلال 2 إلى 5 أيام عمل مع إمكانية متابعة الشحنة."],
+        en: ["Shipping & Delivery in Egypt", "Fast nationwide delivery across all Egyptian governorates within 2 to 5 business days."]
+      },
+      returns: {
+        ar: ["سياسة الاستبدال والاسترجاع", "إمكانية الاستبدال أو الاسترجاع خلال 14 يوماً من تاريخ الاستلام بشرط بقاء المنتج بحالته الأصلية وبالبطاقات."],
+        en: ["Exchange & Return Policy", "Exchanges and returns are available within 14 days of delivery in original condition with tags attached."]
+      },
+      branches: {
+        ar: ["فروعنا", "القاهرة — الإسكندرية — الجيزة. تواصل مع خدمة العملاء 19840 لأقرب فرع."],
+        en: ["Our Stores", "Cairo, Alexandria, and Giza. Call 19840 for store locations and hours."]
+      },
+      story: {
+        ar: ["قصتنا وهويتنا", "HORUS WEAR تجمع بين رمزية التراث المصري الأصيل والخطوط العصرية النظيفة."],
+        en: ["Our Story & Identity", "HORUS WEAR blends timeless heritage symbolism with clean contemporary silhouettes."]
+      },
+      cotton: {
+        ar: ["الاستدامة والقطن المصري", "نعتمد على أقمشة مختارة بعناية وجودة تصنيع عالية لتدوم طويلاً."],
+        en: ["Sustainability & Egyptian Cotton", "Crafted with carefully sourced fabrics and durable construction."]
+      },
+      terms: {
+        ar: ["الشروط والأحكام", "جميع الأسعار معروضة بالجنيه المصري (EGP) وتخضع لتوفر المخزون."],
+        en: ["Terms & Conditions", "All prices are listed in Egyptian Pounds (EGP) subject to stock availability."]
+      },
+      privacy: {
+        ar: ["سياسة الخصوصية", "نحمي بياناتك الشخصية وتفاصيل طلبك ولا نشاركها إلا لإتمام التوصيل."],
+        en: ["Privacy Policy", "Your contact and delivery details are used solely to fulfill your orders."]
+      }
+    };
+    const item = infoMap[key] || infoMap.story;
+    const pair = state.lang === "ar" ? item.ar : item.en;
+    document.getElementById("infoModalTitle").textContent = pair[0];
+    document.getElementById("infoModalBody").textContent = pair[1];
+    openBackdrop("infoModal");
+  }
+
+  function openBackdrop(id) {
+    document.getElementById(id).classList.add("open");
+  }
+
+  function closeBackdrop(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  document.querySelectorAll(".backdrop").forEach((bd) => {
+    bd.addEventListener("click", (e) => {
+      if (e.target === bd) bd.classList.remove("open");
+    });
+  });
+
+  document.getElementById("menuBtn").addEventListener("click", () => openBackdrop("menuDrawer"));
+  document.getElementById("cartBtn").addEventListener("click", () => openBackdrop("cartDrawer"));
+  document.getElementById("studioBtn").addEventListener("click", openAddModal);
+
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    applyLangAndTheme();
+  });
+
+  document.getElementById("langBtn").addEventListener("click", () => {
+    state.lang = state.lang === "ar" ? "en" : "ar";
+    applyLangAndTheme();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    state.search = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+    state.category = "ALL";
+    state.collection = "ALL";
+    state.search = "";
+    document.getElementById("searchInput").value = "";
+    renderFilters();
+    renderProducts();
+  });
+
+  document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.getElementById("newsletterEmail").value = "";
+    showToast(state.lang === "ar" ? "تم اشتراكك في نشرة HORUS WEAR البريدية!" : "Subscribed to HORUS WEAR newsletter!");
+  });
+
+  applyLangAndTheme();
+</script>
+</body>
+</html>
