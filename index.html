@@ -291,6 +291,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: opacity 0.2s ease;
   }
 
   .product-badge {
@@ -304,6 +305,21 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.06em;
+  }
+
+  .product-color-tag {
+    position: absolute;
+    bottom: 12px;
+    inset-inline-start: 12px;
+    background: rgba(9, 9, 11, 0.78);
+    color: #ffffff;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 2px;
   }
 
   .product-edit-btn {
@@ -385,23 +401,30 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 5px 11px;
+    padding: 6px 12px;
     border: 1px solid var(--border);
     background: var(--bg);
     font-size: 12px;
     font-weight: 700;
+    transition: all 0.15s ease;
+  }
+
+  .color-chip:hover {
+    border-color: var(--border-strong);
   }
 
   .color-chip.selected {
-    border-color: var(--text);
-    box-shadow: inset 0 0 0 1px var(--text);
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    box-shadow: inset 0 0 0 1px var(--gold);
   }
 
   .color-dot {
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    border: 1px solid rgba(128, 128, 128, 0.5);
+    border: 1px solid rgba(128, 128, 128, 0.55);
+    flex-shrink: 0;
   }
 
   .size-btn {
@@ -484,8 +507,8 @@
   }
 
   .modal-panel {
-    width: min(640px, 100%);
-    max-height: 90vh;
+    width: min(720px, 100%);
+    max-height: 92vh;
     overflow-y: auto;
     background: var(--bg);
     border: 1px solid var(--border-strong);
@@ -581,8 +604,82 @@
   }
 
   .form-textarea {
-    min-height: 70px;
+    min-height: 68px;
     resize: vertical;
+  }
+
+  /* Dynamic Color-Image Builder Rows */
+  .color-variants-box {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .color-variants-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .variant-row {
+    display: grid;
+    grid-template-columns: 42px 1.2fr 1.3fr 110px 44px 34px;
+    gap: 8px;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 8px;
+  }
+
+  .variant-color-picker {
+    width: 40px;
+    height: 36px;
+    padding: 2px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    cursor: pointer;
+  }
+
+  .variant-upload-label {
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .variant-upload-label:hover {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  .variant-thumb {
+    width: 42px;
+    height: 36px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .variant-remove-btn {
+    height: 36px;
+    width: 34px;
+    border: 1px solid rgba(185, 28, 28, 0.4);
+    color: #b91c1c;
+    font-weight: 800;
+    font-size: 14px;
   }
 
   /* Cart Items */
@@ -591,8 +688,23 @@
     background: var(--surface);
     padding: 12px;
     display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .cart-item-img {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .cart-item-body {
+    flex: 1;
+    display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .cart-item-top {
@@ -745,6 +857,12 @@
     .brand-sub {
       display: none;
     }
+    .variant-row {
+      grid-template-columns: 40px 1fr 34px;
+    }
+    .variant-row .variant-url-input {
+      grid-column: 1 / -1;
+    }
   }
 </style>
 </head>
@@ -785,7 +903,7 @@
   </div>
   <div class="feed-meta">
     <span id="productsCountLabel"></span>
-    <span data-i18n="verticalFeedHint">تصفح عمودي — انزل لأسفل لاستعراض جميع المنتجات</span>
+    <span data-i18n="verticalFeedHint">تصفح عمودي — اضغط على أي لون لمشاهدة صورته</span>
   </div>
 </div>
 
@@ -961,19 +1079,15 @@
         <input type="text" class="form-input" id="pSizes" value="S, M, L, XL, XXL" required />
       </div>
 
+      <!-- Dynamic Colors + Per-Color Images Builder -->
       <div class="form-group full">
-        <label data-i18n="colorsLabel">الألوان (الاسم:كود اللون مفصولة بفاصلة)</label>
-        <input type="text" class="form-input" id="pColors" value="أسود:#111111, ذهبي:#c69c2b, أبيض:#f5f5f5" required />
-      </div>
-
-      <div class="form-group">
-        <label data-i18n="imgUrlLabel">رابط صورة المنتج</label>
-        <input type="text" class="form-input" id="pImageUrl" placeholder="https://... أو ارفع صورة" />
-      </div>
-
-      <div class="form-group">
-        <label data-i18n="uploadImgLabel">أو ارفع صورة من جهازك</label>
-        <input type="file" class="form-input" id="pImageFile" accept="image/*" />
+        <div class="color-variants-box">
+          <div class="color-variants-header">
+            <label style="margin:0;color:var(--text);" data-i18n="colorsAndImagesLabel">الألوان وصورة كل لون (يمكنك إضافة 6 ألوان أو أكثر)</label>
+            <button type="button" class="icon-btn primary" onclick="addColorVariantRow()" data-i18n="addColorBtn">＋ إضافة لون جديد</button>
+          </div>
+          <div id="colorVariantsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
       </div>
 
       <div class="form-group full">
@@ -1088,7 +1202,7 @@
     ctx.strokeRect(28, 28, 744, 544);
 
     ctx.fillStyle = accentHex;
-    ctx.globalAlpha = 0.16;
+    ctx.globalAlpha = 0.22;
     ctx.beginPath();
     ctx.moveTo(310, 145);
     ctx.lineTo(490, 145);
@@ -1109,11 +1223,33 @@
     ctx.textAlign = "center";
     ctx.fillText("HORUS WEAR", 400, 92);
 
-    ctx.fillStyle = bgHex === "#111114" ? "#f5f5f7" : "#111114";
-    ctx.font = "700 28px sans-serif";
+    const isDarkBg = ["#111114", "#121214", "#0f0f12", "#18181b", "#1e293b", "#3f1d1d", "#143326"].includes(bgHex.toLowerCase());
+    ctx.fillStyle = isDarkBg ? "#f5f5f7" : "#111114";
+    ctx.font = "700 26px sans-serif";
     ctx.fillText(titleText, 400, 520);
 
     return c.toDataURL("image/png");
+  }
+
+  // Compress uploaded image files so multiple colors/images fit safely in localStorage
+  function compressImageFile(file, maxWidth = 800, quality = 0.78) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   const HORUS_LOGO = createHorusLogoDataUrl();
@@ -1129,12 +1265,17 @@
       price: 1650,
       sizes: ["S", "M", "L", "XL", "XXL"],
       colors: [
-        { name: "أسود / Black", hex: "#111111" },
-        { name: "ذهبي / Gold", hex: "#c69c2b" }
+        { name: "أسود / Black", hex: "#111111", image: createGarmentImageDataUrl("HORUS HOODIE - BLACK", "#111114", "#dfb43c") },
+        { name: "ذهبي / Gold", hex: "#c69c2b", image: createGarmentImageDataUrl("HORUS HOODIE - GOLD", "#c69c2b", "#111114") },
+        { name: "أبيض / White", hex: "#f5f5f7", image: createGarmentImageDataUrl("HORUS HOODIE - WHITE", "#f5f5f7", "#111114") },
+        { name: "كحلي / Navy", hex: "#1e293b", image: createGarmentImageDataUrl("HORUS HOODIE - NAVY", "#1e293b", "#dfb43c") },
+        { name: "زيتي / Olive", hex: "#143326", image: createGarmentImageDataUrl("HORUS HOODIE - OLIVE", "#143326", "#dfb43c") },
+        { name: "نبيتي / Burgundy", hex: "#3f1d1d", image: createGarmentImageDataUrl("HORUS HOODIE - BURGUNDY", "#3f1d1d", "#dfb43c") },
+        { name: "بيج / Sand", hex: "#d6c7b2", image: createGarmentImageDataUrl("HORUS HOODIE - SAND", "#d6c7b2", "#111114") }
       ],
-      image: createGarmentImageDataUrl("HORUS GOLD HOODIE", "#111114", "#dfb43c"),
-      descAr: "قطن مصري 100% بوزن ثقيل 450 GSM مع تطريز عين حورس الذهبية وقصّة مريحة.",
-      descEn: "100% heavy 450 GSM Egyptian cotton with gold Horus embroidery and relaxed fit."
+      image: createGarmentImageDataUrl("HORUS HOODIE - BLACK", "#111114", "#dfb43c"),
+      descAr: "قطن مصري 100% بوزن ثقيل 450 GSM مع تطريز عين حورس الذهبية — متوفر بـ 7 ألوان مختلفة.",
+      descEn: "100% heavy 450 GSM Egyptian cotton with gold Horus embroidery — available in 7 colors."
     },
     {
       id: "hw-2",
@@ -1145,11 +1286,11 @@
       price: 790,
       sizes: ["S", "M", "L", "XL"],
       colors: [
-        { name: "أبيض / White", hex: "#f4f4f6" },
-        { name: "أسود / Black", hex: "#121214" },
-        { name: "رمادي / Grey", hex: "#71717a" }
+        { name: "أبيض / White", hex: "#f4f4f6", image: createGarmentImageDataUrl("ESSENTIALS TEE - WHITE", "#f4f4f6", "#18181b") },
+        { name: "أسود / Black", hex: "#121214", image: createGarmentImageDataUrl("ESSENTIALS TEE - BLACK", "#121214", "#dfb43c") },
+        { name: "رمادي / Grey", hex: "#71717a", image: createGarmentImageDataUrl("ESSENTIALS TEE - GREY", "#71717a", "#ffffff") }
       ],
-      image: createGarmentImageDataUrl("ESSENTIALS OVERSIZED TEE", "#f4f4f6", "#18181b"),
+      image: createGarmentImageDataUrl("ESSENTIALS TEE - WHITE", "#f4f4f6", "#18181b"),
       descAr: "تيشيرت يومي ناعم الملمس مصمم للاستخدام اليومي والمناخ المصري.",
       descEn: "Soft-touch daily tee tailored for everyday wear and effortless layering."
     },
@@ -1162,10 +1303,10 @@
       price: 2450,
       sizes: ["S", "M", "L"],
       colors: [
-        { name: "أسود / Black", hex: "#0f0f12" },
-        { name: "بيج / Sand", hex: "#d6c7b2" }
+        { name: "بيج / Sand", hex: "#d6c7b2", image: createGarmentImageDataUrl("WOMEN COAT - SAND", "#ece8e1", "#18181b") },
+        { name: "أسود / Black", hex: "#0f0f12", image: createGarmentImageDataUrl("WOMEN COAT - BLACK", "#0f0f12", "#dfb43c") }
       ],
-      image: createGarmentImageDataUrl("WOMEN TAILORED COAT", "#ece8e1", "#18181b"),
+      image: createGarmentImageDataUrl("WOMEN COAT - SAND", "#ece8e1", "#18181b"),
       descAr: "تصميم أنيق بخطوط حادة وخامة ناعمة تناسب الإطلالات المسائية والرسمية.",
       descEn: "Sharp architectural tailoring with a smooth drape for evening and modern edits."
     },
@@ -1178,10 +1319,10 @@
       price: 920,
       sizes: ["6Y", "8Y", "10Y", "12Y"],
       colors: [
-        { name: "ذهبي / Gold", hex: "#c69c2b" },
-        { name: "أبيض / White", hex: "#f5f5f5" }
+        { name: "ذهبي / Gold", hex: "#c69c2b", image: createGarmentImageDataUrl("KIDS SET - GOLD", "#18181b", "#dfb43c") },
+        { name: "أبيض / White", hex: "#f5f5f5", image: createGarmentImageDataUrl("KIDS SET - WHITE", "#f5f5f5", "#111114") }
       ],
-      image: createGarmentImageDataUrl("KIDS CASUAL SET", "#18181b", "#dfb43c"),
+      image: createGarmentImageDataUrl("KIDS SET - GOLD", "#18181b", "#dfb43c"),
       descAr: "مريح وعملي للأطفال مع قطن طبيعي يسمح بالتهوية طوال اليوم.",
       descEn: "Breathable natural cotton set built for active kids and everyday movement."
     }
@@ -1197,7 +1338,7 @@
       collections: "الكوليكشن",
       searchPlaceholder: "ابحث عن منتج، كوليكشن، أو مقاس...",
       resetFilters: "إعادة ضبط",
-      verticalFeedHint: "تصفح عمودي — انزل لأسفل لاستعراض جميع المنتجات",
+      verticalFeedHint: "تصفح عمودي — اضغط على أي لون لمشاهدة صورته",
       all: "جميع المنتجات (ALL)",
       catWomen: "حريمي (WOMEN)",
       catMen: "رجالي (MEN)",
@@ -1246,9 +1387,11 @@
       colLabel: "الكوليكشن",
       priceLabel: "السعر (EGP)",
       sizesLabel: "المقاسات (مفصولة بفاصلة)",
-      colorsLabel: "الألوان (الاسم:كود اللون مفصولة بفاصلة)",
-      imgUrlLabel: "رابط صورة المنتج",
-      uploadImgLabel: "أو ارفع صورة من جهازك",
+      colorsAndImagesLabel: "الألوان وصورة كل لون (يمكنك إضافة 6 ألوان أو أكثر)",
+      addColorBtn: "＋ إضافة لون جديد",
+      colorNamePh: "اسم اللون (مثلاً: أسود)",
+      colorImgUrlPh: "رابط صورة هذا اللون (اختياري)",
+      uploadColorImg: "ارفع صورة",
       descAr: "الوصف (عربي)",
       descEn: "Description (English)",
       addNewModalTitle: "إضافة منتج جديد",
@@ -1264,7 +1407,7 @@
       collections: "Collections",
       searchPlaceholder: "Search product, collection, or size...",
       resetFilters: "Reset",
-      verticalFeedHint: "Vertical feed — scroll down to browse all items",
+      verticalFeedHint: "Vertical feed — click any color swatch to view its photo",
       all: "ALL PRODUCTS",
       catWomen: "WOMEN",
       catMen: "MEN",
@@ -1313,9 +1456,11 @@
       colLabel: "Collection",
       priceLabel: "Price (EGP)",
       sizesLabel: "Sizes (comma-separated)",
-      colorsLabel: "Colors (Name:#Hex, comma-separated)",
-      imgUrlLabel: "Product Image URL",
-      uploadImgLabel: "Or Upload Image File",
+      colorsAndImagesLabel: "Colors & Per-Color Images (Add 6+ colors easily)",
+      addColorBtn: "＋ Add Color",
+      colorNamePh: "Color name (e.g. Black)",
+      colorImgUrlPh: "Image URL for this color",
+      uploadColorImg: "Upload Photo",
       descAr: "Description (Arabic)",
       descEn: "Description (English)",
       addNewModalTitle: "Add New Product",
@@ -1330,14 +1475,20 @@
     category: "ALL",
     collection: "ALL",
     search: "",
-    products: JSON.parse(localStorage.getItem("horus_products_v1") || "null") || DEFAULT_PRODUCTS,
+    products: JSON.parse(localStorage.getItem("horus_products_v2") || "null") || DEFAULT_PRODUCTS,
     selections: {},
-    cart: JSON.parse(localStorage.getItem("horus_cart_v1") || "[]")
+    cart: JSON.parse(localStorage.getItem("horus_cart_v2") || "[]")
   };
 
   function persistState() {
-    localStorage.setItem("horus_products_v1", JSON.stringify(state.products));
-    localStorage.setItem("horus_cart_v1", JSON.stringify(state.cart));
+    try {
+      localStorage.setItem("horus_products_v2", JSON.stringify(state.products));
+      localStorage.setItem("horus_cart_v2", JSON.stringify(state.cart));
+    } catch (err) {
+      showToast(state.lang === "ar"
+        ? "تنبيه: مساحة تخزين المتصفح ممتلئة، يُفضل استخدام روابط الصور أو تقليل حجمها"
+        : "Storage full: please use image URLs or smaller image files");
+    }
   }
 
   function showToast(msg) {
@@ -1345,7 +1496,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
   }
 
   function t(key) {
@@ -1428,8 +1579,11 @@
     if (!state.selections[prod.id]) {
       state.selections[prod.id] = {
         size: prod.sizes[0] || "M",
-        color: (prod.colors[0] && prod.colors[0].name) || "Black"
+        colorIndex: 0
       };
+    }
+    if (state.selections[prod.id].colorIndex >= prod.colors.length) {
+      state.selections[prod.id].colorIndex = 0;
     }
     return state.selections[prod.id];
   }
@@ -1441,10 +1595,10 @@
     renderProducts();
   }
 
-  function selectColor(prodId, colorName) {
+  function selectColor(prodId, colorIndex) {
     const prod = state.products.find((p) => p.id === prodId);
     if (!prod) return;
-    getSelection(prod).color = colorName;
+    getSelection(prod).colorIndex = colorIndex;
     renderProducts();
   }
 
@@ -1453,7 +1607,8 @@
     const filtered = state.products.filter((p) => {
       const okCat = state.category === "ALL" || p.category === state.category;
       const okCol = state.collection === "ALL" || p.collection === state.collection;
-      const hay = `${p.nameAr} ${p.nameEn} ${p.descAr} ${p.descEn} ${p.sizes.join(" ")}`.toLowerCase();
+      const colorsText = p.colors.map((c) => c.name).join(" ");
+      const hay = `${p.nameAr} ${p.nameEn} ${p.descAr} ${p.descEn} ${p.sizes.join(" ")} ${colorsText}`.toLowerCase();
       const okSearch = !q || hay.includes(q);
       return okCat && okCol && okSearch;
     });
@@ -1463,6 +1618,8 @@
     const feed = document.getElementById("productsFeed");
     feed.innerHTML = filtered.map((p) => {
       const sel = getSelection(p);
+      const activeColor = p.colors[sel.colorIndex] || p.colors[0] || { name: "Black", hex: "#111111", image: p.image };
+      const displayImage = activeColor.image || p.image || HORUS_LOGO;
       const title = state.lang === "ar" ? p.nameAr : p.nameEn;
       const desc = state.lang === "ar" ? p.descAr : p.descEn;
       const colLabel = p.collection === "GOLD" ? t("colGold") : p.collection === "ESSENTIALS" ? t("colEssentials") : t("colNew2026");
@@ -1470,8 +1627,12 @@
       return `
         <article class="product-card">
           <div class="product-media">
-            <img src="${p.image || HORUS_LOGO}" alt="${title}" />
+            <img src="${displayImage}" alt="${title} - ${activeColor.name}" />
             <span class="product-badge">${colLabel}</span>
+            <span class="product-color-tag">
+              <span class="color-dot" style="background:${activeColor.hex}"></span>
+              <span>${activeColor.name}</span>
+            </span>
             <button class="product-edit-btn" onclick="openEditModal('${p.id}')">✎ ${t("editProduct")}</button>
           </div>
           <div class="product-body">
@@ -1486,10 +1647,10 @@
             <p class="product-desc">${desc}</p>
 
             <div class="option-group">
-              <span class="option-label">${t("colorLabel")}: <strong>${sel.color}</strong></span>
+              <span class="option-label">${t("colorLabel")} (${p.colors.length}): <strong>${activeColor.name}</strong></span>
               <div class="swatches-row">
-                ${p.colors.map((c) => `
-                  <button class="color-chip ${sel.color === c.name ? "selected" : ""}" onclick="selectColor('${p.id}', '${c.name.replace(/'/g, "\\'")}')">
+                ${p.colors.map((c, idx) => `
+                  <button class="color-chip ${sel.colorIndex === idx ? "selected" : ""}" onclick="selectColor('${p.id}', ${idx})">
                     <span class="color-dot" style="background:${c.hex}"></span>
                     <span>${c.name}</span>
                   </button>
@@ -1519,10 +1680,11 @@
     const prod = state.products.find((p) => p.id === prodId);
     if (!prod) return;
     const sel = getSelection(prod);
+    const activeColor = prod.colors[sel.colorIndex] || prod.colors[0] || { name: "Black", image: prod.image };
     const title = state.lang === "ar" ? prod.nameAr : prod.nameEn;
 
     const existing = state.cart.find(
-      (item) => item.id === prod.id && item.size === sel.size && item.color === sel.color
+      (item) => item.id === prod.id && item.size === sel.size && item.color === activeColor.name
     );
 
     if (existing) {
@@ -1533,14 +1695,15 @@
         name: title,
         price: Number(prod.price),
         size: sel.size,
-        color: sel.color,
+        color: activeColor.name,
+        image: activeColor.image || prod.image || HORUS_LOGO,
         qty: 1
       });
     }
 
     persistState();
     renderCart();
-    showToast(state.lang === "ar" ? `تمت إضافة "${title}" للسلة` : `Added "${title}" to bag`);
+    showToast(state.lang === "ar" ? `تمت إضافة "${title}" (${activeColor.name}) للسلة` : `Added "${title}" (${activeColor.name}) to bag`);
   }
 
   function updateQty(idx, delta) {
@@ -1566,18 +1729,21 @@
 
     container.innerHTML = state.cart.map((item, idx) => `
       <div class="cart-item">
-        <div class="cart-item-top">
-          <span>${item.name}</span>
-          <span>${(item.price * item.qty).toLocaleString()} EGP</span>
-        </div>
-        <div class="cart-item-meta">${t("sizeLabel")}: ${item.size} | ${t("colorLabel")}: ${item.color}</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <div class="qty-box">
-            <button onclick="updateQty(${idx}, -1)">-</button>
-            <span>${item.qty}</span>
-            <button onclick="updateQty(${idx}, 1)">+</button>
+        <img src="${item.image || HORUS_LOGO}" class="cart-item-img" alt="${item.name}" />
+        <div class="cart-item-body">
+          <div class="cart-item-top">
+            <span>${item.name}</span>
+            <span>${(item.price * item.qty).toLocaleString()} EGP</span>
           </div>
-          <button style="font-size:12px;color:var(--muted);" onclick="updateQty(${idx}, -999)">✕</button>
+          <div class="cart-item-meta">${t("sizeLabel")}: ${item.size} | ${t("colorLabel")}: ${item.color}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="qty-box">
+              <button onclick="updateQty(${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)">+</button>
+            </div>
+            <button style="font-size:12px;color:var(--muted);" onclick="updateQty(${idx}, -999)">✕</button>
+          </div>
         </div>
       </div>
     `).join("");
@@ -1603,13 +1769,68 @@
     showToast(state.lang === "ar" ? "تم تسجيل طلبك بنجاح! سنتواصل معك قريباً." : "Order confirmed! We will contact you shortly.");
   });
 
+  /* Dynamic Color Variants Builder inside Product Modal */
+  function addColorVariantRow(name = "", hex = "#111111", image = "") {
+    const container = document.getElementById("colorVariantsContainer");
+    const row = document.createElement("div");
+    row.className = "variant-row";
+
+    const safeName = name.replace(/"/g, "&quot;");
+    const safeImg = image.replace(/"/g, "&quot;");
+
+    row.innerHTML = `
+      <input type="color" class="variant-color-picker" value="${hex || "#111111"}" title="اختر درجة اللون" />
+      <input type="text" class="form-input variant-name-input" value="${safeName}" placeholder="${t("colorNamePh")}" required />
+      <input type="text" class="form-input variant-url-input" value="${safeImg}" placeholder="${t("colorImgUrlPh")}" />
+      <label class="variant-upload-label">
+        📁 ${t("uploadColorImg")}
+        <input type="file" accept="image/*" style="display:none;" class="variant-file-input" />
+      </label>
+      <img src="${safeImg || HORUS_LOGO}" class="variant-thumb" alt="preview" />
+      <button type="button" class="variant-remove-btn" title="حذف اللون">✕</button>
+    `;
+
+    const urlInput = row.querySelector(".variant-url-input");
+    const fileInput = row.querySelector(".variant-file-input");
+    const thumbImg = row.querySelector(".variant-thumb");
+    const removeBtn = row.querySelector(".variant-remove-btn");
+
+    urlInput.addEventListener("input", () => {
+      thumbImg.src = urlInput.value.trim() || HORUS_LOGO;
+    });
+
+    fileInput.addEventListener("change", async () => {
+      if (fileInput.files && fileInput.files[0]) {
+        const compressed = await compressImageFile(fileInput.files[0]);
+        urlInput.value = compressed;
+        thumbImg.src = compressed;
+      }
+    });
+
+    removeBtn.addEventListener("click", () => {
+      if (container.children.length > 1) {
+        row.remove();
+      } else {
+        showToast(state.lang === "ar" ? "يجب وجود لون واحد على الأقل للمنتج" : "At least one color is required");
+      }
+    });
+
+    container.appendChild(row);
+  }
+
   function openAddModal() {
     document.getElementById("editProductId").value = "";
     document.getElementById("productModalTitle").textContent = t("addNewModalTitle");
     document.getElementById("deleteProductBtn").style.display = "none";
     document.getElementById("productForm").reset();
     document.getElementById("pSizes").value = "S, M, L, XL, XXL";
-    document.getElementById("pColors").value = "أسود:#111111, ذهبي:#c69c2b, أبيض:#f5f5f5";
+
+    const container = document.getElementById("colorVariantsContainer");
+    container.innerHTML = "";
+    addColorVariantRow("أسود / Black", "#111111", "");
+    addColorVariantRow("ذهبي / Gold", "#c69c2b", "");
+    addColorVariantRow("أبيض / White", "#f5f5f5", "");
+
     openBackdrop("productModal");
   }
 
@@ -1625,10 +1846,17 @@
     document.getElementById("pCollection").value = p.collection;
     document.getElementById("pPrice").value = p.price;
     document.getElementById("pSizes").value = p.sizes.join(", ");
-    document.getElementById("pColors").value = p.colors.map((c) => `${c.name}:${c.hex}`).join(", ");
-    document.getElementById("pImageUrl").value = p.image || "";
     document.getElementById("pDescAr").value = p.descAr;
     document.getElementById("pDescEn").value = p.descEn;
+
+    const container = document.getElementById("colorVariantsContainer");
+    container.innerHTML = "";
+    if (p.colors && p.colors.length) {
+      p.colors.forEach((c) => addColorVariantRow(c.name, c.hex, c.image || p.image || ""));
+    } else {
+      addColorVariantRow("أسود / Black", "#111111", p.image || "");
+    }
+
     openBackdrop("productModal");
   }
 
@@ -1642,19 +1870,8 @@
     showToast(state.lang === "ar" ? "تم حذف المنتج" : "Product deleted");
   }
 
-  function parseColors(raw) {
-    const parts = raw.split(",").map((s) => s.trim()).filter(Boolean);
-    if (!parts.length) return [{ name: "Black", hex: "#111111" }];
-    return parts.map((part) => {
-      const idx = part.lastIndexOf(":");
-      if (idx > 0) {
-        return { name: part.slice(0, idx).trim(), hex: part.slice(idx + 1).trim() || "#111111" };
-      }
-      return { name: part, hex: "#111111" };
-    });
-  }
-
-  function saveProductFromForm(imageSrc) {
+  document.getElementById("productForm").addEventListener("submit", (e) => {
+    e.preventDefault();
     const editId = document.getElementById("editProductId").value;
     const nameAr = document.getElementById("pNameAr").value.trim();
     const nameEn = document.getElementById("pNameEn").value.trim();
@@ -1662,9 +1879,19 @@
     const collection = document.getElementById("pCollection").value;
     const price = Number(document.getElementById("pPrice").value);
     const sizes = document.getElementById("pSizes").value.split(",").map((s) => s.trim()).filter(Boolean);
-    const colors = parseColors(document.getElementById("pColors").value);
     const descAr = document.getElementById("pDescAr").value.trim();
     const descEn = document.getElementById("pDescEn").value.trim();
+
+    const rows = Array.from(document.querySelectorAll("#colorVariantsContainer .variant-row"));
+    const colors = rows.map((row) => {
+      const hex = row.querySelector(".variant-color-picker").value || "#111111";
+      const name = row.querySelector(".variant-name-input").value.trim() || "Color";
+      const rawImg = row.querySelector(".variant-url-input").value.trim();
+      const image = rawImg || createGarmentImageDataUrl(`${nameEn.toUpperCase()} - ${name.toUpperCase()}`, hex, "#dfb43c");
+      return { name, hex, image };
+    });
+
+    const primaryImage = colors[0] ? colors[0].image : createGarmentImageDataUrl(nameEn.toUpperCase(), "#111114", "#dfb43c");
 
     if (editId) {
       const idx = state.products.findIndex((p) => p.id === editId);
@@ -1672,35 +1899,21 @@
         state.products[idx] = {
           ...state.products[idx],
           nameAr, nameEn, category, collection, price, sizes, colors, descAr, descEn,
-          image: imageSrc || state.products[idx].image
+          image: primaryImage
         };
       }
     } else {
       state.products.unshift({
         id: "hw-" + Date.now(),
         nameAr, nameEn, category, collection, price, sizes, colors, descAr, descEn,
-        image: imageSrc || createGarmentImageDataUrl(nameEn.toUpperCase(), "#111114", "#dfb43c")
+        image: primaryImage
       });
     }
 
     persistState();
     renderProducts();
     closeBackdrop("productModal");
-    showToast(state.lang === "ar" ? "تم حفظ المنتج بنجاح" : "Product saved successfully");
-  }
-
-  document.getElementById("productForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const fileInput = document.getElementById("pImageFile");
-    const urlInput = document.getElementById("pImageUrl").value.trim();
-
-    if (fileInput.files && fileInput.files[0]) {
-      const reader = new FileReader();
-      reader.onload = (ev) => saveProductFromForm(ev.target.result);
-      reader.readAsDataURL(fileInput.files[0]);
-    } else {
-      saveProductFromForm(urlInput);
-    }
+    showToast(state.lang === "ar" ? "تم حفظ المنتج وجميع ألوانه بنجاح" : "Product & all colors saved successfully");
   });
 
   function openInfoModal(key) {
@@ -1797,5 +2010,3 @@
 </script>
 </body>
 </html>
-
-
