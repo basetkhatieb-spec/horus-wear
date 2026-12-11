@@ -88,28 +88,9 @@
 </head>
 <body class="bg-offwhite text-ink selection:bg-obsidian selection:text-goldLight min-h-screen flex flex-col">
 
-  <!-- FIRST ELEMENT AT TOP: HORUS WEAR EMBLEM SHOWCASE -->
-  <div id="topEmblemShowcase" class="bg-obsidian text-offwhite border-b border-gold/40 py-4 px-4 sm:px-8">
-    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-3.5">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-gold shadow-lg bg-obsidian shrink-0">
-          <img
-            id="topShowcaseEmblemImg"
-            alt="HORUS WEAR Emblem"
-            class="w-full h-full object-cover"
-          />
-        </div>
-        <div>
-          <span class="block font-serif text-lg sm:text-xl tracking-editorial text-goldLight">HORUS — WEAR</span>
-          <span id="topShowcaseSub" class="block text-[11px] tracking-wideLabel text-offwhite/75 uppercase">
-            SOLAR HERITAGE EDITORIAL • CAIRO &amp; ALEXANDRIA
-          </span>
-        </div>
-      </div>
-      <span id="announcementText" class="text-[11px] tracking-wideLabel uppercase text-gold text-center sm:text-end">
-        AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY DELIVERY OVER 3,500 EGP
-      </span>
-    </div>
+  <!-- Top Announcement / Editorial Bar -->
+  <div class="bg-obsidian text-offwhite text-[11px] tracking-wideLabel uppercase py-2 px-4 text-center border-b border-gold/25">
+    <span id="announcementText">AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO &amp; ALEXANDRIA DELIVERY OVER 3,500 EGP</span>
   </div>
 
   <!-- Sticky Minimalist Editorial Header -->
@@ -206,18 +187,19 @@
   <!-- Main Content -->
   <main id="top" class="flex-1">
 
-    <!-- FULL-BLEED CAMPAIGN HERO BANNER -->
-    <section aria-label="Campaign Hero" class="relative w-full h-[76vh] sm:h-[84vh] min-h-[520px] max-h-[920px] overflow-hidden bg-obsidian">
-      <img
-        id="heroImage"
-        src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1800&q=85"
-        alt="HORUS WEAR Autumn Winter Campaign"
-        class="w-full h-full object-cover object-center opacity-80"
-        onerror="this.onerror=null; this.src=createFallbackEditorialDataUrl('HORUS WEAR | SOLAR HERITAGE', '#0B0B0C', '#C8A24A');"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/20"></div>
+    <!-- TOP BANNER FEATURING HORUS WEAR LOGO (REPLACING GIRL PHOTO) -->
+    <section aria-label="Campaign Hero" class="relative w-full h-[72vh] sm:h-[80vh] min-h-[500px] max-h-[880px] overflow-hidden bg-obsidian flex items-center justify-center">
+      <div class="relative z-10 max-w-[1600px] mx-auto w-full h-full px-5 sm:px-10 lg:px-14 pb-10 sm:pb-14 pt-8 flex flex-col justify-between">
+        <div class="flex-1 flex flex-col items-center justify-center text-center">
+          <div class="w-44 h-44 sm:w-60 sm:h-60 rounded-full overflow-hidden border-2 border-gold shadow-2xl bg-obsidian flex items-center justify-center">
+            <img
+              id="heroImage"
+              alt="HORUS WEAR Emblem Banner"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
 
-      <div class="relative z-10 max-w-[1600px] mx-auto h-full px-5 sm:px-10 lg:px-14 pb-10 sm:pb-14 flex flex-col justify-end">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="max-w-2xl">
             <div class="inline-flex items-center gap-2.5 mb-3">
@@ -337,14 +319,14 @@
       <div id="productGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-y-12"></div>
     </section>
 
-    <!-- SECOND FULL-BLEED EDITORIAL BANNER (MENSWEAR STUDIO) -->
+    <!-- BOTTOM BANNER: CLOSE-UP MAN FACE IN HOODIE HOLDING HOOD -->
     <section aria-label="Secondary Editorial Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-charcoal">
       <img
         id="secondaryBannerImg"
-        src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=85"
-        alt="HORUS WEAR Menswear Studio Lookbook"
-        class="w-full h-full object-cover object-top opacity-75"
-        onerror="this.onerror=null; this.src=createFallbackEditorialDataUrl('HORUS WEAR | MENSWEAR STUDIO', '#151518', '#C8A24A');"
+        src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1800&q=85"
+        alt="Man face wearing hoodie holding hood"
+        class="w-full h-full object-cover object-top opacity-80"
+        onerror="this.onerror=null; this.src=createHoodiePortraitDataUrl();"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/50 to-transparent"></div>
       <div class="relative z-10 max-w-[1600px] mx-auto h-full px-5 sm:px-10 lg:px-14 flex flex-col justify-center">
@@ -729,53 +711,92 @@
 
     function createHorusEmblemDataUrl() {
       const c = document.createElement("canvas");
-      c.width = 260;
-      c.height = 260;
+      c.width = 400;
+      c.height = 400;
       const ctx = c.getContext("2d");
 
       ctx.fillStyle = "#0B0B0C";
       ctx.beginPath();
-      ctx.arc(130, 130, 128, 0, Math.PI * 2);
+      ctx.arc(200, 200, 196, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.strokeStyle = "#C8A24A";
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.arc(130, 130, 116, 0, Math.PI * 2);
+      ctx.arc(200, 200, 180, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(130, 130, 96, 0, Math.PI * 2);
+      ctx.arc(200, 200, 150, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.strokeStyle = "#DFC078";
       ctx.fillStyle = "#DFC078";
-      ctx.lineWidth = 6;
+      ctx.lineWidth = 9;
       ctx.beginPath();
-      ctx.moveTo(70, 120);
-      ctx.quadraticCurveTo(130, 78, 188, 116);
-      ctx.quadraticCurveTo(135, 144, 70, 120);
+      ctx.moveTo(108, 185);
+      ctx.quadraticCurveTo(200, 122, 290, 178);
+      ctx.quadraticCurveTo(208, 220, 108, 185);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(130, 114, 14, 0, Math.PI * 2);
+      ctx.arc(200, 176, 22, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(125, 128);
-      ctx.lineTo(125, 162);
-      ctx.quadraticCurveTo(125, 176, 108, 176);
+      ctx.moveTo(192, 198);
+      ctx.lineTo(192, 248);
+      ctx.quadraticCurveTo(192, 270, 166, 270);
       ctx.stroke();
 
       ctx.fillStyle = "#C8A24A";
-      ctx.font = "700 19px sans-serif";
+      ctx.font = "700 28px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("HORUS", 130, 206);
-      ctx.font = "600 11px sans-serif";
-      ctx.fillText("WEAR", 130, 222);
+      ctx.fillText("HORUS", 200, 318);
+      ctx.font = "600 16px sans-serif";
+      ctx.fillText("WEAR", 200, 342);
 
       return c.toDataURL("image/png");
     }
+
+    window.createHoodiePortraitDataUrl = function() {
+      const c = document.createElement("canvas");
+      c.width = 1200;
+      c.height = 800;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#151518";
+      ctx.fillRect(0, 0, 1200, 800);
+
+      // Hoodie hood silhouette holding face
+      ctx.fillStyle = "#0B0B0C";
+      ctx.beginPath();
+      ctx.ellipse(600, 410, 230, 285, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Face close-up inside hood
+      ctx.fillStyle = "#C69C72";
+      ctx.beginPath();
+      ctx.ellipse(600, 405, 130, 175, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hand holding hood edge
+      ctx.fillStyle = "#B88C62";
+      ctx.beginPath();
+      ctx.ellipse(415, 420, 42, 75, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#C8A24A";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(32, 32, 1136, 736);
+
+      ctx.fillStyle = "#DFC078";
+      ctx.font = "600 24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("HORUS WEAR • HOODIE EDITORIAL", 600, 725);
+
+      return c.toDataURL("image/jpeg", 0.85);
+    };
 
     window.createFallbackEditorialDataUrl = function(labelText, bgHex, accentHex) {
       const c = document.createElement("canvas");
@@ -789,14 +810,6 @@
       ctx.strokeStyle = accentHex;
       ctx.lineWidth = 2;
       ctx.strokeRect(36, 36, 828, 1053);
-
-      ctx.strokeStyle = accentHex;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(330, 470);
-      ctx.quadraticCurveTo(450, 390, 570, 465);
-      ctx.quadraticCurveTo(455, 520, 330, 470);
-      ctx.stroke();
 
       ctx.fillStyle = accentHex;
       ctx.font = "600 22px sans-serif";
@@ -827,7 +840,7 @@
     }
 
     const HORUS_EMBLEM = createHorusEmblemDataUrl();
-    document.getElementById("topShowcaseEmblemImg").src = HORUS_EMBLEM;
+    document.getElementById("heroImage").src = HORUS_EMBLEM;
     document.getElementById("headerLogoImg").src = HORUS_EMBLEM;
     document.getElementById("bannerLogoImg").src = HORUS_EMBLEM;
     document.getElementById("footerLogoImg").src = HORUS_EMBLEM;
@@ -835,7 +848,7 @@
     const I18N = {
       en: {
         langToggle: 'العربية',
-        announcement: 'AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY DELIVERY OVER 3,500 EGP',
+        announcement: 'AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO & ALEXANDRIA DELIVERY OVER 3,500 EGP',
         nav: {
           all: 'All',
           new: 'New',
@@ -900,7 +913,7 @@
       },
       ar: {
         langToggle: 'English',
-        announcement: 'مجموعة الخريف والشتاء — كبسولة التراث الشمسي • توصيل مجاني للطلبات فوق ٣,٥٠٠ ج.م',
+        announcement: 'مجموعة الخريف والشتاء — كبسولة التراث الشمسي • توصيل مجاني في القاهرة والإسكندرية للطلبات فوق ٣,٥٠٠ ج.م',
         nav: {
           all: 'الكل',
           new: 'جديد',
