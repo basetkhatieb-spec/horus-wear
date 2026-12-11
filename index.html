@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <script>
@@ -84,9 +84,126 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Waybill table styling (screen preview) */
+    .waybill-table {
+      width: 100%;
+      border-collapse: collapse;
+      direction: rtl;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px solid #151E27;
+    }
+    .waybill-table th.waybill-header {
+      background-color: #151E27 !important;
+      color: #FFFFFF !important;
+      text-align: center;
+      font-weight: 700;
+      padding: 6px 8px;
+      font-size: 13px;
+      border: 1px solid #151E27;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .waybill-table td {
+      border: 1px solid #BFC5CC;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      vertical-align: middle;
+    }
+    .waybill-table td.wb-label {
+      width: 34%;
+      background-color: #F4F6F8 !important;
+      color: #1F2937;
+      font-weight: 600;
+      text-align: right;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .waybill-table td.wb-value {
+      width: 66%;
+      color: #000000;
+      text-align: left;
+      font-weight: 500;
+    }
+    .waybill-table td.wb-footer {
+      text-align: center;
+      font-size: 10px;
+      color: #374151;
+      background-color: #F9FAFB !important;
+      border-top: 1.5px solid #151E27;
+      padding: 4px 6px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Thermal Printer 80mm x 60mm Print Rules */
+    #thermalPrintArea {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: 80mm 60mm;
+        margin: 0;
+      }
+      html, body {
+        width: 80mm !important;
+        height: 60mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: hidden !important;
+      }
+      body > *:not(#thermalPrintArea) {
+        display: none !important;
+      }
+      #thermalPrintArea {
+        display: block !important;
+        width: 80mm !important;
+        height: 60mm !important;
+        padding: 1.5mm 2mm !important;
+        box-sizing: border-box !important;
+        background: #FFFFFF !important;
+      }
+      #thermalPrintArea .waybill-table {
+        width: 100% !important;
+        height: 57mm !important;
+        border: 1px solid #000000 !important;
+      }
+      #thermalPrintArea .waybill-table th.waybill-header {
+        padding: 1.2mm 2mm !important;
+        font-size: 8.5pt !important;
+        background-color: #151E27 !important;
+        color: #FFFFFF !important;
+      }
+      #thermalPrintArea .waybill-table td {
+        padding: 0.7mm 1.5mm !important;
+        font-size: 6.8pt !important;
+        line-height: 1.15 !important;
+        border: 0.6pt solid #4B5563 !important;
+      }
+      #thermalPrintArea .waybill-table td.wb-label {
+        width: 33% !important;
+        font-weight: 700 !important;
+      }
+      #thermalPrintArea .waybill-table td.wb-value {
+        width: 67% !important;
+      }
+      #thermalPrintArea .waybill-table td.wb-footer {
+        padding: 0.8mm 1mm !important;
+        font-size: 5.8pt !important;
+        border-top: 1pt solid #000000 !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-offwhite text-ink selection:bg-obsidian selection:text-goldLight min-h-screen flex flex-col">
+
+  <!-- Hidden Dedicated Thermal Waybill Print Container (80mm x 60mm) -->
+  <div id="thermalPrintArea" aria-hidden="true"></div>
 
   <!-- Top Announcement / Editorial Bar -->
   <div class="bg-obsidian text-offwhite text-[11px] tracking-wideLabel uppercase py-2 px-4 text-center border-b border-gold/25">
@@ -577,7 +694,7 @@
         </div>
       </div>
 
-      <!-- COMBINED STEP 2 & STEP 3 CARD (Matches Reference) -->
+      <!-- COMBINED STEP 2 & STEP 3 CARD -->
       <div class="bg-paper border border-hairline rounded-lg divide-y divide-hairline">
 
         <!-- STEP 2: Delivery -->
@@ -662,7 +779,7 @@
 
           <div id="step3Body" class="hidden space-y-3 pt-1">
             <select id="custPayment" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink">
-              <option value="COD">Cash on Delivery</option>
+              <option value="COD">Cash on Delivery (COD)</option>
               <option value="InstaPay">InstaPay</option>
               <option value="Vodafone Cash">Vodafone Cash</option>
               <option value="Card">VISA / MasterCard</option>
@@ -845,7 +962,7 @@
     </div>
   </div>
 
-  <!-- ADMIN ORDERS MODAL -->
+  <!-- ADMIN ORDERS & SHIPPING WAYBILLS MODAL -->
   <div
     id="ordersModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
@@ -854,10 +971,13 @@
   >
     <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl p-6 sm:p-8">
       <div class="flex items-center justify-between pb-4 border-b border-hairline">
-        <h3 class="font-serif text-2xl text-obsidian">Orders</h3>
+        <div>
+          <h3 id="ordersModalTitle" class="font-serif text-2xl text-obsidian">Orders &amp; Shipping Waybills</h3>
+          <p class="text-[11px] text-muted mt-0.5">Thermal Label Ready • 80mm × 60mm</p>
+        </div>
         <button id="closeOrdersBtn" type="button" class="w-8 h-8 rounded-full border border-hairline text-obsidian hover:bg-obsidian hover:text-goldLight flex items-center justify-center cursor-pointer">✕</button>
       </div>
-      <div id="ordersListContainer" class="mt-4 space-y-3"></div>
+      <div id="ordersListContainer" class="mt-4 space-y-5"></div>
     </div>
   </div>
 
@@ -1585,6 +1705,105 @@
         : val.toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US');
       return state.lang === 'ar' ? `${formattedNumber} ج.م` : `${formattedNumber} EGP`;
     }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatOrderDate(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      if (Number.isNaN(d.getTime())) return '2026-12-11';
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function buildWaybillTableHTML(ord, fallbackIndex) {
+      const trackingCode = escapeHtml(ord.orderNumber || `ORD-${1001 + fallbackIndex}`);
+      const dateStr = escapeHtml(formatOrderDate(ord.createdAt));
+      const custName = escapeHtml(ord.customerName || 'عميل');
+      const rawPhone = String(ord.customerPhone || '').replace(/^\+20\s*/, '').trim();
+      const displayPhone = escapeHtml(rawPhone.startsWith('0') ? rawPhone : (rawPhone ? `0${rawPhone}` : '01000000000'));
+      const govArea = escapeHtml([ord.governorate, ord.area].filter(Boolean).join(' - ') || 'غير محدد');
+      const fullAddr = escapeHtml(
+        ord.street
+          ? `${ord.street}${ord.district ? `، ${ord.district}` : ''}${ord.buildingNumber ? `، مبنى ${ord.buildingNumber}` : ''}`
+          : (ord.customerAddress || '—')
+      );
+      const itemsText = (ord.items || [])
+        .map((i) => `${escapeHtml(i.title)} (${escapeHtml(i.size || '')}) ${i.qty}x`)
+        .join(' + ') || '—';
+
+      const totalNum = Number(ord.total || 0).toLocaleString('en-US');
+      const payTag = ord.paymentMethod === 'COD' || !ord.paymentMethod ? '(COD)' : `(${escapeHtml(ord.paymentMethod)})`;
+      const amountLine = `جنيه مصري ${totalNum} ${payTag}`;
+      const notesText = escapeHtml(ord.deliveryNotes || '—');
+
+      return `
+        <table class="waybill-table">
+          <thead>
+            <tr>
+              <th colspan="2" class="waybill-header">بوليصة شحن وتوصيل طلبات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="wb-label">رقم الأوردر / التتبع:</td>
+              <td class="wb-value font-bold">${trackingCode}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">التاريخ:</td>
+              <td class="wb-value">${dateStr}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">اسم العميل:</td>
+              <td class="wb-value font-bold">${custName}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">رقم الموبايل:</td>
+              <td class="wb-value font-bold" dir="ltr">${displayPhone}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">المحافظة / المنطقة:</td>
+              <td class="wb-value">${govArea}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">العنوان بالتفصيل:</td>
+              <td class="wb-value">${fullAddr}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">محتوى الشحنة:</td>
+              <td class="wb-value">${itemsText}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">المبلغ المطلوب تحصيله:</td>
+              <td class="wb-value font-bold">${amountLine}</td>
+            </tr>
+            <tr>
+              <td class="wb-label">ملاحظات التوصيل:</td>
+              <td class="wb-value">${notesText}</td>
+            </tr>
+            <tr>
+              <td colspan="2" class="wb-footer">شكراً لتعاملكم معنا • يرجى التأكد من سلامة الشحنة عند الاستلام</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    window.printThermalWaybill = function(orderIndex) {
+      const ord = state.orders[orderIndex];
+      if (!ord) return;
+      const fallbackIdx = Math.max(0, state.orders.length - 1 - orderIndex);
+      const printArea = document.getElementById('thermalPrintArea');
+      printArea.innerHTML = buildWaybillTableHTML(ord, fallbackIdx);
+      window.print();
+    };
 
     function calculateBagTotals() {
       const rawSubtotal = state.bag.reduce((sum, item) => {
@@ -2320,20 +2539,28 @@
         return;
       }
 
-      container.innerHTML = state.orders.map((ord) => `
-        <div class="p-4 bg-offwhite border border-hairline text-xs space-y-1.5">
-          <div class="flex items-center justify-between font-semibold text-obsidian">
-            <span>${ord.customerName || 'Customer'} • ${ord.customerPhone || ''}</span>
-            <span>${formatEGP(ord.total || 0)}</span>
+      container.innerHTML = state.orders.map((ord, idx) => {
+        const fallbackIdx = Math.max(0, state.orders.length - 1 - idx);
+        const orderNum = escapeHtml(ord.orderNumber || `ORD-${1001 + fallbackIdx}`);
+        return `
+          <div class="p-3.5 bg-offwhite border border-hairline rounded space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-semibold text-obsidian">${orderNum} • ${escapeHtml(ord.customerName || '')}</span>
+              <button
+                type="button"
+                onclick="window.printThermalWaybill(${idx})"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/50 rounded text-xs font-medium cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+                </svg>
+                <span>طباعة بوليصة (80×60 مم)</span>
+              </button>
+            </div>
+            ${buildWaybillTableHTML(ord, fallbackIdx)}
           </div>
-          <p class="text-muted">${ord.country || 'Egypt'}${ord.governorate ? ` / ${ord.governorate}` : ''}${ord.area ? ` / ${ord.area}` : ''} — ${ord.customerAddress || ''} — ${ord.paymentMethod || ''}${ord.promoCode ? ` • Promo: ${ord.promoCode} (-${formatEGP(ord.discount || 0)})` : ''}</p>
-          ${ord.customerEmail ? `<p class="text-muted">Email: ${ord.customerEmail}</p>` : ''}
-          ${ord.deliveryNotes ? `<p class="text-goldDark">Notes: ${ord.deliveryNotes}</p>` : ''}
-          <div class="text-ink/85 pt-1 border-t border-hairline">
-            ${(ord.items || []).map((i) => `<div>• ${i.title} (${i.color} / ${i.size}) × ${i.qty}</div>`).join('')}
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     let toastTimer = null;
@@ -2581,8 +2808,8 @@
           const prod = state.products.find((p) => p.id === item.productId);
           const col = prod?.colors?.[item.colorIndex] || prod?.colors?.[0];
           return {
-            title: prod?.title?.[state.lang] || prod?.title?.en || item.productId,
-            color: col?.name?.[state.lang] || col?.name?.en || 'Obsidian',
+            title: prod?.title?.ar || prod?.title?.en || item.productId,
+            color: col?.name?.ar || col?.name?.en || 'Obsidian',
             size: item.size,
             qty: item.qty,
             priceEGP: Number(prod?.priceEGP || 0)
@@ -2590,9 +2817,11 @@
         });
 
         const { rawSubtotal, discount, finalTotal } = calculateBagTotals();
-        const fullAddress = `${street}, ${district}, Bldg ${building}`;
+        const fullAddress = `${street}، ${district}، مبنى ${building}`;
+        const nextOrderNumber = `ORD-${1001 + state.orders.length}`;
 
         const orderDoc = {
+          orderNumber: nextOrderNumber,
           customerPhone: `+20 ${phone}`,
           customerName: name,
           customerEmail: document.getElementById('custEmail').value.trim(),
