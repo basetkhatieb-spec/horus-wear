@@ -1748,18 +1748,29 @@
       const brandHomeLink = document.getElementById('brandHomeLink');
       let longPressTimer = null;
       let longPressTriggered = false;
+      let logoClickCount = 0;
 
       if (state.isAdmin) {
         adminBtn.classList.remove('hidden');
       }
+
+      const revealAdminBtn = () => {
+        adminBtn.classList.remove('hidden');
+        showToast(state.lang === 'ar' ? 'تم إظهار زر الإدارة' : 'Admin button revealed');
+      };
+
+      const hideAdminBtn = () => {
+        adminBtn.classList.add('hidden');
+        showToast(state.lang === 'ar' ? 'تم إخفاء زر الإدارة' : 'Admin button hidden');
+      };
 
       const startLongPress = () => {
         longPressTriggered = false;
         clearTimeout(longPressTimer);
         longPressTimer = setTimeout(() => {
           longPressTriggered = true;
-          adminBtn.classList.remove('hidden');
-          showToast(state.lang === 'ar' ? 'تم إظهار زر الإدارة' : 'Admin button revealed');
+          logoClickCount = 0;
+          revealAdminBtn();
         }, 5000);
       };
 
@@ -1772,10 +1783,21 @@
       ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((evt) => {
         brandHomeLink.addEventListener(evt, cancelLongPress);
       });
+
       brandHomeLink.addEventListener('click', (e) => {
         if (longPressTriggered) {
           e.preventDefault();
           longPressTriggered = false;
+          return;
+        }
+        logoClickCount++;
+        if (logoClickCount >= 5) {
+          logoClickCount = 0;
+          if (adminBtn.classList.contains('hidden')) {
+            revealAdminBtn();
+          } else {
+            hideAdminBtn();
+          }
         }
       });
 
