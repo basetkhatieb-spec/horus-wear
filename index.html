@@ -88,9 +88,28 @@
 </head>
 <body class="bg-offwhite text-ink selection:bg-obsidian selection:text-goldLight min-h-screen flex flex-col">
 
-  <!-- Top Announcement / Editorial Bar -->
-  <div class="bg-obsidian text-offwhite text-[11px] tracking-wideLabel uppercase py-2 px-4 text-center border-b border-gold/25">
-    <span id="announcementText">AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO &amp; ALEXANDRIA DELIVERY OVER 3,500 EGP</span>
+  <!-- FIRST ELEMENT AT TOP: HORUS WEAR EMBLEM SHOWCASE -->
+  <div id="topEmblemShowcase" class="bg-obsidian text-offwhite border-b border-gold/40 py-4 px-4 sm:px-8">
+    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-gold shadow-lg bg-obsidian shrink-0">
+          <img
+            id="topShowcaseEmblemImg"
+            alt="HORUS WEAR Emblem"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div>
+          <span class="block font-serif text-lg sm:text-xl tracking-editorial text-goldLight">HORUS — WEAR</span>
+          <span id="topShowcaseSub" class="block text-[11px] tracking-wideLabel text-offwhite/75 uppercase">
+            SOLAR HERITAGE EDITORIAL • CAIRO &amp; ALEXANDRIA
+          </span>
+        </div>
+      </div>
+      <span id="announcementText" class="text-[11px] tracking-wideLabel uppercase text-gold text-center sm:text-end">
+        AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY DELIVERY OVER 3,500 EGP
+      </span>
+    </div>
   </div>
 
   <!-- Sticky Minimalist Editorial Header -->
@@ -318,14 +337,14 @@
       <div id="productGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-y-12"></div>
     </section>
 
-    <!-- SECOND FULL-BLEED EDITORIAL BANNER -->
+    <!-- SECOND FULL-BLEED EDITORIAL BANNER (MENSWEAR STUDIO) -->
     <section aria-label="Secondary Editorial Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-charcoal">
       <img
         id="secondaryBannerImg"
-        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=85"
-        alt="HORUS WEAR Essentials & Studio Lookbook"
+        src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1800&q=85"
+        alt="HORUS WEAR Menswear Studio Lookbook"
         class="w-full h-full object-cover object-top opacity-75"
-        onerror="this.onerror=null; this.src=createFallbackEditorialDataUrl('HORUS WEAR | ESSENTIALS', '#151518', '#C8A24A');"
+        onerror="this.onerror=null; this.src=createFallbackEditorialDataUrl('HORUS WEAR | MENSWEAR STUDIO', '#151518', '#C8A24A');"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/50 to-transparent"></div>
       <div class="relative z-10 max-w-[1600px] mx-auto h-full px-5 sm:px-10 lg:px-14 flex flex-col justify-center">
@@ -710,50 +729,50 @@
 
     function createHorusEmblemDataUrl() {
       const c = document.createElement("canvas");
-      c.width = 240;
-      c.height = 240;
+      c.width = 260;
+      c.height = 260;
       const ctx = c.getContext("2d");
 
       ctx.fillStyle = "#0B0B0C";
       ctx.beginPath();
-      ctx.arc(120, 120, 118, 0, Math.PI * 2);
+      ctx.arc(130, 130, 128, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.strokeStyle = "#C8A24A";
       ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.arc(120, 120, 108, 0, Math.PI * 2);
+      ctx.arc(130, 130, 116, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(120, 120, 88, 0, Math.PI * 2);
+      ctx.arc(130, 130, 96, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.strokeStyle = "#DFC078";
       ctx.fillStyle = "#DFC078";
       ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.moveTo(64, 112);
-      ctx.quadraticCurveTo(120, 72, 174, 108);
-      ctx.quadraticCurveTo(125, 134, 64, 112);
+      ctx.moveTo(70, 120);
+      ctx.quadraticCurveTo(130, 78, 188, 116);
+      ctx.quadraticCurveTo(135, 144, 70, 120);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(120, 106, 13, 0, Math.PI * 2);
+      ctx.arc(130, 114, 14, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(116, 120);
-      ctx.lineTo(116, 152);
-      ctx.quadraticCurveTo(116, 166, 100, 166);
+      ctx.moveTo(125, 128);
+      ctx.lineTo(125, 162);
+      ctx.quadraticCurveTo(125, 176, 108, 176);
       ctx.stroke();
 
       ctx.fillStyle = "#C8A24A";
-      ctx.font = "700 18px sans-serif";
+      ctx.font = "700 19px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("HORUS", 120, 192);
-      ctx.font = "600 10px sans-serif";
-      ctx.fillText("WEAR", 120, 207);
+      ctx.fillText("HORUS", 130, 206);
+      ctx.font = "600 11px sans-serif";
+      ctx.fillText("WEAR", 130, 222);
 
       return c.toDataURL("image/png");
     }
@@ -808,6 +827,7 @@
     }
 
     const HORUS_EMBLEM = createHorusEmblemDataUrl();
+    document.getElementById("topShowcaseEmblemImg").src = HORUS_EMBLEM;
     document.getElementById("headerLogoImg").src = HORUS_EMBLEM;
     document.getElementById("bannerLogoImg").src = HORUS_EMBLEM;
     document.getElementById("footerLogoImg").src = HORUS_EMBLEM;
@@ -815,7 +835,7 @@
     const I18N = {
       en: {
         langToggle: 'العربية',
-        announcement: 'AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO & ALEXANDRIA DELIVERY OVER 3,500 EGP',
+        announcement: 'AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY DELIVERY OVER 3,500 EGP',
         nav: {
           all: 'All',
           new: 'New',
@@ -880,7 +900,7 @@
       },
       ar: {
         langToggle: 'English',
-        announcement: 'مجموعة الخريف والشتاء — كبسولة التراث الشمسي • توصيل مجاني في القاهرة والإسكندرية للطلبات فوق ٣,٥٠٠ ج.م',
+        announcement: 'مجموعة الخريف والشتاء — كبسولة التراث الشمسي • توصيل مجاني للطلبات فوق ٣,٥٠٠ ج.م',
         nav: {
           all: 'الكل',
           new: 'جديد',
@@ -971,25 +991,25 @@
       },
       {
         id: 'gilded-column-blazer',
-        categories: ['new', 'womenswear', 'editorial'],
+        categories: ['new', 'menswear', 'editorial'],
         priceEGP: 5900,
         tag: { en: 'Editorial', ar: 'إديتوريال' },
-        title: { en: 'Gilded Column Belted Blazer', ar: 'بليزر كولومن بحزام ولمسة ذهبية' },
-        categoryLabel: { en: 'Womenswear • Tailoring', ar: 'نسائي • تفصيل راقٍ' },
+        title: { en: 'Gilded Column Tailored Blazer', ar: 'بليزر كولومن مفصل بلمسة ذهبية' },
+        categoryLabel: { en: 'Menswear • Tailoring', ar: 'رجالي • تفصيل راقٍ' },
         description: {
-          en: 'Fluid draped crepe blazer cinching at the waist with an adjustable brushed gold buckle belt and elongated cuffs.',
-          ar: 'بليزر كريب انسيابي يحدد الخصر بحزام بإبزيم ذهبي مصقول وأساور طويلة بتصميم متوازن.',
+          en: 'Structured tailored blazer with clean lapels, obsidian weave, and subtle brushed gold hardware.',
+          ar: 'بليزر مفصل بقصة متزنة وأقمشة سوداء عميقة مع لمسة ذهبية مصقولة.',
         },
         styling: {
-          en: 'Pair with monochrome straight trousers and pointed leather mules to elongate the vertical line.',
-          ar: 'يتناغم مع بنطلون مستقيم أحادي اللون وحذاء جلدي لإبراز الطول والانسيابية.',
+          en: 'Pair with crisp trousers and minimal leather footwear for an editorial look.',
+          ar: 'يتناغم مع بنطلون أنيق وحذاء جلدي لإطلالة متكاملة.',
         },
-        image: 'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=900&q=80',
+        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Warm Metallic Gold', ar: 'ذهبي معدني دافئ' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Warm Metallic Gold', ar: 'ذهبي معدني دافئ' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80' },
         ],
-        sizes: ['XS', 'S', 'M', 'L'],
+        sizes: ['S', 'M', 'L', 'XL'],
         updatedAt: 1700000007
       },
       {
@@ -1039,26 +1059,26 @@
         updatedAt: 1700000005
       },
       {
-        id: 'cartouche-silk-dress',
-        categories: ['womenswear', 'editorial', 'new'],
+        id: 'cartouche-field-jacket',
+        categories: ['menswear', 'editorial', 'new'],
         priceEGP: 5200,
         tag: { en: 'Limited', ar: 'إصدار محدود' },
-        title: { en: 'Cartouche Draped Midi Dress', ar: 'فستان كارتوش ميدي انسيابي' },
-        categoryLabel: { en: 'Womenswear • Dresses', ar: 'نسائي • فساتين' },
+        title: { en: 'Cartouche Structured Field Jacket', ar: 'جاكيت كارتوش منظم بإصدار محدود' },
+        categoryLabel: { en: 'Menswear • Outerwear', ar: 'رجالي • معاطف خفيفة' },
         description: {
-          en: 'Bias-cut satin-backed crepe dress with an asymmetric neckline and subtle gold-plated collar hardware.',
-          ar: 'فستان بقصة مائلة بقماش كريب ناعم مع ياقة غير متماثلة وحلية معدنية ذهبية راقية.',
+          en: 'Structured outerwear piece with clean pockets and subtle gold-tone detailing.',
+          ar: 'قطعة خارجية منظمة بجيوب عملية ولمسات ذهبية راقية.',
         },
         styling: {
-          en: 'Style with an obsidian structured clutch and minimal gold hoop earrings.',
-          ar: 'يُنسّق مع حقيبة كلاتش سوداء منظمة وأقراط ذهبية ناعمة.',
+          en: 'Style with a dark knit and clean trousers for everyday contrast.',
+          ar: 'يُنسّق مع كنزة داكنة وبنطلون منسق لإطلالة متوازنة.',
         },
-        image: 'https://images.unsplash.com/photo-1539008835657-5e8e960a0afe?auto=format&fit=crop&w=900&q=80',
+        image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1539008835657-5e8e960a0afe?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Antique Gold Hardware', ar: 'تفاصيل ذهبية عتيقة' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1539008835657-5e8e960a0afe?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Antique Gold Hardware', ar: 'تفاصيل ذهبية عتيقة' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80' },
         ],
-        sizes: ['XS', 'S', 'M', 'L'],
+        sizes: ['S', 'M', 'L', 'XL'],
         updatedAt: 1700000004
       },
       {
