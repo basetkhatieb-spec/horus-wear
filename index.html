@@ -99,11 +99,11 @@
 
       <!-- Left: Brand Emblem + Wordmark -->
       <a href="#top" id="brandHomeLink" class="flex items-center gap-3 shrink-0 group focus:outline-none select-none">
-        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-obsidian border border-gold/60 shadow-sm flex items-center justify-center shrink-0">
+        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden flex items-center justify-center shrink-0">
           <img
             id="headerLogoImg"
             alt="HORUS WEAR Emblem"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-contain"
           />
         </div>
 
@@ -191,11 +191,11 @@
     <section aria-label="Campaign Hero" class="relative w-full h-[72vh] sm:h-[80vh] min-h-[500px] max-h-[880px] overflow-hidden bg-obsidian flex items-center justify-center">
       <div class="relative z-10 max-w-[1600px] mx-auto w-full h-full px-5 sm:px-10 lg:px-14 pb-10 sm:pb-14 pt-8 flex flex-col justify-between">
         <div class="flex-1 flex flex-col items-center justify-center text-center">
-          <div class="w-44 h-44 sm:w-60 sm:h-60 rounded-full overflow-hidden border-2 border-gold shadow-2xl bg-obsidian flex items-center justify-center">
+          <div class="w-44 h-44 sm:w-60 sm:h-60 rounded-full overflow-hidden flex items-center justify-center shadow-2xl">
             <img
               id="heroImage"
               alt="HORUS WEAR Emblem Banner"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain"
             />
           </div>
         </div>
@@ -240,11 +240,11 @@
     <section class="bg-paper border-y border-hairline py-8 sm:py-10 px-4 sm:px-8">
       <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-4 sm:gap-5">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-obsidian border-2 border-gold shadow-md flex items-center justify-center shrink-0">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-md">
             <img
               id="bannerLogoImg"
               alt="HORUS WEAR Official Emblem"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain"
             />
           </div>
 
@@ -357,11 +357,11 @@
     <div class="max-w-[1600px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
       <div class="md:col-span-5">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-full overflow-hidden border border-gold/60 bg-charcoal shrink-0">
+          <div class="w-11 h-11 rounded-full overflow-hidden shrink-0">
             <img
               id="footerLogoImg"
               alt="HORUS WEAR Emblem"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-contain"
             />
           </div>
           <div>
@@ -701,54 +701,49 @@
     const productsColRef = collection(db, "products");
     const ordersColRef = collection(db, "orders");
 
-    function createHorusEmblemDataUrl() {
-      const c = document.createElement("canvas");
-      c.width = 400;
-      c.height = 400;
-      const ctx = c.getContext("2d");
+    // Extract & crop the circular HORUS WEAR logo cleanly without the outer blurred background
+    function buildTransparentLogoFromImage() {
+      return new Promise((resolve) => {
+        const srcImg = new Image();
+        srcImg.crossOrigin = "anonymous";
+        srcImg.onload = () => {
+          const w = srcImg.width;
+          const h = srcImg.height;
+          const tmp = document.createElement("canvas");
+          tmp.width = w;
+          tmp.height = h;
+          const tctx = tmp.getContext("2d");
+          tctx.drawImage(srcImg, 0, 0);
 
-      ctx.fillStyle = "#0B0B0C";
-      ctx.beginPath();
-      ctx.arc(200, 200, 196, 0, Math.PI * 2);
-      ctx.fill();
+          const cx = w * 0.4995;
+          const cy = h * 0.4595;
+          const rClean = Math.min(w, h) * 0.406;
 
-      ctx.strokeStyle = "#C8A24A";
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.arc(200, 200, 180, 0, Math.PI * 2);
-      ctx.stroke();
+          const out = document.createElement("canvas");
+          out.width = 800;
+          out.height = 800;
+          const octx = out.getContext("2d");
 
-      ctx.beginPath();
-      ctx.arc(200, 200, 150, 0, Math.PI * 2);
-      ctx.stroke();
+          octx.save();
+          octx.beginPath();
+          octx.arc(400, 400, 398, 0, Math.PI * 2);
+          octx.closePath();
+          octx.clip();
 
-      ctx.strokeStyle = "#DFC078";
-      ctx.fillStyle = "#DFC078";
-      ctx.lineWidth = 9;
-      ctx.beginPath();
-      ctx.moveTo(108, 185);
-      ctx.quadraticCurveTo(200, 122, 290, 178);
-      ctx.quadraticCurveTo(208, 220, 108, 185);
-      ctx.stroke();
+          const sx = cx - rClean;
+          const sy = cy - rClean;
+          const sw = rClean * 2;
+          const sh = rClean * 2;
+          octx.drawImage(tmp, sx, sy, sw, sh, 0, 0, 800, 800);
+          octx.restore();
 
-      ctx.beginPath();
-      ctx.arc(200, 176, 22, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(192, 198);
-      ctx.lineTo(192, 248);
-      ctx.quadraticCurveTo(192, 270, 166, 270);
-      ctx.stroke();
-
-      ctx.fillStyle = "#C8A24A";
-      ctx.font = "700 28px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("HORUS", 200, 318);
-      ctx.font = "600 16px sans-serif";
-      ctx.fillText("WEAR", 200, 342);
-
-      return c.toDataURL("image/png");
+          resolve(out.toDataURL("image/png"));
+        };
+        srcImg.onerror = () => {
+          resolve("");
+        };
+        srcImg.src = "WhatsApp Image 2026-12-10 at 9.03.06 PM.jpeg";
+      });
     }
 
     window.createHoodiePortraitDataUrl = function() {
@@ -828,11 +823,21 @@
       });
     }
 
-    const HORUS_EMBLEM = createHorusEmblemDataUrl();
-    document.getElementById("heroImage").src = HORUS_EMBLEM;
-    document.getElementById("headerLogoImg").src = HORUS_EMBLEM;
-    document.getElementById("bannerLogoImg").src = HORUS_EMBLEM;
-    document.getElementById("footerLogoImg").src = HORUS_EMBLEM;
+    buildTransparentLogoFromImage().then((logoDataUrl) => {
+      const finalLogoSrc = logoDataUrl || "WhatsApp Image 2026-12-10 at 9.03.06 PM.jpeg";
+      document.getElementById("heroImage").src = finalLogoSrc;
+      document.getElementById("headerLogoImg").src = finalLogoSrc;
+      document.getElementById("bannerLogoImg").src = finalLogoSrc;
+      document.getElementById("footerLogoImg").src = finalLogoSrc;
+
+      let favicon = document.querySelector("link[rel='icon']");
+      if (!favicon) {
+        favicon = document.createElement("link");
+        favicon.rel = "icon";
+        document.head.appendChild(favicon);
+      }
+      favicon.href = finalLogoSrc;
+    });
 
     const I18N = {
       en: {
