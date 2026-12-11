@@ -98,7 +98,7 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
 
       <!-- Left: Brand Emblem + Wordmark -->
-      <a href="#top" id="brandHomeLink" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+      <a href="#top" id="brandHomeLink" class="flex items-center gap-3 shrink-0 group focus:outline-none select-none">
         <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-obsidian border border-gold/60 shadow-sm flex items-center justify-center shrink-0">
           <img
             id="headerLogoImg"
@@ -128,7 +128,7 @@
         <button
           id="adminToggleBtn"
           type="button"
-          class="px-3 py-1.5 rounded-full border border-hairline hover:border-gold text-[11px] font-medium tracking-wideLabel uppercase text-obsidian bg-offwhite hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
+          class="hidden px-3 py-1.5 rounded-full border border-hairline hover:border-gold text-[11px] font-medium tracking-wideLabel uppercase text-obsidian bg-offwhite hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
         >
           <span id="adminBtnLabel">Admin</span>
         </button>
@@ -1744,6 +1744,41 @@
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
 
+      const adminBtn = document.getElementById('adminToggleBtn');
+      const brandHomeLink = document.getElementById('brandHomeLink');
+      let longPressTimer = null;
+      let longPressTriggered = false;
+
+      if (state.isAdmin) {
+        adminBtn.classList.remove('hidden');
+      }
+
+      const startLongPress = () => {
+        longPressTriggered = false;
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          longPressTriggered = true;
+          adminBtn.classList.remove('hidden');
+          showToast(state.lang === 'ar' ? 'تم إظهار زر الإدارة' : 'Admin button revealed');
+        }, 5000);
+      };
+
+      const cancelLongPress = () => {
+        clearTimeout(longPressTimer);
+      };
+
+      brandHomeLink.addEventListener('mousedown', startLongPress);
+      brandHomeLink.addEventListener('touchstart', startLongPress, { passive: true });
+      ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((evt) => {
+        brandHomeLink.addEventListener(evt, cancelLongPress);
+      });
+      brandHomeLink.addEventListener('click', (e) => {
+        if (longPressTriggered) {
+          e.preventDefault();
+          longPressTriggered = false;
+        }
+      });
+
       document.getElementById('langToggleBtn').addEventListener('click', () => {
         state.lang = state.lang === 'en' ? 'ar' : 'en';
         applyLanguage();
@@ -1850,7 +1885,7 @@
         }
       });
 
-      document.getElementById('adminToggleBtn').addEventListener('click', () => {
+      adminBtn.addEventListener('click', () => {
         if (state.isAdmin) {
           state.isAdmin = false;
           sessionStorage.removeItem('horus_admin_2026');
