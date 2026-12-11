@@ -476,7 +476,7 @@
     </div>
   </div>
 
-  <!-- SLIDE-OVER SHOPPING BAG DRAWER WITH ORDER CHECKOUT -->
+  <!-- SLIDE-OVER CHECKOUT DRAWER -->
   <div
     id="bagBackdrop"
     class="fixed inset-0 z-50 hidden bg-obsidian/65 backdrop-blur-xs drawer-backdrop opacity-0"
@@ -484,66 +484,266 @@
 
   <aside
     id="bagDrawer"
-    aria-label="Shopping Bag"
+    aria-label="Checkout"
     class="fixed top-0 bottom-0 right-0 rtl:right-auto rtl:left-0 z-50 w-full max-w-md bg-paper text-ink border-l rtl:border-l-0 rtl:border-r border-gold/40 shadow-2xl flex flex-col translate-x-full rtl:-translate-x-full drawer-panel-ltr"
   >
-    <div class="px-6 py-5 border-b border-hairline flex items-center justify-between bg-obsidian text-offwhite">
-      <div class="flex items-center gap-2.5">
-        <span id="bagDrawerTitle" class="font-serif text-xl tracking-wide text-paper">Shopping Bag</span>
-        <span id="bagDrawerCount" class="px-2 py-0.5 text-[11px] bg-gold text-obsidian font-semibold rounded-full">0</span>
-      </div>
+    <!-- Top Brand Header Bar -->
+    <div class="px-5 py-2.5 border-b border-hairline/80 flex items-center justify-between bg-paper shrink-0">
       <button
         id="closeBagBtn"
         type="button"
-        aria-label="Close Bag"
-        class="w-8 h-8 rounded-full border border-gold/40 text-goldLight hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer"
+        aria-label="Close"
+        class="w-8 h-8 rounded-full bg-offwhite hover:bg-hairline text-ink flex items-center justify-center transition-colors cursor-pointer"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
+
+      <div class="w-9 h-9 rounded-full overflow-hidden border border-gold/60 bg-obsidian flex items-center justify-center">
+        <img id="drawerBrandLogoImg" alt="HORUS WEAR" class="w-full h-full object-cover" />
+      </div>
+
+      <span class="w-8 h-8 inline-flex items-center justify-center text-ink">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+      </span>
     </div>
 
-    <div id="bagItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 divide-y divide-hairline"></div>
-
-    <div class="p-6 bg-offwhite border-t border-hairline overflow-y-auto max-h-[60vh]">
-      <div class="flex items-center justify-between text-xs uppercase tracking-wideLabel text-muted mb-2">
-        <span id="bagShippingLabel">Shipping</span>
-        <span id="bagShippingValue" class="text-obsidian font-medium">Complimentary over 3,500 EGP</span>
-      </div>
-      <div class="flex items-baseline justify-between pt-2 border-t border-hairline">
-        <span id="bagSubtotalLabel" class="text-xs uppercase tracking-editorial font-semibold text-obsidian">Subtotal</span>
-        <span id="bagSubtotalValue" class="text-lg font-semibold text-obsidian tabular-nums">0 EGP</span>
-      </div>
-
+    <!-- Collapsible Order Summary Bar -->
+    <div class="border-b border-hairline bg-paper shrink-0">
       <button
-        id="checkoutBtn"
+        id="toggleOrderSummaryBtn"
         type="button"
-        class="mt-4 w-full py-3.5 px-5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/60 text-xs uppercase tracking-editorial font-semibold transition-colors cursor-pointer"
+        class="w-full px-5 py-3 flex items-center justify-between text-xs hover:bg-offwhite/60 transition-colors cursor-pointer"
       >
-        Proceed to Checkout
+        <div class="flex items-center gap-3">
+          <img id="summaryThumbImg" alt="" class="w-10 h-10 rounded border border-hairline object-cover hidden" />
+          <span id="orderSummaryToggleLabel" class="font-medium text-ink">Order summary</span>
+          <span id="orderSummaryCountParen" class="text-muted">(0)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="orderSummaryTopPrice" class="font-semibold text-ink tabular-nums">0.00 EGP</span>
+          <span id="orderSummaryChevron" class="text-muted text-[10px]">⌄</span>
+        </div>
       </button>
+      <div id="bagItemsContainer" class="hidden max-h-56 overflow-y-auto px-5 py-3 divide-y divide-hairline bg-offwhite/50 border-t border-hairline/70"></div>
+    </div>
 
-      <form id="checkoutForm" class="hidden mt-4 space-y-2.5 bg-paper p-3.5 border border-hairline">
-        <input id="custName" type="text" required placeholder="Full Name" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite focus:outline-none focus:border-obsidian" />
-        <input id="custPhone" type="tel" required placeholder="Phone (e.g. 010xxxxxxxx)" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite focus:outline-none focus:border-obsidian" />
-        <input id="custAddress" type="text" required placeholder="Governorate / Address" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite focus:outline-none focus:border-obsidian" />
-        <select id="custPayment" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite focus:outline-none focus:border-obsidian">
-          <option value="COD">Cash on Delivery</option>
-          <option value="InstaPay">InstaPay</option>
-          <option value="Vodafone Cash">Vodafone Cash</option>
-          <option value="Card">VISA / MasterCard</option>
-        </select>
-        <button
-          type="submit"
-          id="confirmOrderBtn"
-          class="w-full py-3 bg-gold text-obsidian hover:bg-goldLight text-xs uppercase tracking-editorial font-semibold transition-colors cursor-pointer"
-        >
-          Confirm Order
-        </button>
-      </form>
+    <!-- Scrollable Checkout Stack -->
+    <div id="checkoutScrollArea" class="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 bg-offwhite/50">
 
-      <div id="bagStatusBanner" class="hidden mt-3 p-3 bg-obsidian text-goldLight text-xs leading-relaxed border border-gold/40"></div>
+      <!-- STEP 1: Contact information -->
+      <div id="step1Card" class="bg-paper border border-hairline rounded-lg p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span id="step1Badge" class="w-6 h-6 rounded-full bg-hairline text-ink text-xs font-semibold flex items-center justify-center">1</span>
+            <h3 id="step1Title" class="text-sm font-semibold text-ink">Contact information</h3>
+          </div>
+          <button id="editStep1Btn" type="button" class="hidden text-[11px] underline text-goldDark cursor-pointer">Edit</button>
+        </div>
+
+        <div id="step1Body" class="space-y-3.5">
+          <div>
+            <label id="phoneFieldLabel" for="custPhone" class="block text-xs text-ink mb-1.5">
+              Phone (for delivery contact)<span class="text-red-600">*</span>
+            </label>
+            <div class="flex items-stretch border border-hairline rounded bg-paper focus-within:border-ink">
+              <div class="px-3 py-2.5 border-e border-hairline text-xs font-medium text-ink flex items-center gap-1.5 shrink-0 select-none">
+                <span>+20</span>
+                <span class="text-[10px] text-muted">⌄</span>
+              </div>
+              <input
+                id="custPhone"
+                type="tel"
+                placeholder="5XXXXXXXXX"
+                class="flex-1 px-3 py-2.5 text-xs bg-paper focus:outline-none tabular-nums"
+              />
+            </div>
+          </div>
+
+          <button
+            id="step1ContinueBtn"
+            type="button"
+            class="w-full py-2.5 px-4 bg-offwhite hover:bg-hairline/70 text-muted border border-hairline/80 rounded text-xs font-medium transition-colors cursor-pointer"
+          >
+            Continue
+          </button>
+        </div>
+
+        <div id="step1Summary" class="hidden text-xs text-muted flex items-center justify-between pt-0.5">
+          <span id="step1SummaryPhone" class="font-medium text-ink tabular-nums"></span>
+        </div>
+      </div>
+
+      <!-- COMBINED STEP 2 & STEP 3 CARD (Matches Reference) -->
+      <div class="bg-paper border border-hairline rounded-lg divide-y divide-hairline">
+
+        <!-- STEP 2: Delivery -->
+        <div id="step2Card" class="p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span id="step2Badge" class="w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center">2</span>
+              <h3 id="step2Title" class="text-sm font-medium text-muted">Delivery</h3>
+            </div>
+            <button id="editStep2Btn" type="button" class="hidden text-[11px] underline text-goldDark cursor-pointer">Edit</button>
+          </div>
+
+          <div id="step2Body" class="hidden space-y-3 pt-1">
+            <div>
+              <label id="fullNameLabel" for="custName" class="block text-xs text-ink mb-1">Full name<span class="text-red-600">*</span></label>
+              <input id="custName" type="text" placeholder="First and last name" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label id="emailLabel" for="custEmail" class="block text-xs text-ink mb-1">Email (for tracking order)</label>
+              <input id="custEmail" type="email" placeholder="example@gmail.com" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label id="countryLabel" for="custCountry" class="block text-xs text-ink mb-1">Country<span class="text-red-600">*</span></label>
+              <select id="custCountry" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink">
+                <option value="Egypt">Egypt</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="govLabel" for="custGovernorate" class="block text-xs text-ink mb-1">Governorate<span class="text-red-600">*</span></label>
+              <select id="custGovernorate" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink">
+                <option value="" id="govDefaultOpt">Select governorate</option>
+              </select>
+            </div>
+
+            <div>
+              <label id="areaLabel" for="custArea" class="block text-xs text-ink mb-1">Area<span class="text-red-600">*</span></label>
+              <select id="custArea" disabled class="w-full px-3 py-2 text-xs border border-hairline rounded bg-offwhite/80 text-muted focus:outline-none focus:border-ink disabled:cursor-not-allowed">
+                <option value="" id="areaDefaultOpt">Select area</option>
+              </select>
+              <p id="areaHelperText" class="text-[11px] text-muted mt-1">Select a governorate to change area</p>
+            </div>
+
+            <div>
+              <label id="streetLabel" for="custStreet" class="block text-xs text-ink mb-1">Street<span class="text-red-600">*</span></label>
+              <input id="custStreet" type="text" placeholder="Enter your street address" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label id="districtLabel" for="custDistrict" class="block text-xs text-ink mb-1">District<span class="text-red-600">*</span></label>
+              <input id="custDistrict" type="text" placeholder="Enter your district" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label id="buildingLabel" for="custBuilding" class="block text-xs text-ink mb-1">Building number<span class="text-red-600">*</span></label>
+              <input id="custBuilding" type="text" placeholder="1234" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink" />
+            </div>
+
+            <button
+              id="step2ContinueBtn"
+              type="button"
+              class="w-full py-2.5 px-4 bg-obsidian text-goldLight hover:bg-charcoal rounded text-xs font-medium transition-colors cursor-pointer"
+            >
+              Continue
+            </button>
+          </div>
+
+          <div id="step2Summary" class="hidden text-xs text-muted space-y-0.5 pt-0.5">
+            <p id="step2SummaryName" class="font-medium text-ink"></p>
+            <p id="step2SummaryAddress"></p>
+          </div>
+        </div>
+
+        <!-- STEP 3: Payment -->
+        <div id="step3Card" class="p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <span id="step3Badge" class="w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center">3</span>
+            <h3 id="step3Title" class="text-sm font-medium text-muted">Payment</h3>
+          </div>
+
+          <div id="step3Body" class="hidden space-y-3 pt-1">
+            <select id="custPayment" class="w-full px-3 py-2 text-xs border border-hairline rounded bg-paper focus:outline-none focus:border-ink">
+              <option value="COD">Cash on Delivery</option>
+              <option value="InstaPay">InstaPay</option>
+              <option value="Vodafone Cash">Vodafone Cash</option>
+              <option value="Card">VISA / MasterCard</option>
+            </select>
+
+            <button
+              id="confirmOrderBtn"
+              type="button"
+              class="w-full py-3 bg-gold text-obsidian hover:bg-goldLight rounded text-xs uppercase tracking-editorial font-semibold transition-colors cursor-pointer"
+            >
+              Confirm Order
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISCOUNTS CARD -->
+      <div class="bg-paper border border-hairline rounded-lg p-4 space-y-2.5">
+        <h3 id="discountsTitle" class="text-sm font-semibold text-ink">Discounts</h3>
+        <label id="couponLabel" for="promoCodeInput" class="block text-xs text-muted">Gift card or coupon code</label>
+        <div class="flex items-center gap-2">
+          <input
+            id="promoCodeInput"
+            type="text"
+            placeholder="Redeem here"
+            class="flex-1 px-3 py-2 text-xs uppercase border border-hairline rounded bg-paper focus:outline-none focus:border-ink"
+          />
+          <button
+            id="applyPromoBtn"
+            type="button"
+            class="px-4 py-2 text-xs font-medium text-ink hover:text-goldDark transition-colors cursor-pointer"
+          >
+            Apply
+          </button>
+        </div>
+        <div id="promoFeedbackRow" class="hidden pt-1 flex items-center justify-between text-[11px]">
+          <span id="promoFeedbackText" class="text-goldDark font-medium"></span>
+          <button id="clearPromoBtn" type="button" class="underline text-muted hover:text-ink cursor-pointer">Remove</button>
+        </div>
+      </div>
+
+      <!-- ADD A NOTE TO THE ORDER TOGGLE -->
+      <div class="bg-paper border border-hairline rounded-lg p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span id="addNoteLabel" class="text-xs font-medium text-ink">Add a note to the order</span>
+          <button
+            id="noteToggleBtn"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            class="w-11 h-6 rounded-full bg-hairline relative transition-colors cursor-pointer"
+          >
+            <span id="noteToggleKnob" class="w-5 h-5 rounded-full bg-paper shadow block translate-x-0.5 transition-transform"></span>
+          </button>
+        </div>
+        <div id="noteInputWrapper" class="hidden pt-1">
+          <input
+            id="custNotes"
+            type="text"
+            placeholder="Delivery notes / landmark..."
+            class="w-full px-3 py-2 text-xs border border-hairline rounded bg-offwhite focus:outline-none focus:border-ink"
+          />
+        </div>
+      </div>
+
+      <div id="bagStatusBanner" class="hidden p-3 bg-obsidian text-goldLight text-xs leading-relaxed rounded border border-gold/40"></div>
+    </div>
+
+    <!-- STICKY BOTTOM TOTAL BAR -->
+    <div class="px-5 py-3.5 bg-paper border-t border-hairline shrink-0">
+      <div id="bagDiscountRow" class="hidden items-center justify-between text-[11px] text-goldDark font-medium mb-1">
+        <span id="bagDiscountLabel">Discount</span>
+        <span id="bagDiscountValue" class="tabular-nums">-0.00 EGP</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <span id="bagTotalLabel" class="text-sm font-medium text-ink">Total</span>
+          <span class="text-xs text-muted">⌄</span>
+        </div>
+        <span id="bagSubtotalValue" class="text-sm font-semibold text-ink tabular-nums">0.00 EGP</span>
+      </div>
     </div>
   </aside>
 
@@ -686,6 +886,39 @@
 
     const ADMIN_PIN = "2026";
 
+    const GOVERNORATES_AREAS = {
+      "Alexandria": ["Sidi Beshr", "Smouha", "Stanley", "Sporting", "Gleem", "Miami", "Mandara", "Louran", "Kafr Abdo", "Mahatet El Raml"],
+      "Cairo": ["Nasr City", "New Cairo", "Maadi", "Zamalek", "Heliopolis", "Downtown", "Sheikh Zayed", "Mokattam", "Garden City"],
+      "Giza": ["Dokki", "Mohandessin", "6th of October", "Haram", "Faisal", "Sheikh Zayed"],
+      "Dakahlia": ["Mansoura", "Talkha", "Mit Ghamr", "Belqas", "Sherbin"],
+      "Sharqia": ["Zagazig", "10th of Ramadan", "Belbeis", "Abu Kabir"],
+      "Gharbia": ["Tanta", "El Mahalla El Kubra", "Kafr El Zayat", "Zefta"],
+      "Monufia": ["Shibin El Kom", "Sadat City", "Menouf", "Ashmoun"],
+      "Beheira": ["Damanhur", "Kafr El Dawwar", "Rashid", "Etay El Baroud"],
+      "Qalyubia": ["Banha", "Shubra El Kheima", "Obour City", "Qalyub"],
+      "Port Said": ["Port Fouad", "Al Arab", "Al Manakh"],
+      "Suez": ["Arbaeen", "Faisal", "Suez"],
+      "Ismailia": ["Ismailia", "Fayed", "Qantara"],
+      "Damietta": ["New Damietta", "Damietta", "Ras El Bar"],
+      "Kafr El Sheikh": ["Kafr El Sheikh", "Desouk", "Baltim"],
+      "Fayoum": ["Fayoum", "Itsa", "Sinnuris"],
+      "Beni Suef": ["Beni Suef", "New Beni Suef", "Wasta"],
+      "Minya": ["Minya", "New Minya", "Mallawi"],
+      "Assiut": ["Assiut", "New Assiut", "Dairut"],
+      "Sohag": ["Sohag", "Akhmim", "Tahta"],
+      "Qena": ["Qena", "Nag Hammadi", "Qus"],
+      "Luxor": ["Luxor", "Karnak", "Esna"],
+      "Aswan": ["Aswan", "Kom Ombo", "Edfu"],
+      "Red Sea": ["Hurghada", "El Gouna", "Safaga", "Marsa Alam"],
+      "Matrouh": ["Marsa Matrouh", "El Alamein", "North Coast"]
+    };
+
+    const PROMO_CODES = {
+      HORUS10: { type: "percent", value: 10, minSubtotal: 0, labelEn: "10% off applied", labelAr: "تم تطبيق خصم ١٠٪" },
+      HORUS2026: { type: "percent", value: 15, minSubtotal: 0, labelEn: "15% VIP discount applied", labelAr: "تم تطبيق خصم ١٥٪" },
+      VIP500: { type: "fixed", value: 500, minSubtotal: 2000, labelEn: "500 EGP off (orders 2,000+ EGP)", labelAr: "خصم ٥٠٠ ج.م للطلبات فوق ٢٠٠٠ ج.م" },
+    };
+
     const firebaseConfig = {
       apiKey: "AIzaSyB9mvQIwQe8dMwsJE2FCnHmmXrOgD8NLJ0",
       authDomain: "horus-wear.firebaseapp.com",
@@ -701,8 +934,7 @@
     const productsColRef = collection(db, "products");
     const ordersColRef = collection(db, "orders");
 
-    // الشعار المرفق دائرياً (قص الحواف الخارجية غير الدائرية بدقة)
-    const ATTACHED_HORUS_LOGO_RAW = ""; // سيتم توليده أدناه من صورة الشعار المرفقة أو مسارها المحلي
+    const ATTACHED_HORUS_LOGO_RAW = "";
 
     function createHorusEmblemDataUrl() {
       const c = document.createElement("canvas");
@@ -719,7 +951,6 @@
       ctx.fillStyle = "#0B0B0C";
       ctx.fillRect(0, 0, 600, 600);
 
-      // إطار ذهبي خارجي وداخلي برموز هيروغليفية
       ctx.strokeStyle = "#C8A24A";
       ctx.lineWidth = 7;
       ctx.beginPath();
@@ -731,7 +962,6 @@
       ctx.arc(300, 300, 224, 0, Math.PI * 2);
       ctx.stroke();
 
-      // رموز هيروغليفية ذهبية موزعة حول الحلقة
       const glyphsCount = 24;
       ctx.fillStyle = "#DFC078";
       ctx.strokeStyle = "#DFC078";
@@ -743,7 +973,6 @@
         ctx.translate(gx, gy);
         ctx.rotate(angle + Math.PI / 2);
         if (i % 3 === 0) {
-          // رمز عنخ مبسط
           ctx.lineWidth = 2.4;
           ctx.beginPath();
           ctx.ellipse(0, -6, 5, 7, 0, 0, Math.PI * 2);
@@ -755,12 +984,10 @@
           ctx.lineTo(6, 4);
           ctx.stroke();
         } else if (i % 3 === 1) {
-          // رمز جعران / درع ذهبي
           ctx.beginPath();
           ctx.ellipse(0, 0, 6, 8, 0, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          // رمز صقر / موجة ذهبية
           ctx.lineWidth = 2.4;
           ctx.beginPath();
           ctx.moveTo(-7, 2);
@@ -770,7 +997,6 @@
         ctx.restore();
       }
 
-      // عين حورس الذهبية في المنتصف
       const eyeGrad = ctx.createLinearGradient(170, 190, 430, 330);
       eyeGrad.addColorStop(0, "#E7CA83");
       eyeGrad.addColorStop(0.5, "#C8A24A");
@@ -782,13 +1008,11 @@
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      // الحاجب العلوي
       ctx.beginPath();
       ctx.moveTo(165, 248);
       ctx.quadraticCurveTo(295, 165, 432, 232);
       ctx.stroke();
 
-      // قوس العين
       ctx.lineWidth = 11;
       ctx.beginPath();
       ctx.moveTo(182, 276);
@@ -796,12 +1020,10 @@
       ctx.quadraticCurveTo(305, 326, 182, 276);
       ctx.stroke();
 
-      // البؤبؤ
       ctx.beginPath();
       ctx.arc(302, 268, 28, 0, Math.PI * 2);
       ctx.fill();
 
-      // الذيل الحلزوني والخط الرأسي لعين حورس
       ctx.beginPath();
       ctx.moveTo(290, 302);
       ctx.lineTo(290, 376);
@@ -818,7 +1040,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // نص HORUS — WEAR أسفل العين
       ctx.fillStyle = "#E7CA83";
       ctx.font = "600 42px Georgia, serif";
       ctx.textAlign = "center";
@@ -939,7 +1160,7 @@
     }
 
     const HORUS_EMBLEM = createHorusEmblemDataUrl();
-    ["heroImage", "headerLogoImg", "bannerLogoImg", "footerLogoImg"].forEach((id) => {
+    ["heroImage", "headerLogoImg", "bannerLogoImg", "footerLogoImg", "drawerBrandLogoImg"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
         el.src = HORUS_EMBLEM;
@@ -1002,10 +1223,35 @@
         bagTitle: 'Shopping Bag',
         bagEmpty: 'Your shopping bag is currently empty.',
         bagEmptySub: 'Explore the collection to add tailored pieces and essentials.',
-        shippingLabel: 'Shipping',
-        shippingValue: 'Complimentary over 3,500 EGP',
-        subtotalLabel: 'Subtotal',
-        checkoutBtn: 'Proceed to Checkout',
+        orderSummaryToggle: 'Order summary',
+        step1Title: 'Contact information',
+        phoneFieldLabel: 'Phone (for delivery contact)',
+        continueBtn: 'Continue',
+        editBtn: 'Edit',
+        step2Title: 'Delivery',
+        fullNameLabel: 'Full name',
+        fullNamePh: 'First and last name',
+        emailLabel: 'Email (for tracking order)',
+        countryLabel: 'Country',
+        govLabel: 'Governorate',
+        govDefaultOpt: 'Select governorate',
+        areaLabel: 'Area',
+        areaDefaultOpt: 'Select area',
+        areaHelperText: 'Select a governorate to change area',
+        streetLabel: 'Street',
+        streetPh: 'Enter your street address',
+        districtLabel: 'District',
+        districtPh: 'Enter your district',
+        buildingLabel: 'Building number',
+        step3Title: 'Payment',
+        discountsTitle: 'Discounts',
+        couponLabel: 'Gift card or coupon code',
+        promoPlaceholder: 'Redeem here',
+        applyPromo: 'Apply',
+        addNoteLabel: 'Add a note to the order',
+        notesPh: 'Delivery notes / landmark...',
+        totalLabel: 'Total',
+        discountLabel: 'Discount',
         confirmOrderBtn: 'Confirm Order',
         orderSavedMsg: 'Order confirmed and saved to Firebase!',
         removeBtn: 'Remove',
@@ -1014,6 +1260,11 @@
         addProduct: '+ Add',
         ordersLabel: 'Orders',
         editProduct: 'Edit Product (Admin)',
+        invalidPromo: 'Invalid promo code',
+        minSubtotalPromo: 'Requires minimum subtotal of 2,000 EGP',
+        bagRequiredMsg: 'Please add at least one item to your bag first.',
+        phoneRequiredMsg: 'Please enter a valid phone number.',
+        deliveryRequiredMsg: 'Please complete all required delivery fields.',
       },
       ar: {
         langToggle: 'English',
@@ -1067,10 +1318,35 @@
         bagTitle: 'حقيبة التسوق',
         bagEmpty: 'حقيبة التسوق فارغة حالياً.',
         bagEmptySub: 'تصفح المجموعة لإضافة قطعك المفضلة.',
-        shippingLabel: 'الشحن',
-        shippingValue: 'مجاني للطلبات فوق ٣,٥٠٠ ج.م',
-        subtotalLabel: 'المجموع الفرعي',
-        checkoutBtn: 'إتمام الطلب',
+        orderSummaryToggle: 'ملخص الطلب',
+        step1Title: 'بيانات التواصل',
+        phoneFieldLabel: 'رقم الهاتف (للتواصل عند التوصيل)',
+        continueBtn: 'متابعة',
+        editBtn: 'تعديل',
+        step2Title: 'التوصيل',
+        fullNameLabel: 'الاسم الكامل',
+        fullNamePh: 'الاسم الأول والأخير',
+        emailLabel: 'البريد الإلكتروني (لتتبع الطلب)',
+        countryLabel: 'الدولة',
+        govLabel: 'المحافظة',
+        govDefaultOpt: 'اختر المحافظة',
+        areaLabel: 'المنطقة',
+        areaDefaultOpt: 'اختر المنطقة',
+        areaHelperText: 'اختر المحافظة لتغيير المنطقة',
+        streetLabel: 'الشارع',
+        streetPh: 'اكتب عنوان الشارع',
+        districtLabel: 'الحي',
+        districtPh: 'اكتب الحي',
+        buildingLabel: 'رقم المبنى',
+        step3Title: 'الدفع',
+        discountsTitle: 'الخصومات',
+        couponLabel: 'بطاقة هدية أو كود خصم',
+        promoPlaceholder: 'أدخل الكود هنا',
+        applyPromo: 'تطبيق',
+        addNoteLabel: 'إضافة ملاحظة للطلب',
+        notesPh: 'ملاحظات التوصيل أو علامة مميزة...',
+        totalLabel: 'الإجمالي',
+        discountLabel: 'الخصم',
         confirmOrderBtn: 'تأكيد الطلب',
         orderSavedMsg: 'تم تأكيد الطلب وحفظه في السحابة بنجاح!',
         removeBtn: 'حذف',
@@ -1079,6 +1355,11 @@
         addProduct: '+ إضافة',
         ordersLabel: 'الطلبات',
         editProduct: 'تعديل المنتج (إدارة)',
+        invalidPromo: 'كود الخصم غير صحيح',
+        minSubtotalPromo: 'الحد الأدنى للطلب ٢٠٠٠ ج.م',
+        bagRequiredMsg: 'يرجى إضافة منتج واحد على الأقل إلى الحقيبة أولاً.',
+        phoneRequiredMsg: 'يرجى إدخال رقم هاتف صحيح.',
+        deliveryRequiredMsg: 'يرجى استكمال بيانات التوصيل المطلوبة.',
       },
     };
 
@@ -1276,6 +1557,10 @@
       products: JSON.parse(localStorage.getItem('horus_editorial_products_cache') || 'null') || DEFAULT_PRODUCTS,
       orders: [],
       bag: JSON.parse(localStorage.getItem('horus_editorial_bag_cache') || '[]'),
+      appliedPromoCode: sessionStorage.getItem('horus_promo_code') || '',
+      checkoutStep: 1,
+      summaryExpanded: false,
+      noteEnabled: false,
       quickViewProductId: null,
       qvSelectedColorIndex: 0,
       qvSelectedSize: null,
@@ -1285,12 +1570,159 @@
       try {
         localStorage.setItem('horus_editorial_products_cache', JSON.stringify(state.products));
         localStorage.setItem('horus_editorial_bag_cache', JSON.stringify(state.bag));
+        if (state.appliedPromoCode) {
+          sessionStorage.setItem('horus_promo_code', state.appliedPromoCode);
+        } else {
+          sessionStorage.removeItem('horus_promo_code');
+        }
       } catch (_) {}
     }
 
-    function formatEGP(amount) {
-      const formattedNumber = Number(amount).toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US');
+    function formatEGP(amount, withDecimals = false) {
+      const val = Number(amount || 0);
+      const formattedNumber = withDecimals
+        ? val.toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : val.toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US');
       return state.lang === 'ar' ? `${formattedNumber} ج.م` : `${formattedNumber} EGP`;
+    }
+
+    function calculateBagTotals() {
+      const rawSubtotal = state.bag.reduce((sum, item) => {
+        const prod = state.products.find((p) => p.id === item.productId);
+        return sum + (prod ? Number(prod.priceEGP) * item.qty : 0);
+      }, 0);
+
+      let discount = 0;
+      const promo = state.appliedPromoCode ? PROMO_CODES[state.appliedPromoCode] : null;
+      if (promo && rawSubtotal > 0 && rawSubtotal >= (promo.minSubtotal || 0)) {
+        if (promo.type === "percent") {
+          discount = Math.round((rawSubtotal * promo.value) / 100);
+        } else if (promo.type === "fixed") {
+          discount = Math.min(rawSubtotal, promo.value);
+        }
+      } else if (promo && rawSubtotal < (promo.minSubtotal || 0)) {
+        state.appliedPromoCode = '';
+        persistLocalState();
+      }
+
+      const finalTotal = Math.max(0, rawSubtotal - discount);
+      return { rawSubtotal, discount, finalTotal, promo };
+    }
+
+    function populateGovernorateOptions() {
+      const govSelect = document.getElementById('custGovernorate');
+      const currentVal = govSelect.value;
+      const t = I18N[state.lang];
+      govSelect.innerHTML = `<option value="">${t.govDefaultOpt}</option>`;
+      Object.keys(GOVERNORATES_AREAS).forEach((gov) => {
+        const opt = document.createElement('option');
+        opt.value = gov;
+        opt.textContent = gov;
+        govSelect.appendChild(opt);
+      });
+      if (currentVal && GOVERNORATES_AREAS[currentVal]) {
+        govSelect.value = currentVal;
+      }
+      syncAreaOptions();
+    }
+
+    function syncAreaOptions() {
+      const gov = document.getElementById('custGovernorate').value;
+      const areaSelect = document.getElementById('custArea');
+      const helper = document.getElementById('areaHelperText');
+      const t = I18N[state.lang];
+
+      if (!gov || !GOVERNORATES_AREAS[gov]) {
+        areaSelect.disabled = true;
+        areaSelect.classList.add('bg-offwhite/80', 'text-muted', 'disabled:cursor-not-allowed');
+        areaSelect.classList.remove('bg-paper', 'text-ink');
+        areaSelect.innerHTML = `<option value="">${t.areaDefaultOpt}</option>`;
+        helper.textContent = t.areaHelperText;
+        return;
+      }
+
+      areaSelect.disabled = false;
+      areaSelect.classList.remove('bg-offwhite/80', 'text-muted', 'disabled:cursor-not-allowed');
+      areaSelect.classList.add('bg-paper', 'text-ink');
+      areaSelect.innerHTML = `<option value="">${t.areaDefaultOpt}</option>`;
+      GOVERNORATES_AREAS[gov].forEach((area) => {
+        const opt = document.createElement('option');
+        opt.value = area;
+        opt.textContent = area;
+        areaSelect.appendChild(opt);
+      });
+      helper.textContent = '';
+    }
+
+    function renderCheckoutSteps() {
+      const t = I18N[state.lang];
+      const step1Body = document.getElementById('step1Body');
+      const step1Summary = document.getElementById('step1Summary');
+      const editStep1Btn = document.getElementById('editStep1Btn');
+
+      const step2Body = document.getElementById('step2Body');
+      const step2Summary = document.getElementById('step2Summary');
+      const editStep2Btn = document.getElementById('editStep2Btn');
+      const step2Title = document.getElementById('step2Title');
+      const step2Badge = document.getElementById('step2Badge');
+
+      const step3Body = document.getElementById('step3Body');
+      const step3Title = document.getElementById('step3Title');
+      const step3Badge = document.getElementById('step3Badge');
+
+      const phoneVal = document.getElementById('custPhone').value.trim();
+
+      if (state.checkoutStep === 1) {
+        step1Body.classList.remove('hidden');
+        step1Summary.classList.add('hidden');
+        editStep1Btn.classList.add('hidden');
+      } else {
+        step1Body.classList.add('hidden');
+        step1Summary.classList.remove('hidden');
+        editStep1Btn.classList.remove('hidden');
+        document.getElementById('step1SummaryPhone').textContent = `+20 ${phoneVal}`;
+      }
+
+      if (state.checkoutStep === 2) {
+        step2Body.classList.remove('hidden');
+        step2Summary.classList.add('hidden');
+        editStep2Btn.classList.add('hidden');
+        step2Title.classList.replace('text-muted', 'text-ink');
+        step2Title.classList.replace('font-medium', 'font-semibold');
+        step2Badge.className = 'w-6 h-6 rounded-full bg-hairline text-ink text-xs font-semibold flex items-center justify-center';
+      } else if (state.checkoutStep > 2) {
+        step2Body.classList.add('hidden');
+        step2Summary.classList.remove('hidden');
+        editStep2Btn.classList.remove('hidden');
+        step2Title.classList.replace('text-muted', 'text-ink');
+        step2Badge.className = 'w-6 h-6 rounded-full bg-hairline text-ink text-xs font-semibold flex items-center justify-center';
+        const gov = document.getElementById('custGovernorate').value;
+        const area = document.getElementById('custArea').value;
+        const street = document.getElementById('custStreet').value.trim();
+        const bldg = document.getElementById('custBuilding').value.trim();
+        document.getElementById('step2SummaryName').textContent = document.getElementById('custName').value.trim();
+        document.getElementById('step2SummaryAddress').textContent = `${gov} - ${area}, ${street} (${bldg})`;
+      } else {
+        step2Body.classList.add('hidden');
+        step2Summary.classList.add('hidden');
+        editStep2Btn.classList.add('hidden');
+        step2Title.classList.replace('text-ink', 'text-muted');
+        step2Badge.className = 'w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center';
+      }
+
+      if (state.checkoutStep === 3) {
+        step3Body.classList.remove('hidden');
+        step3Title.classList.replace('text-muted', 'text-ink');
+        step3Title.classList.replace('font-medium', 'font-semibold');
+        step3Badge.className = 'w-6 h-6 rounded-full bg-hairline text-ink text-xs font-semibold flex items-center justify-center';
+      } else {
+        step3Body.classList.add('hidden');
+        step3Title.classList.replace('text-ink', 'text-muted');
+        step3Badge.className = 'w-6 h-6 rounded-full bg-hairline text-muted text-xs font-semibold flex items-center justify-center';
+      }
+
+      editStep1Btn.textContent = t.editBtn;
+      editStep2Btn.textContent = t.editBtn;
     }
 
     function updateAdminButtons() {
@@ -1356,12 +1788,39 @@
       document.getElementById('footerConciergeText').textContent = t.footerConciergeText;
 
       document.getElementById('bagBtnLabel').textContent = t.bagTitle;
-      document.getElementById('bagDrawerTitle').textContent = t.bagTitle;
-      document.getElementById('bagShippingLabel').textContent = t.shippingLabel;
-      document.getElementById('bagShippingValue').textContent = t.shippingValue;
-      document.getElementById('bagSubtotalLabel').textContent = t.subtotalLabel;
-      document.getElementById('checkoutBtn').textContent = t.checkoutBtn;
+      document.getElementById('orderSummaryToggleLabel').textContent = t.orderSummaryToggle;
+
+      document.getElementById('step1Title').textContent = t.step1Title;
+      document.getElementById('phoneFieldLabel').innerHTML = `${t.phoneFieldLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('step1ContinueBtn').textContent = t.continueBtn;
+
+      document.getElementById('step2Title').textContent = t.step2Title;
+      document.getElementById('fullNameLabel').innerHTML = `${t.fullNameLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('custName').placeholder = t.fullNamePh;
+      document.getElementById('emailLabel').textContent = t.emailLabel;
+      document.getElementById('countryLabel').innerHTML = `${t.countryLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('govLabel').innerHTML = `${t.govLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('areaLabel').innerHTML = `${t.areaLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('streetLabel').innerHTML = `${t.streetLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('custStreet').placeholder = t.streetPh;
+      document.getElementById('districtLabel').innerHTML = `${t.districtLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('custDistrict').placeholder = t.districtPh;
+      document.getElementById('buildingLabel').innerHTML = `${t.buildingLabel}<span class="text-red-600">*</span>`;
+      document.getElementById('step2ContinueBtn').textContent = t.continueBtn;
+
+      document.getElementById('step3Title').textContent = t.step3Title;
       document.getElementById('confirmOrderBtn').textContent = t.confirmOrderBtn;
+
+      document.getElementById('discountsTitle').textContent = t.discountsTitle;
+      document.getElementById('couponLabel').textContent = t.couponLabel;
+      document.getElementById('promoCodeInput').placeholder = t.promoPlaceholder;
+      document.getElementById('applyPromoBtn').textContent = t.applyPromo;
+      document.getElementById('clearPromoBtn').textContent = t.removeBtn;
+
+      document.getElementById('addNoteLabel').textContent = t.addNoteLabel;
+      document.getElementById('custNotes').placeholder = t.notesPh;
+      document.getElementById('bagDiscountLabel').textContent = t.discountLabel;
+      document.getElementById('bagTotalLabel').textContent = t.totalLabel;
 
       document.getElementById('qvColorLabel').textContent = t.colorLabel;
       document.getElementById('qvSizeLabel').textContent = t.sizeLabel;
@@ -1369,6 +1828,8 @@
       document.getElementById('qvStylingLabel').textContent = t.stylingLabel;
       document.getElementById('qvAddToBagBtn').textContent = t.addToBagBtn;
 
+      populateGovernorateOptions();
+      renderCheckoutSteps();
       updateAdminButtons();
       renderCatalog();
       renderBagDrawer();
@@ -1669,21 +2130,51 @@
     function renderBagDrawer() {
       const t = I18N[state.lang];
       const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
-      const subtotal = state.bag.reduce((sum, item) => {
-        const prod = state.products.find((p) => p.id === item.productId);
-        return sum + (prod ? Number(prod.priceEGP) * item.qty : 0);
-      }, 0);
+      const { discount, finalTotal, promo } = calculateBagTotals();
 
       document.getElementById('bagCountBadge').textContent = String(totalCount);
-      document.getElementById('bagDrawerCount').textContent = String(totalCount);
-      document.getElementById('bagSubtotalValue').textContent = formatEGP(subtotal);
+      document.getElementById('orderSummaryCountParen').textContent = `(${totalCount})`;
+      document.getElementById('orderSummaryTopPrice').textContent = formatEGP(finalTotal, true);
+      document.getElementById('bagSubtotalValue').textContent = formatEGP(finalTotal, true);
+
+      const thumbEl = document.getElementById('summaryThumbImg');
+      if (state.bag.length > 0) {
+        const firstProd = state.products.find((p) => p.id === state.bag[0].productId);
+        const firstCol = firstProd?.colors?.[state.bag[0].colorIndex] || firstProd?.colors?.[0];
+        const src = firstCol?.image || firstProd?.image;
+        if (src) {
+          thumbEl.src = src;
+          thumbEl.classList.remove('hidden');
+        }
+      } else {
+        thumbEl.classList.add('hidden');
+      }
+
+      const discountRow = document.getElementById('bagDiscountRow');
+      const promoFeedbackRow = document.getElementById('promoFeedbackRow');
+      const promoFeedbackText = document.getElementById('promoFeedbackText');
+
+      if (discount > 0 && promo && state.appliedPromoCode) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('bagDiscountValue').textContent = `-${formatEGP(discount, true)}`;
+
+        promoFeedbackRow.classList.remove('hidden');
+        promoFeedbackRow.classList.add('flex');
+        promoFeedbackText.textContent = `${state.appliedPromoCode} • ${state.lang === 'ar' ? promo.labelAr : promo.labelEn}`;
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+        promoFeedbackRow.classList.add('hidden');
+        promoFeedbackRow.classList.remove('flex');
+      }
 
       const container = document.getElementById('bagItemsContainer');
       if (state.bag.length === 0) {
         container.innerHTML = `
-          <div class="py-16 text-center">
-            <p class="font-serif text-xl text-obsidian">${t.bagEmpty}</p>
-            <p class="text-xs text-muted mt-2">${t.bagEmptySub}</p>
+          <div class="py-8 text-center">
+            <p class="font-serif text-base text-obsidian">${t.bagEmpty}</p>
+            <p class="text-[11px] text-muted mt-1">${t.bagEmptySub}</p>
           </div>
         `;
         return;
@@ -1699,34 +2190,34 @@
         const title = prod.title[state.lang] || prod.title.en;
 
         const row = document.createElement('div');
-        row.className = 'py-4 flex gap-4';
+        row.className = 'py-3 flex gap-3';
         row.innerHTML = `
-          <div class="w-20 h-24 bg-offwhite border border-hairline shrink-0 overflow-hidden">
+          <div class="w-14 h-16 bg-offwhite border border-hairline shrink-0 overflow-hidden">
             <img src="${thumb}" alt="${title}" class="w-full h-full object-cover" />
           </div>
           <div class="flex-1 min-w-0 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-2">
-                <h4 class="font-serif text-base text-obsidian leading-snug truncate">${title}</h4>
+                <h4 class="font-serif text-sm text-obsidian leading-snug truncate">${title}</h4>
                 <button
                   type="button"
                   data-remove-idx="${idx}"
-                  class="remove-item-btn text-[11px] text-muted hover:text-obsidian underline shrink-0 cursor-pointer"
+                  class="remove-item-btn text-[10px] text-muted hover:text-obsidian underline shrink-0 cursor-pointer"
                 >
                   ${t.removeBtn}
                 </button>
               </div>
-              <p class="text-[11px] text-muted mt-1">
+              <p class="text-[10px] text-muted mt-0.5">
                 ${col.name[state.lang] || col.name.en} • <span class="text-obsidian font-medium">${item.size}</span>
               </p>
             </div>
-            <div class="mt-3 flex items-center justify-between">
-              <div class="inline-flex items-center border border-hairline bg-offwhite">
-                <button type="button" class="dec-btn w-7 h-7 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">−</button>
-                <span class="px-2.5 text-xs font-medium tabular-nums">${item.qty}</span>
-                <button type="button" class="inc-btn w-7 h-7 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">+</button>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center border border-hairline bg-paper">
+                <button type="button" class="dec-btn w-6 h-6 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">−</button>
+                <span class="px-2 text-xs font-medium tabular-nums">${item.qty}</span>
+                <button type="button" class="inc-btn w-6 h-6 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">+</button>
               </div>
-              <span class="text-xs sm:text-sm font-medium text-obsidian tabular-nums">${formatEGP(Number(prod.priceEGP) * item.qty)}</span>
+              <span class="text-xs font-medium text-obsidian tabular-nums">${formatEGP(Number(prod.priceEGP) * item.qty)}</span>
             </div>
           </div>
         `;
@@ -1832,10 +2323,12 @@
       container.innerHTML = state.orders.map((ord) => `
         <div class="p-4 bg-offwhite border border-hairline text-xs space-y-1.5">
           <div class="flex items-center justify-between font-semibold text-obsidian">
-            <span>${ord.customerName} • ${ord.customerPhone}</span>
+            <span>${ord.customerName || 'Customer'} • ${ord.customerPhone || ''}</span>
             <span>${formatEGP(ord.total || 0)}</span>
           </div>
-          <p class="text-muted">${ord.customerAddress} — ${ord.paymentMethod}</p>
+          <p class="text-muted">${ord.country || 'Egypt'}${ord.governorate ? ` / ${ord.governorate}` : ''}${ord.area ? ` / ${ord.area}` : ''} — ${ord.customerAddress || ''} — ${ord.paymentMethod || ''}${ord.promoCode ? ` • Promo: ${ord.promoCode} (-${formatEGP(ord.discount || 0)})` : ''}</p>
+          ${ord.customerEmail ? `<p class="text-muted">Email: ${ord.customerEmail}</p>` : ''}
+          ${ord.deliveryNotes ? `<p class="text-goldDark">Notes: ${ord.deliveryNotes}</p>` : ''}
           <div class="text-ink/85 pt-1 border-t border-hairline">
             ${(ord.items || []).map((i) => `<div>• ${i.title} (${i.color} / ${i.size}) × ${i.qty}</div>`).join('')}
           </div>
@@ -1916,6 +2409,96 @@
         }
       });
 
+      document.getElementById('toggleOrderSummaryBtn').addEventListener('click', () => {
+        state.summaryExpanded = !state.summaryExpanded;
+        document.getElementById('bagItemsContainer').classList.toggle('hidden', !state.summaryExpanded);
+        document.getElementById('orderSummaryChevron').textContent = state.summaryExpanded ? '⌃' : '⌄';
+      });
+
+      document.getElementById('custGovernorate').addEventListener('change', syncAreaOptions);
+
+      document.getElementById('step1ContinueBtn').addEventListener('click', () => {
+        const t = I18N[state.lang];
+        if (!state.bag.length) {
+          showToast(t.bagRequiredMsg);
+          return;
+        }
+        const phone = document.getElementById('custPhone').value.trim();
+        if (!phone) {
+          showToast(t.phoneRequiredMsg);
+          return;
+        }
+        state.checkoutStep = 2;
+        renderCheckoutSteps();
+      });
+
+      document.getElementById('editStep1Btn').addEventListener('click', () => {
+        state.checkoutStep = 1;
+        renderCheckoutSteps();
+      });
+
+      document.getElementById('step2ContinueBtn').addEventListener('click', () => {
+        const t = I18N[state.lang];
+        const name = document.getElementById('custName').value.trim();
+        const gov = document.getElementById('custGovernorate').value;
+        const area = document.getElementById('custArea').value;
+        const street = document.getElementById('custStreet').value.trim();
+        const district = document.getElementById('custDistrict').value.trim();
+        const building = document.getElementById('custBuilding').value.trim();
+
+        if (!name || !gov || !area || !street || !district || !building) {
+          showToast(t.deliveryRequiredMsg);
+          return;
+        }
+        state.checkoutStep = 3;
+        renderCheckoutSteps();
+      });
+
+      document.getElementById('editStep2Btn').addEventListener('click', () => {
+        state.checkoutStep = 2;
+        renderCheckoutSteps();
+      });
+
+      document.getElementById('noteToggleBtn').addEventListener('click', () => {
+        state.noteEnabled = !state.noteEnabled;
+        const btn = document.getElementById('noteToggleBtn');
+        const knob = document.getElementById('noteToggleKnob');
+        btn.setAttribute('aria-checked', String(state.noteEnabled));
+        btn.classList.toggle('bg-obsidian', state.noteEnabled);
+        btn.classList.toggle('bg-hairline', !state.noteEnabled);
+        knob.classList.toggle('translate-x-5', state.noteEnabled);
+        knob.classList.toggle('translate-x-0.5', !state.noteEnabled);
+        document.getElementById('noteInputWrapper').classList.toggle('hidden', !state.noteEnabled);
+      });
+
+      document.getElementById('applyPromoBtn').addEventListener('click', () => {
+        const t = I18N[state.lang];
+        const rawCode = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+        const promo = PROMO_CODES[rawCode];
+        const { rawSubtotal } = calculateBagTotals();
+
+        if (!promo) {
+          showToast(t.invalidPromo);
+          return;
+        }
+        if (rawSubtotal < (promo.minSubtotal || 0)) {
+          showToast(t.minSubtotalPromo);
+          return;
+        }
+
+        state.appliedPromoCode = rawCode;
+        persistLocalState();
+        renderBagDrawer();
+        showToast(state.lang === 'ar' ? promo.labelAr : promo.labelEn);
+      });
+
+      document.getElementById('clearPromoBtn').addEventListener('click', () => {
+        state.appliedPromoCode = '';
+        document.getElementById('promoCodeInput').value = '';
+        persistLocalState();
+        renderBagDrawer();
+      });
+
       document.getElementById('langToggleBtn').addEventListener('click', () => {
         state.lang = state.lang === 'en' ? 'ar' : 'en';
         applyLanguage();
@@ -1965,22 +2548,34 @@
       document.getElementById('closeBagBtn').addEventListener('click', closeBag);
       document.getElementById('bagBackdrop').addEventListener('click', closeBag);
 
-      document.getElementById('checkoutBtn').addEventListener('click', () => {
-        const banner = document.getElementById('bagStatusBanner');
-        const form = document.getElementById('checkoutForm');
-        if (state.bag.length === 0) {
-          banner.textContent = I18N[state.lang].bagEmpty;
-          banner.classList.remove('hidden');
-          form.classList.add('hidden');
+      document.getElementById('confirmOrderBtn').addEventListener('click', async () => {
+        const t = I18N[state.lang];
+        if (!state.bag.length) {
+          showToast(t.bagRequiredMsg);
           return;
         }
-        banner.classList.add('hidden');
-        form.classList.toggle('hidden');
-      });
 
-      document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!state.bag.length) return;
+        const phone = document.getElementById('custPhone').value.trim();
+        const name = document.getElementById('custName').value.trim();
+        const gov = document.getElementById('custGovernorate').value;
+        const area = document.getElementById('custArea').value;
+        const street = document.getElementById('custStreet').value.trim();
+        const district = document.getElementById('custDistrict').value.trim();
+        const building = document.getElementById('custBuilding').value.trim();
+
+        if (!phone) {
+          state.checkoutStep = 1;
+          renderCheckoutSteps();
+          showToast(t.phoneRequiredMsg);
+          return;
+        }
+
+        if (!name || !gov || !area || !street || !district || !building) {
+          state.checkoutStep = 2;
+          renderCheckoutSteps();
+          showToast(t.deliveryRequiredMsg);
+          return;
+        }
 
         const items = state.bag.map((item) => {
           const prod = state.products.find((p) => p.id === item.productId);
@@ -1994,29 +2589,60 @@
           };
         });
 
-        const total = items.reduce((s, i) => s + i.priceEGP * i.qty, 0);
+        const { rawSubtotal, discount, finalTotal } = calculateBagTotals();
+        const fullAddress = `${street}, ${district}, Bldg ${building}`;
 
         const orderDoc = {
-          customerName: document.getElementById('custName').value.trim(),
-          customerPhone: document.getElementById('custPhone').value.trim(),
-          customerAddress: document.getElementById('custAddress').value.trim(),
+          customerPhone: `+20 ${phone}`,
+          customerName: name,
+          customerEmail: document.getElementById('custEmail').value.trim(),
+          country: document.getElementById('custCountry').value,
+          governorate: gov,
+          area,
+          street,
+          district,
+          buildingNumber: building,
+          customerAddress: fullAddress,
+          deliveryNotes: state.noteEnabled ? document.getElementById('custNotes').value.trim() : '',
           paymentMethod: document.getElementById('custPayment').value,
           items,
-          total,
+          rawSubtotal,
+          promoCode: discount > 0 ? state.appliedPromoCode : '',
+          discount,
+          total: finalTotal,
           createdAt: Date.now()
         };
 
         try {
           await addDoc(ordersColRef, orderDoc);
           state.bag = [];
+          state.appliedPromoCode = '';
+          state.checkoutStep = 1;
+          state.noteEnabled = false;
+          document.getElementById('promoCodeInput').value = '';
+          document.getElementById('custPhone').value = '';
+          document.getElementById('custName').value = '';
+          document.getElementById('custEmail').value = '';
+          document.getElementById('custGovernorate').value = '';
+          syncAreaOptions();
+          document.getElementById('custStreet').value = '';
+          document.getElementById('custDistrict').value = '';
+          document.getElementById('custBuilding').value = '';
+          document.getElementById('custNotes').value = '';
+          document.getElementById('noteInputWrapper').classList.add('hidden');
+          document.getElementById('noteToggleBtn').setAttribute('aria-checked', 'false');
+          document.getElementById('noteToggleBtn').classList.remove('bg-obsidian');
+          document.getElementById('noteToggleBtn').classList.add('bg-hairline');
+          document.getElementById('noteToggleKnob').classList.remove('translate-x-5');
+          document.getElementById('noteToggleKnob').classList.add('translate-x-0.5');
+
           persistLocalState();
+          renderCheckoutSteps();
           renderBagDrawer();
-          e.target.reset();
-          e.target.classList.add('hidden');
           const banner = document.getElementById('bagStatusBanner');
-          banner.textContent = I18N[state.lang].orderSavedMsg;
+          banner.textContent = t.orderSavedMsg;
           banner.classList.remove('hidden');
-          showToast(I18N[state.lang].orderSavedMsg);
+          showToast(t.orderSavedMsg);
         } catch (_) {
           showToast('Firestore checkout error');
         }
