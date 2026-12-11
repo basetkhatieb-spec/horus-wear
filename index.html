@@ -6,40 +6,41 @@
 <title>HORUS WEAR | المتجر الرسمي للملابس</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #ffffff;
-    --surface: #f7f7f8;
-    --surface-2: #eeeeef;
-    --text: #0a0a0c;
-    --muted: #52525b;
-    --border: rgba(10, 10, 12, 0.14);
-    --border-strong: rgba(10, 10, 12, 0.36);
-    --gold: #c69c2b;
-    --gold-soft: rgba(198, 156, 43, 0.14);
-    --btn-bg: #0a0a0c;
+    --surface: #ffffff;
+    --surface-2: #f4f4f4;
+    --text: #111111;
+    --muted: #666666;
+    --border: #e5e5e5;
+    --border-strong: #111111;
+    --gold: #b88c28;
+    --gold-soft: rgba(184, 140, 40, 0.09);
+    --btn-bg: #111111;
     --btn-text: #ffffff;
-    --overlay: rgba(10, 10, 12, 0.58);
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    --overlay: rgba(17, 17, 17, 0.45);
+    --shadow: none;
     --font-ar: "Cairo", system-ui, -apple-system, sans-serif;
     --font-en: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-editorial: "Cormorant Garamond", Georgia, serif;
   }
 
   [data-theme="dark"] {
-    --bg: #09090b;
-    --surface: #121216;
-    --surface-2: #1a1a20;
-    --text: #f5f5f7;
-    --muted: #a1a1aa;
-    --border: rgba(245, 245, 247, 0.15);
-    --border-strong: rgba(245, 245, 247, 0.42);
-    --gold: #dfb43c;
-    --gold-soft: rgba(223, 180, 60, 0.16);
-    --btn-bg: #f5f5f7;
-    --btn-text: #09090b;
-    --overlay: rgba(0, 0, 0, 0.75);
-    --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+    --bg: #0c0c0d;
+    --surface: #121214;
+    --surface-2: #19191d;
+    --text: #f3f3f4;
+    --muted: #9e9ea6;
+    --border: #25252b;
+    --border-strong: #f3f3f4;
+    --gold: #d4aa38;
+    --gold-soft: rgba(212, 170, 56, 0.12);
+    --btn-bg: #f3f3f4;
+    --btn-text: #0c0c0d;
+    --overlay: rgba(0, 0, 0, 0.68);
+    --shadow: none;
   }
 
   * {
@@ -56,8 +57,8 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-ar);
-    line-height: 1.65;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    line-height: 1.55;
+    transition: background-color 0.2s ease, color 0.2s ease;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -81,86 +82,87 @@
     text-decoration: none;
   }
 
-  /* Header */
+  /* Zara-style Minimal Header */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 40;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(10px);
   }
 
   .header-inner {
-    max-width: 980px;
+    max-width: 1440px;
     margin: 0 auto;
-    padding: 12px 18px;
+    padding: 14px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
   }
 
   .header-left, .header-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
   }
 
   .brand-link {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
 
   .brand-logo-img {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1.5px solid var(--gold);
-    background: #09090b;
+    border: 1px solid var(--gold);
+    background: #0c0c0d;
   }
 
   .brand-title-wrap {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    line-height: 1.1;
   }
 
   .brand-name {
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
+    font-family: var(--font-editorial);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
   }
 
   .brand-sub {
     font-size: 10px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     color: var(--gold);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .icon-btn {
-    height: 36px;
+    height: 34px;
     padding: 0 11px;
     border: 1px solid var(--border);
-    border-radius: 2px;
+    border-radius: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--surface);
-    transition: all 0.18s ease;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    transition: all 0.15s ease;
     white-space: nowrap;
   }
 
   .icon-btn:hover {
     border-color: var(--border-strong);
-    background: var(--surface-2);
   }
 
   .icon-btn.primary {
@@ -171,18 +173,54 @@
 
   .cart-badge {
     background: var(--gold);
-    color: #09090b;
-    font-size: 11px;
-    font-weight: 800;
+    color: #0c0c0d;
+    font-size: 10px;
+    font-weight: 700;
     padding: 1px 6px;
-    border-radius: 999px;
+    border-radius: 0;
+  }
+
+  /* Editorial Hero Strip */
+  .editorial-hero {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 24px 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .editorial-kicker {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .editorial-title {
+    font-family: var(--font-editorial);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.05;
+  }
+
+  .editorial-sub {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 520px;
   }
 
   /* Filter & Search Bar */
   .filter-bar-wrap {
-    max-width: 980px;
+    max-width: 1440px;
     margin: 0 auto;
-    padding: 14px 18px 8px;
+    padding: 14px 24px 12px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -196,18 +234,20 @@
 
   .search-input {
     flex: 1;
-    height: 38px;
+    height: 36px;
     padding: 0 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    border: none;
+    border-bottom: 1px solid var(--border-strong);
+    background: transparent;
     font-size: 13px;
-    border-radius: 2px;
+    border-radius: 0;
+    outline: none;
   }
 
   .filter-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: none;
@@ -219,22 +259,25 @@
 
   .filter-label {
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     color: var(--muted);
     white-space: nowrap;
-    margin-inline-end: 4px;
+    margin-inline-end: 6px;
   }
 
   .chip-btn {
-    padding: 6px 13px;
+    padding: 5px 12px;
     border: 1px solid var(--border);
-    background: var(--bg);
-    font-size: 12px;
-    font-weight: 700;
+    border-radius: 0;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     white-space: nowrap;
-    transition: all 0.16s ease;
+    transition: all 0.15s ease;
   }
 
   .chip-btn:hover {
@@ -252,38 +295,54 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12px;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--muted);
-    padding-top: 6px;
+    padding-top: 8px;
     border-top: 1px solid var(--border);
   }
 
-  /* Single Column Vertical Product Feed */
+  .layout-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Zara Lookbook Grid & Single Column Feed */
   .products-feed {
+    max-width: 1440px;
+    margin: 20px auto 64px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+
+  .products-feed.single-col {
     max-width: 780px;
-    margin: 16px auto 48px;
-    padding: 0 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 
   .product-card {
-    border: 1px solid var(--border);
     background: var(--surface);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: var(--shadow);
   }
 
   .product-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 4;
     background: var(--surface-2);
     overflow: hidden;
+  }
+
+  .products-feed.single-col .product-media {
+    aspect-ratio: 4 / 3;
   }
 
   .product-media img {
@@ -291,47 +350,54 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: opacity 0.2s ease;
+    transition: transform 0.35s ease;
+  }
+
+  .product-card:hover .product-media img {
+    transform: scale(1.015);
   }
 
   .product-badge {
     position: absolute;
-    top: 12px;
-    inset-inline-start: 12px;
+    top: 10px;
+    inset-inline-start: 10px;
     background: var(--bg);
     color: var(--text);
-    border: 1px solid var(--border-strong);
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   .product-color-tag {
     position: absolute;
-    bottom: 12px;
-    inset-inline-start: 12px;
-    background: rgba(9, 9, 11, 0.78);
+    bottom: 10px;
+    inset-inline-start: 10px;
+    background: rgba(12, 12, 13, 0.78);
     color: #ffffff;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 700;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    border-radius: 2px;
   }
 
   .product-edit-btn {
     position: absolute;
-    top: 12px;
-    inset-inline-end: 12px;
+    top: 10px;
+    inset-inline-end: 10px;
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--border-strong);
-    padding: 5px 11px;
-    font-size: 11px;
+    padding: 4px 9px;
+    font-size: 10px;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .product-edit-btn:hover {
@@ -340,73 +406,85 @@
   }
 
   .product-body {
-    padding: 20px;
+    padding: 12px 2px 4px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
   }
 
   .product-top {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
   }
 
   .product-cat {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     color: var(--gold);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
   }
 
   .product-title {
-    font-size: 20px;
-    font-weight: 800;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     margin-top: 2px;
   }
 
   .product-price {
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     white-space: nowrap;
   }
 
   .product-desc {
-    font-size: 14px;
+    font-size: 12px;
     color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .products-feed.single-col .product-desc {
+    -webkit-line-clamp: unset;
   }
 
   .option-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .option-label {
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 600;
     color: var(--muted);
+    letter-spacing: 0.04em;
   }
 
   .swatches-row, .sizes-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     align-items: center;
   }
 
   .color-chip {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
+    gap: 6px;
+    padding: 4px 8px;
     border: 1px solid var(--border);
-    background: var(--bg);
-    font-size: 12px;
-    font-weight: 700;
-    transition: all 0.15s ease;
+    border-radius: 0;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.14s ease;
   }
 
   .color-chip:hover {
@@ -416,25 +494,30 @@
   .color-chip.selected {
     border-color: var(--gold);
     background: var(--gold-soft);
-    box-shadow: inset 0 0 0 1px var(--gold);
   }
 
   .color-dot {
-    width: 14px;
-    height: 14px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    border: 1px solid rgba(128, 128, 128, 0.55);
+    border: 1px solid rgba(128, 128, 128, 0.5);
     flex-shrink: 0;
   }
 
   .size-btn {
-    min-width: 44px;
-    height: 36px;
-    padding: 0 10px;
+    min-width: 34px;
+    height: 28px;
+    padding: 0 7px;
     border: 1px solid var(--border);
-    background: var(--bg);
-    font-size: 12px;
-    font-weight: 800;
+    border-radius: 0;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .size-btn:hover {
+    border-color: var(--border-strong);
   }
 
   .size-btn.selected {
@@ -445,23 +528,25 @@
 
   .product-actions {
     display: flex;
-    gap: 10px;
-    padding-top: 6px;
+    gap: 8px;
+    padding-top: 4px;
   }
 
   .add-btn {
     flex: 1;
-    height: 44px;
+    height: 38px;
+    border-radius: 0;
     background: var(--btn-bg);
     color: var(--btn-text);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     transition: opacity 0.15s ease;
   }
 
   .add-btn:hover {
-    opacity: 0.9;
+    opacity: 0.88;
   }
 
   /* Drawer & Modal */
@@ -494,7 +579,7 @@
     background: var(--bg);
     height: 100%;
     overflow-y: auto;
-    padding: 20px;
+    padding: 22px;
     border-inline-end: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -512,8 +597,7 @@
     overflow-y: auto;
     background: var(--bg);
     border: 1px solid var(--border-strong);
-    padding: 22px;
-    box-shadow: var(--shadow);
+    padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -528,47 +612,48 @@
   }
 
   .panel-title {
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   .close-x {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border: 1px solid var(--border);
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 14px;
+    font-weight: 700;
   }
 
   .drawer-section-title {
-    font-size: 12px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
     color: var(--gold);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     margin-bottom: 8px;
   }
 
   .drawer-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
   }
 
   .drawer-link-btn {
     text-align: start;
     padding: 8px 10px;
     border: 1px solid transparent;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 600;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
   .drawer-link-btn:hover {
-    background: var(--surface);
-    border-color: var(--border);
+    background: var(--surface-2);
   }
 
   /* Form controls */
@@ -589,8 +674,9 @@
   }
 
   .form-group label {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0.06em;
     color: var(--muted);
   }
 
@@ -598,9 +684,9 @@
     width: 100%;
     padding: 9px 11px;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--surface-2);
     font-size: 13px;
-    border-radius: 2px;
+    border-radius: 0;
   }
 
   .form-textarea {
@@ -611,7 +697,7 @@
   /* Dynamic Color-Image Builder Rows */
   .color-variants-box {
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--surface-2);
     padding: 12px;
     display: flex;
     flex-direction: column;
@@ -641,7 +727,7 @@
     height: 36px;
     padding: 2px;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--surface-2);
     cursor: pointer;
   }
 
@@ -649,7 +735,7 @@
     height: 36px;
     padding: 0 8px;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--surface-2);
     font-size: 11px;
     font-weight: 700;
     display: inline-flex;
@@ -678,14 +764,14 @@
     width: 34px;
     border: 1px solid rgba(185, 28, 28, 0.4);
     color: #b91c1c;
-    font-weight: 800;
-    font-size: 14px;
+    font-weight: 700;
+    font-size: 13px;
   }
 
-  /* Orders List */
+  /* Orders & Cart */
   .order-card {
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--surface-2);
     padding: 14px;
     display: flex;
     flex-direction: column;
@@ -693,19 +779,17 @@
     font-size: 13px;
   }
 
-  /* Cart Items */
   .cart-item {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: center;
   }
 
   .cart-item-img {
-    width: 54px;
-    height: 54px;
+    width: 56px;
+    height: 70px;
     object-fit: cover;
     border: 1px solid var(--border);
     flex-shrink: 0;
@@ -722,12 +806,12 @@
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    font-weight: 800;
-    font-size: 14px;
+    font-weight: 700;
+    font-size: 13px;
   }
 
   .cart-item-meta {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--muted);
   }
 
@@ -737,58 +821,61 @@
     gap: 8px;
     border: 1px solid var(--border);
     padding: 2px 8px;
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 700;
   }
 
-  /* Footer */
+  /* Zara Minimal Footer */
   .site-footer {
-    border-top: 2px solid var(--text);
+    border-top: 1px solid var(--border-strong);
     background: var(--bg);
-    padding: 36px 18px 28px;
+    padding: 40px 24px 32px;
   }
 
   .footer-inner {
-    max-width: 980px;
+    max-width: 1440px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 32px;
   }
 
   .newsletter-box {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   .newsletter-form {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+    max-width: 540px;
   }
 
   .newsletter-form input {
     flex: 1;
     min-width: 220px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border: 1px solid var(--border-strong);
-    background: var(--bg);
-    font-size: 13px;
+    background: transparent;
+    font-size: 12px;
+    border-radius: 0;
   }
 
   .footer-cols {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 28px;
   }
 
   .footer-col h4 {
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     margin-bottom: 12px;
     color: var(--text);
   }
@@ -798,12 +885,12 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
   }
 
   .footer-col button.link-item {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
     text-align: start;
   }
@@ -820,11 +907,11 @@
   }
 
   .payment-pill {
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    padding: 6px 11px;
-    font-size: 12px;
-    font-weight: 700;
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
   }
 
   .footer-bottom {
@@ -835,7 +922,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    font-size: 12px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
     color: var(--muted);
   }
 
@@ -847,18 +935,30 @@
     background: var(--btn-bg);
     color: var(--btn-text);
     padding: 10px 18px;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     z-index: 100;
     display: none;
-    box-shadow: var(--shadow);
   }
 
   .toast.show {
     display: block;
   }
 
+  @media (max-width: 1024px) {
+    .products-feed {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 720px) {
+    .header-inner, .editorial-hero, .filter-bar-wrap, .products-feed, .site-footer {
+      padding-inline: 16px;
+    }
+    .products-feed {
+      grid-template-columns: 1fr;
+    }
     .footer-cols {
       grid-template-columns: 1fr;
     }
@@ -903,6 +1003,14 @@
   </div>
 </header>
 
+<section class="editorial-hero">
+  <div>
+    <div class="editorial-kicker">HORUS WEAR — EGYPT</div>
+    <h1 class="editorial-title" data-i18n="heroTitle">NEW COLLECTION 2026</h1>
+  </div>
+  <p class="editorial-sub" data-i18n="heroSubtitle">تصميم عصري هادئ مستوحى من الأسلوب التحريري البسيط مع خامات قطنية مختارة وتحديث مباشر عبر السحابة.</p>
+</section>
+
 <div class="filter-bar-wrap">
   <div class="search-row">
     <input type="search" class="search-input" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن منتج، كوليكشن، أو مقاس..." />
@@ -916,7 +1024,13 @@
   </div>
   <div class="feed-meta">
     <span id="productsCountLabel"></span>
-    <span id="syncStatusLabel">Firebase Cloud Active</span>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div class="layout-switch">
+        <button class="chip-btn active" id="gridViewBtn" onclick="setLayoutMode('grid')" data-i18n="gridView">شبكة</button>
+        <button class="chip-btn" id="singleViewBtn" onclick="setLayoutMode('single')" data-i18n="singleView">عمود واحد</button>
+      </div>
+      <span id="syncStatusLabel">Firebase Cloud Active</span>
+    </div>
   </div>
 </div>
 
@@ -925,11 +1039,11 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="newsletter-box">
-      <h3 style="font-size:16px;font-weight:800;" data-i18n="newsletterTitle">انضم إلى نشرة HORUS WEAR البريدية</h3>
-      <p style="font-size:13px;color:var(--muted);" data-i18n="newsletterDesc">كن أول من يعلم بإطلاق الكوليكشن الجديد والعروض الحصرية في مصر.</p>
+      <h3 style="font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;" data-i18n="newsletterTitle">انضم إلى نشرة HORUS WEAR البريدية</h3>
+      <p style="font-size:12px;color:var(--muted);" data-i18n="newsletterDesc">كن أول من يعلم بإطلاق الكوليكشن الجديد والعروض الحصرية في مصر.</p>
       <form class="newsletter-form" id="newsletterForm">
         <input type="email" id="newsletterEmail" required data-i18n-placeholder="emailPlaceholder" placeholder="أدخل بريدك الإلكتروني..." />
-        <button type="submit" class="icon-btn primary" style="padding:0 20px;height:40px;" data-i18n="subscribe">اشتراك</button>
+        <button type="submit" class="icon-btn primary" style="padding:0 20px;height:36px;" data-i18n="subscribe">اشتراك</button>
       </form>
     </div>
 
@@ -1018,16 +1132,16 @@
       <button class="close-x" onclick="closeBackdrop('cartDrawer')">✕</button>
     </div>
 
-    <div id="cartItemsContainer" style="display:flex;flex-direction:column;gap:10px;flex:1;"></div>
+    <div id="cartItemsContainer" style="display:flex;flex-direction:column;gap:6px;flex:1;"></div>
 
     <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;">
+      <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;">
         <span data-i18n="total">الإجمالي</span>
         <span id="cartTotal">0 EGP</span>
       </div>
       <button class="add-btn" id="checkoutToggleBtn" onclick="toggleCheckoutForm()" data-i18n="checkout">إتمام الطلب</button>
 
-      <form id="checkoutForm" style="display:none;flex-direction:column;gap:10px;background:var(--surface);padding:12px;border:1px solid var(--border);">
+      <form id="checkoutForm" style="display:none;flex-direction:column;gap:10px;background:var(--surface-2);padding:12px;border:1px solid var(--border);">
         <input type="text" class="form-input" id="custName" required data-i18n-placeholder="fullName" placeholder="الاسم بالكامل" />
         <input type="tel" class="form-input" id="custPhone" required data-i18n-placeholder="phoneEg" placeholder="رقم الهاتف (مثال: 010xxxxxxxx)" />
         <input type="text" class="form-input" id="custAddress" required data-i18n-placeholder="addressEg" placeholder="المحافظة / العنوان بالتفصيل" />
@@ -1092,7 +1206,6 @@
         <input type="text" class="form-input" id="pSizes" value="S, M, L, XL, XXL" required />
       </div>
 
-      <!-- Dynamic Colors + Per-Color Images Builder -->
       <div class="form-group full">
         <div class="color-variants-box">
           <div class="color-variants-header">
@@ -1185,12 +1298,12 @@
     c.height = 240;
     const ctx = c.getContext("2d");
 
-    ctx.fillStyle = "#09090b";
+    ctx.fillStyle = "#0c0c0d";
     ctx.beginPath();
     ctx.arc(120, 120, 118, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = "#d4af37";
+    ctx.strokeStyle = "#d4aa38";
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.arc(120, 120, 108, 0, Math.PI * 2);
@@ -1200,7 +1313,7 @@
     ctx.arc(120, 120, 88, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.fillStyle = "#dfb43c";
+    ctx.fillStyle = "#d4aa38";
     for (let i = 0; i < 24; i++) {
       const a = (i * Math.PI * 2) / 24;
       const x1 = 120 + Math.cos(a) * 92;
@@ -1214,8 +1327,8 @@
       ctx.stroke();
     }
 
-    ctx.strokeStyle = "#dfb43c";
-    ctx.fillStyle = "#dfb43c";
+    ctx.strokeStyle = "#d4aa38";
+    ctx.fillStyle = "#d4aa38";
     ctx.lineWidth = 6;
     ctx.beginPath();
     ctx.moveTo(64, 112);
@@ -1233,7 +1346,7 @@
     ctx.quadraticCurveTo(116, 166, 100, 166);
     ctx.stroke();
 
-    ctx.font = "800 18px sans-serif";
+    ctx.font = "700 18px sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("HORUS", 120, 192);
     ctx.font = "600 10px sans-serif";
@@ -1244,43 +1357,43 @@
 
   function createGarmentImageDataUrl(titleText, bgHex, accentHex) {
     const c = document.createElement("canvas");
-    c.width = 800;
-    c.height = 600;
+    c.width = 750;
+    c.height = 1000;
     const ctx = c.getContext("2d");
 
     ctx.fillStyle = bgHex;
-    ctx.fillRect(0, 0, 800, 600);
+    ctx.fillRect(0, 0, 750, 1000);
 
     ctx.strokeStyle = accentHex;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(28, 28, 744, 544);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(32, 32, 686, 936);
 
     ctx.fillStyle = accentHex;
-    ctx.globalAlpha = 0.22;
+    ctx.globalAlpha = 0.2;
     ctx.beginPath();
-    ctx.moveTo(310, 145);
-    ctx.lineTo(490, 145);
-    ctx.lineTo(565, 225);
-    ctx.lineTo(520, 275);
-    ctx.lineTo(485, 235);
-    ctx.lineTo(485, 455);
-    ctx.lineTo(315, 455);
-    ctx.lineTo(315, 235);
-    ctx.lineTo(280, 275);
-    ctx.lineTo(235, 225);
+    ctx.moveTo(285, 290);
+    ctx.lineTo(465, 290);
+    ctx.lineTo(545, 385);
+    ctx.lineTo(498, 435);
+    ctx.lineTo(462, 392);
+    ctx.lineTo(462, 710);
+    ctx.lineTo(288, 710);
+    ctx.lineTo(288, 392);
+    ctx.lineTo(252, 435);
+    ctx.lineTo(205, 385);
     ctx.closePath();
     ctx.fill();
     ctx.globalAlpha = 1;
 
     ctx.fillStyle = accentHex;
-    ctx.font = "800 22px sans-serif";
+    ctx.font = "700 20px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("HORUS WEAR", 400, 92);
+    ctx.fillText("HORUS WEAR", 375, 115);
 
     const isDarkBg = ["#111114", "#121214", "#0f0f12", "#18181b", "#1e293b", "#3f1d1d", "#143326"].includes(bgHex.toLowerCase());
-    ctx.fillStyle = isDarkBg ? "#f5f5f7" : "#111114";
-    ctx.font = "700 26px sans-serif";
-    ctx.fillText(titleText, 400, 520);
+    ctx.fillStyle = isDarkBg ? "#f3f3f4" : "#111111";
+    ctx.font = "600 24px sans-serif";
+    ctx.fillText(titleText, 375, 865);
 
     return c.toDataURL("image/png");
   }
@@ -1318,15 +1431,15 @@
       price: 1650,
       sizes: ["S", "M", "L", "XL", "XXL"],
       colors: [
-        { name: "أسود / Black", hex: "#111111", image: createGarmentImageDataUrl("HORUS HOODIE - BLACK", "#111114", "#dfb43c") },
-        { name: "ذهبي / Gold", hex: "#c69c2b", image: createGarmentImageDataUrl("HORUS HOODIE - GOLD", "#c69c2b", "#111114") },
-        { name: "أبيض / White", hex: "#f5f5f7", image: createGarmentImageDataUrl("HORUS HOODIE - WHITE", "#f5f5f7", "#111114") },
-        { name: "كحلي / Navy", hex: "#1e293b", image: createGarmentImageDataUrl("HORUS HOODIE - NAVY", "#1e293b", "#dfb43c") },
-        { name: "زيتي / Olive", hex: "#143326", image: createGarmentImageDataUrl("HORUS HOODIE - OLIVE", "#143326", "#dfb43c") },
-        { name: "نبيتي / Burgundy", hex: "#3f1d1d", image: createGarmentImageDataUrl("HORUS HOODIE - BURGUNDY", "#3f1d1d", "#dfb43c") },
-        { name: "بيج / Sand", hex: "#d6c7b2", image: createGarmentImageDataUrl("HORUS HOODIE - SAND", "#d6c7b2", "#111114") }
+        { name: "أسود / Black", hex: "#111111", image: createGarmentImageDataUrl("HORUS HOODIE - BLACK", "#111114", "#d4aa38") },
+        { name: "ذهبي / Gold", hex: "#b88c28", image: createGarmentImageDataUrl("HORUS HOODIE - GOLD", "#b88c28", "#111111") },
+        { name: "أبيض / White", hex: "#f5f5f7", image: createGarmentImageDataUrl("HORUS HOODIE - WHITE", "#f5f5f7", "#111111") },
+        { name: "كحلي / Navy", hex: "#1e293b", image: createGarmentImageDataUrl("HORUS HOODIE - NAVY", "#1e293b", "#d4aa38") },
+        { name: "زيتي / Olive", hex: "#143326", image: createGarmentImageDataUrl("HORUS HOODIE - OLIVE", "#143326", "#d4aa38") },
+        { name: "نبيتي / Burgundy", hex: "#3f1d1d", image: createGarmentImageDataUrl("HORUS HOODIE - BURGUNDY", "#3f1d1d", "#d4aa38") },
+        { name: "بيج / Sand", hex: "#d6c7b2", image: createGarmentImageDataUrl("HORUS HOODIE - SAND", "#d6c7b2", "#111111") }
       ],
-      image: createGarmentImageDataUrl("HORUS HOODIE - BLACK", "#111114", "#dfb43c"),
+      image: createGarmentImageDataUrl("HORUS HOODIE - BLACK", "#111114", "#d4aa38"),
       descAr: "قطن مصري 100% بوزن ثقيل 450 GSM مع تطريز عين حورس الذهبية — متوفر بـ 7 ألوان مختلفة.",
       descEn: "100% heavy 450 GSM Egyptian cotton with gold Horus embroidery — available in 7 colors."
     },
@@ -1340,7 +1453,7 @@
       sizes: ["S", "M", "L", "XL"],
       colors: [
         { name: "أبيض / White", hex: "#f4f4f6", image: createGarmentImageDataUrl("ESSENTIALS TEE - WHITE", "#f4f4f6", "#18181b") },
-        { name: "أسود / Black", hex: "#121214", image: createGarmentImageDataUrl("ESSENTIALS TEE - BLACK", "#121214", "#dfb43c") },
+        { name: "أسود / Black", hex: "#121214", image: createGarmentImageDataUrl("ESSENTIALS TEE - BLACK", "#121214", "#d4aa38") },
         { name: "رمادي / Grey", hex: "#71717a", image: createGarmentImageDataUrl("ESSENTIALS TEE - GREY", "#71717a", "#ffffff") }
       ],
       image: createGarmentImageDataUrl("ESSENTIALS TEE - WHITE", "#f4f4f6", "#18181b"),
@@ -1357,7 +1470,7 @@
       sizes: ["S", "M", "L"],
       colors: [
         { name: "بيج / Sand", hex: "#d6c7b2", image: createGarmentImageDataUrl("WOMEN COAT - SAND", "#ece8e1", "#18181b") },
-        { name: "أسود / Black", hex: "#0f0f12", image: createGarmentImageDataUrl("WOMEN COAT - BLACK", "#0f0f12", "#dfb43c") }
+        { name: "أسود / Black", hex: "#0f0f12", image: createGarmentImageDataUrl("WOMEN COAT - BLACK", "#0f0f12", "#d4aa38") }
       ],
       image: createGarmentImageDataUrl("WOMEN COAT - SAND", "#ece8e1", "#18181b"),
       descAr: "تصميم أنيق بخطوط حادة وخامة ناعمة تناسب الإطلالات المسائية والرسمية.",
@@ -1372,10 +1485,10 @@
       price: 920,
       sizes: ["6Y", "8Y", "10Y", "12Y"],
       colors: [
-        { name: "ذهبي / Gold", hex: "#c69c2b", image: createGarmentImageDataUrl("KIDS SET - GOLD", "#18181b", "#dfb43c") },
-        { name: "أبيض / White", hex: "#f5f5f5", image: createGarmentImageDataUrl("KIDS SET - WHITE", "#f5f5f5", "#111114") }
+        { name: "ذهبي / Gold", hex: "#b88c28", image: createGarmentImageDataUrl("KIDS SET - GOLD", "#18181b", "#d4aa38") },
+        { name: "أبيض / White", hex: "#f5f5f5", image: createGarmentImageDataUrl("KIDS SET - WHITE", "#f5f5f5", "#111111") }
       ],
-      image: createGarmentImageDataUrl("KIDS SET - GOLD", "#18181b", "#dfb43c"),
+      image: createGarmentImageDataUrl("KIDS SET - GOLD", "#18181b", "#d4aa38"),
       descAr: "مريح وعملي للأطفال مع قطن طبيعي يسمح بالتهوية طوال اليوم.",
       descEn: "Breathable natural cotton set built for active kids and everyday movement."
     }
@@ -1384,6 +1497,8 @@
   const I18N = {
     ar: {
       officialStore: "المتجر الرسمي للملابس",
+      heroTitle: "تشكيلة 2026 الجديدة",
+      heroSubtitle: "تصميم عصري هادئ بأسلوب بسيط وواضح مع خامات مختارة وتحديث مباشر عبر السحابة.",
       menu: "القائمة",
       addProduct: "إضافة منتج",
       orders: "الطلبات",
@@ -1392,9 +1507,11 @@
       bag: "السلة",
       departments: "الأقسام",
       collections: "الكوليكشن",
+      gridView: "شبكة",
+      singleView: "عمود واحد",
       searchPlaceholder: "ابحث عن منتج، كوليكشن، أو مقاس...",
       resetFilters: "إعادة ضبط",
-      all: "جميع المنتجات (ALL)",
+      all: "الكل (ALL)",
       catWomen: "حريمي (WOMEN)",
       catMen: "رجالي (MEN)",
       catKids: "أطفالي (KIDS)",
@@ -1403,7 +1520,7 @@
       colEssentials: "أساسيات يومية (Essentials)",
       colorLabel: "اللون",
       sizeLabel: "المقاس",
-      addToBag: "إضافة إلى السلة",
+      addToBag: "أضف إلى السلة",
       editProduct: "تعديل المنتج",
       deleteProduct: "حذف المنتج",
       saveProduct: "حفظ المنتج",
@@ -1452,10 +1569,12 @@
       descEn: "Description (English)",
       addNewModalTitle: "إضافة منتج جديد",
       editModalTitle: "تعديل المنتج",
-      showingCount: (n) => `عرض ${n} منتج`
+      showingCount: (n) => `${n} منتج`
     },
     en: {
       officialStore: "OFFICIAL APPAREL STORE",
+      heroTitle: "NEW COLLECTION 2026",
+      heroSubtitle: "Clean editorial silhouettes, refined neutrals, and real-time cloud synchronization.",
       menu: "Menu",
       addProduct: "Add Product",
       orders: "Orders",
@@ -1464,9 +1583,11 @@
       bag: "Bag",
       departments: "Departments",
       collections: "Collections",
+      gridView: "Grid",
+      singleView: "Single",
       searchPlaceholder: "Search product, collection, or size...",
       resetFilters: "Reset",
-      all: "ALL PRODUCTS",
+      all: "ALL",
       catWomen: "WOMEN",
       catMen: "MEN",
       catKids: "KIDS",
@@ -1524,13 +1645,14 @@
       descEn: "Description (English)",
       addNewModalTitle: "Add New Product",
       editModalTitle: "Edit Product",
-      showingCount: (n) => `Showing ${n} items`
+      showingCount: (n) => `${n} ITEMS`
     }
   };
 
   let state = {
     lang: "ar",
     theme: "light",
+    layout: "grid",
     category: "ALL",
     collection: "ALL",
     search: "",
@@ -1562,6 +1684,14 @@
     return I18N[state.lang][key] || key;
   }
 
+  window.setLayoutMode = function(mode) {
+    state.layout = mode === "single" ? "single" : "grid";
+    const feed = document.getElementById("productsFeed");
+    feed.classList.toggle("single-col", state.layout === "single");
+    document.getElementById("gridViewBtn").classList.toggle("active", state.layout === "grid");
+    document.getElementById("singleViewBtn").classList.toggle("active", state.layout === "single");
+  };
+
   function updateAdminUI() {
     document.getElementById("studioBtn").style.display = state.isAdmin ? "inline-flex" : "none";
     document.getElementById("ordersBtn").style.display = state.isAdmin ? "inline-flex" : "none";
@@ -1591,6 +1721,7 @@
       if (I18N[state.lang][k]) el.placeholder = I18N[state.lang][k];
     });
 
+    setLayoutMode(state.layout);
     updateAdminUI();
     renderFilters();
     renderProducts();
@@ -1794,7 +1925,7 @@
     document.getElementById("cartTotal").textContent = `${totalPrice.toLocaleString()} EGP`;
 
     if (!state.cart.length) {
-      container.innerHTML = `<p style="color:var(--muted);font-size:14px;">${t("emptyBag")}</p>`;
+      container.innerHTML = `<p style="color:var(--muted);font-size:13px;">${t("emptyBag")}</p>`;
       return;
     }
 
@@ -1866,12 +1997,12 @@
     document.getElementById("ordersCount").textContent = state.orders.length;
     const container = document.getElementById("ordersListContainer");
     if (!state.orders.length) {
-      container.innerHTML = `<p style="color:var(--muted);font-size:14px;">${t("emptyOrders")}</p>`;
+      container.innerHTML = `<p style="color:var(--muted);font-size:13px;">${t("emptyOrders")}</p>`;
       return;
     }
     container.innerHTML = state.orders.map((ord) => `
       <div class="order-card">
-        <div style="display:flex;justify-content:space-between;font-weight:800;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;">
           <span>${ord.customerName} — ${ord.customerPhone}</span>
           <span>${Number(ord.total).toLocaleString()} EGP</span>
         </div>
@@ -1883,7 +2014,6 @@
     `).join("");
   }
 
-  /* Dynamic Color Variants Builder inside Product Modal */
   window.addColorVariantRow = function(name = "", hex = "#111111", image = "") {
     const container = document.getElementById("colorVariantsContainer");
     const row = document.createElement("div");
@@ -1943,7 +2073,7 @@
     const container = document.getElementById("colorVariantsContainer");
     container.innerHTML = "";
     addColorVariantRow("أسود / Black", "#111111", "");
-    addColorVariantRow("ذهبي / Gold", "#c69c2b", "");
+    addColorVariantRow("ذهبي / Gold", "#b88c28", "");
     addColorVariantRow("أبيض / White", "#f5f5f5", "");
 
     openBackdrop("productModal");
@@ -2008,11 +2138,11 @@
       const hex = row.querySelector(".variant-color-picker").value || "#111111";
       const name = row.querySelector(".variant-name-input").value.trim() || "Color";
       const rawImg = row.querySelector(".variant-url-input").value.trim();
-      const image = rawImg || createGarmentImageDataUrl(`${nameEn.toUpperCase()} - ${name.toUpperCase()}`, hex, "#dfb43c");
+      const image = rawImg || createGarmentImageDataUrl(`${nameEn.toUpperCase()} - ${name.toUpperCase()}`, hex, "#d4aa38");
       return { name, hex, image };
     });
 
-    const primaryImage = colors[0] ? colors[0].image : createGarmentImageDataUrl(nameEn.toUpperCase(), "#111114", "#dfb43c");
+    const primaryImage = colors[0] ? colors[0].image : createGarmentImageDataUrl(nameEn.toUpperCase(), "#111114", "#d4aa38");
     const prodId = editId || ("hw-" + Date.now());
 
     const payload = {
@@ -2151,7 +2281,6 @@
     showToast(state.lang === "ar" ? "تم اشتراكك في نشرة HORUS WEAR البريدية!" : "Subscribed to HORUS WEAR newsletter!");
   });
 
-  // Real-time Firestore listener for products
   onSnapshot(
     productsColRef,
     (snapshot) => {
@@ -2161,7 +2290,6 @@
         state.products = cloudProducts;
         persistLocalCache();
       } else if (state.isAdmin) {
-        // Seed initial default products once if Firestore collection is empty
         DEFAULT_PRODUCTS.forEach((p) => {
           setDoc(doc(db, "products", p.id), { ...p, updatedAt: Date.now() }).catch(() => {});
         });
@@ -2179,7 +2307,6 @@
     }
   );
 
-  // Real-time Firestore listener for customer orders
   onSnapshot(
     query(ordersColRef, orderBy("createdAt", "desc")),
     (snapshot) => {
@@ -2187,7 +2314,6 @@
       renderOrders();
     },
     () => {
-      // Fallback if index or rules are still being set up
       onSnapshot(ordersColRef, (snap) => {
         state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         renderOrders();
