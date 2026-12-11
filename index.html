@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HORUS WEAR — Editorial Fashion Storefront</title>
+  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Editorial Display & Arabic Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -41,6 +43,7 @@
     };
   </script>
   <style>
+    /* Custom editorial scrollbar & smooth transitions */
     html {
       scroll-behavior: smooth;
       background-color: #F8F7F4;
@@ -52,6 +55,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Switch font family seamlessly when Arabic RTL is active */
     html[dir="rtl"] body {
       font-family: "IBM Plex Sans Arabic", "Inter", sans-serif;
     }
@@ -60,6 +64,7 @@
       font-family: "Inter", system-ui, -apple-system, sans-serif;
     }
 
+    /* Subtle editorial image hover scale */
     .editorial-img {
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
     }
@@ -68,15 +73,20 @@
       transform: scale(1.035);
     }
 
+    /* Drawer and modal transitions */
     .drawer-backdrop {
       transition: opacity 0.3s ease;
     }
 
-    .drawer-panel-ltr,
+    .drawer-panel-ltr {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .drawer-panel-rtl {
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Hide scrollbars inside horizontal quick-filter pills on narrow mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -90,7 +100,7 @@
 
   <!-- Top Announcement / Editorial Bar -->
   <div class="bg-obsidian text-offwhite text-[11px] tracking-wideLabel uppercase py-2 px-4 text-center border-b border-gold/25">
-    <span id="announcementText">AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO &amp; ALEXANDRIA DELIVERY OVER 3,500 EGP</span>
+    <span id="announcementText">AUTUMN / WINTER — SOLAR HERITAGE CAPSULE • COMPLIMENTARY CAIRO & ALEXANDRIA DELIVERY OVER 3,500 EGP</span>
   </div>
 
   <!-- Sticky Minimalist Editorial Header -->
@@ -99,12 +109,21 @@
 
       <!-- Left: Brand Emblem + Wordmark -->
       <a href="#top" id="brandHomeLink" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+        <!-- Circular Horus Emblem Badge -->
         <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-obsidian border border-gold/60 shadow-sm flex items-center justify-center shrink-0">
           <img
-            id="headerLogoImg"
+            src="WhatsApp Image 2026-12-10 at 9.03.06 PM.jpeg"
             alt="HORUS WEAR Emblem"
             class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('headerEmblemFallback').classList.remove('hidden');"
           />
+          <svg id="headerEmblemFallback" class="hidden w-8 h-8" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" stroke="#C8A24A" stroke-width="2.5" />
+            <circle cx="50" cy="50" r="40" stroke="#C8A24A" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M22 44C32 31 66 31 78 44C65 53 35 53 22 44Z" stroke="#DFC078" stroke-width="2.5" />
+            <circle cx="50" cy="43" r="6.5" fill="#C8A24A" />
+            <path d="M50 49.5V67C50 72 44 75 40 73" stroke="#DFC078" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
         </div>
 
         <div class="flex flex-col leading-none">
@@ -114,42 +133,18 @@
       </a>
 
       <!-- Center: Category Navigation Tabs (Desktop & Tablet) -->
-      <nav aria-label="Primary Categories" class="hidden md:flex items-center gap-5 lg:gap-7">
-        <button data-nav-cat="all" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-obsidian text-obsidian font-medium transition-colors cursor-pointer" id="nav-all">All</button>
-        <button data-nav-cat="new" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-new">New</button>
-        <button data-nav-cat="menswear" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-menswear">Menswear</button>
-        <button data-nav-cat="womenswear" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-womenswear">Womenswear</button>
-        <button data-nav-cat="essentials" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-essentials">Essentials</button>
-        <button data-nav-cat="editorial" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors cursor-pointer" id="nav-editorial">Editorial</button>
+      <nav aria-label="Primary Categories" class="hidden md:flex items-center gap-6 lg:gap-8">
+        <button data-nav-cat="all" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-obsidian text-obsidian font-medium transition-colors" id="nav-all">All</button>
+        <button data-nav-cat="new" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors" id="nav-new">New</button>
+        <button data-nav-cat="menswear" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors" id="nav-menswear">Menswear</button>
+        <button data-nav-cat="womenswear" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors" id="nav-womenswear">Womenswear</button>
+        <button data-nav-cat="essentials" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors" id="nav-essentials">Essentials</button>
+        <button data-nav-cat="editorial" class="nav-tab text-xs uppercase tracking-editorial py-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors" id="nav-editorial">Editorial</button>
       </nav>
 
-      <!-- Right: Admin Controls + Language Toggle + Shopping Bag Trigger -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap justify-end">
-        <button
-          id="adminToggleBtn"
-          type="button"
-          class="px-3 py-1.5 rounded-full border border-hairline hover:border-gold text-[11px] font-medium tracking-wideLabel uppercase text-obsidian bg-offwhite hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
-        >
-          <span id="adminBtnLabel">Admin</span>
-        </button>
-
-        <button
-          id="addProductBtn"
-          type="button"
-          class="hidden px-3 py-1.5 rounded-full bg-gold text-obsidian hover:bg-goldLight text-[11px] font-semibold tracking-wideLabel uppercase transition-all cursor-pointer"
-        >
-          <span id="addProductBtnLabel">+ Add</span>
-        </button>
-
-        <button
-          id="openOrdersBtn"
-          type="button"
-          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full border border-obsidian text-[11px] font-medium tracking-wideLabel uppercase text-obsidian hover:bg-obsidian hover:text-goldLight transition-all cursor-pointer"
-        >
-          <span id="ordersBtnLabel">Orders</span>
-          <span id="ordersCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-obsidian text-goldLight text-[10px] font-semibold">0</span>
-        </button>
-
+      <!-- Right: Language Toggle (EN / AR) + Shopping Bag Trigger -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Language Toggle Pill -->
         <button
           id="langToggleBtn"
           type="button"
@@ -159,6 +154,7 @@
           <span id="langToggleLabel">العربية</span>
         </button>
 
+        <!-- Bag Button -->
         <button
           id="openBagBtn"
           type="button"
@@ -187,21 +183,19 @@
   <!-- Main Content -->
   <main id="top" class="flex-1">
 
-    <!-- TOP BANNER FEATURING HORUS WEAR LOGO (REPLACING GIRL PHOTO) -->
-    <section aria-label="Campaign Hero" class="relative w-full h-[72vh] sm:h-[80vh] min-h-[500px] max-h-[880px] overflow-hidden bg-obsidian flex items-center justify-center">
-      <div class="relative z-10 max-w-[1600px] mx-auto w-full h-full px-5 sm:px-10 lg:px-14 pb-10 sm:pb-14 pt-8 flex flex-col justify-between">
-        <div class="flex-1 flex flex-col items-center justify-center text-center">
-          <div class="w-44 h-44 sm:w-60 sm:h-60 rounded-full overflow-hidden border-2 border-gold shadow-2xl bg-obsidian flex items-center justify-center">
-            <img
-              id="heroImage"
-              alt="HORUS WEAR Emblem Banner"
-              class="w-full h-full object-cover"
-            />
-          </div>
-        </div>
+    <!-- FIRST BANNER: HORUS WEAR LOGO SHOWCASE (Female model removed, logo featured cleanly) -->
+    <section aria-label="Campaign Hero Logo Banner" class="relative w-full h-[76vh] sm:h-[84vh] min-h-[520px] max-h-[920px] overflow-hidden bg-obsidian flex items-center">
+      <!-- Subtle Architectural Gold & Obsidian Radial Backdrop -->
+      <div
+        class="absolute inset-0"
+        style="background: radial-gradient(circle at 68% 45%, rgba(200, 162, 74, 0.16) 0%, rgba(21, 21, 24, 0.92) 48%, #0B0B0C 100%);"
+      ></div>
+      <div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, rgba(200,162,74,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(200,162,74,0.22) 1px, transparent 1px); background-size: 64px 64px;"></div>
 
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="max-w-2xl">
+      <!-- Hero Content Overlay -->
+      <div class="relative z-10 max-w-[1600px] w-full mx-auto h-full px-5 sm:px-10 lg:px-14 py-10 sm:py-14 flex flex-col justify-between">
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+          <div class="lg:col-span-7">
             <div class="inline-flex items-center gap-2.5 mb-3">
               <span class="w-6 h-[1px] bg-gold"></span>
               <span id="heroEyebrow" class="text-[11px] sm:text-xs uppercase tracking-editorial text-goldLight font-medium">
@@ -216,6 +210,30 @@
             </p>
           </div>
 
+          <!-- Centered / Right Featured Circular Logo -->
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden bg-obsidian border-2 border-gold shadow-[0_0_70px_rgba(200,162,74,0.22)] flex items-center justify-center">
+              <img
+                id="heroLogoImage"
+                src="WhatsApp Image 2026-12-10 at 9.03.06 PM.jpeg"
+                alt="HORUS WEAR Emblem"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; document.getElementById('heroLogoFallback').classList.remove('hidden');"
+              />
+              <svg id="heroLogoFallback" class="hidden w-40 h-40" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" stroke="#C8A24A" stroke-width="2.5" />
+                <circle cx="50" cy="50" r="40" stroke="#C8A24A" stroke-width="1" stroke-dasharray="3 3" />
+                <path d="M22 44C32 31 66 31 78 44C65 53 35 53 22 44Z" stroke="#DFC078" stroke-width="2.5" />
+                <circle cx="50" cy="43" r="6.5" fill="#C8A24A" />
+                <path d="M50 49.5V67C50 72 44 75 40 73" stroke="#DFC078" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Bottom Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-gold/20">
+          <span class="text-[11px] uppercase tracking-editorial text-gold/80">HORUS WEAR • OFFICIAL EMBLEM</span>
           <div class="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0">
             <button
               id="heroShopBtn"
@@ -240,12 +258,19 @@
     <section class="bg-paper border-y border-hairline py-8 sm:py-10 px-4 sm:px-8">
       <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-4 sm:gap-5">
+          <!-- Featured Circular Horus Wear Emblem -->
           <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-obsidian border-2 border-gold shadow-md flex items-center justify-center shrink-0">
             <img
-              id="bannerLogoImg"
+              src="WhatsApp Image 2026-12-10 at 9.03.06 PM.jpeg"
               alt="HORUS WEAR Official Emblem"
               class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('bannerEmblemFallback').classList.remove('hidden');"
             />
+            <svg id="bannerEmblemFallback" class="hidden w-12 h-12" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" stroke="#C8A24A" stroke-width="2.5" />
+              <path d="M22 44C32 31 66 31 78 44C65 53 35 53 22 44Z" stroke="#DFC078" stroke-width="2.5" />
+              <circle cx="50" cy="43" r="6.5" fill="#C8A24A" />
+            </svg>
           </div>
 
           <div>
@@ -266,6 +291,7 @@
 
     <!-- CATALOG & EDITORIAL GRID SECTION -->
     <section id="catalogSection" class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
+      <!-- Section Header & Active Filter Indicator -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline">
         <div>
           <span id="catalogEyebrow" class="text-[11px] uppercase tracking-editorial text-goldDark font-medium">
@@ -276,8 +302,7 @@
           </h2>
         </div>
 
-        <div class="flex items-center justify-between sm:justify-end gap-4 flex-wrap">
-          <span id="syncBadge" class="text-[10px] uppercase tracking-wideLabel text-goldDark font-medium">Firebase Cloud Active</span>
+        <div class="flex items-center justify-between sm:justify-end gap-4">
           <span id="catalogCount" class="text-xs uppercase tracking-wideLabel text-muted">
             8 Pieces
           </span>
@@ -291,7 +316,7 @@
         </div>
       </div>
 
-      <!-- Editorial Feature Callout -->
+      <!-- Editorial Feature Callout (Visible when Editorial tab is active or as an editorial note) -->
       <div id="editorialNoteBanner" class="hidden mt-8 bg-obsidian text-offwhite p-6 sm:p-10 border border-gold/40">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-8">
@@ -315,38 +340,55 @@
         </div>
       </div>
 
-      <!-- Product Grid -->
-      <div id="productGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-y-12"></div>
+      <!-- Product Grid (Zara-inspired clean visual cards with quick view) -->
+      <div id="productGrid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-y-12">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
     </section>
 
-    <!-- BOTTOM BANNER: CLOSE-UP MAN FACE IN HOODIE HOLDING HOOD -->
-    <section aria-label="Secondary Editorial Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-charcoal">
-      <img
-        id="secondaryBannerImg"
-        src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1800&q=85"
-        alt="Man face wearing hoodie holding hood"
-        class="w-full h-full object-cover object-top opacity-80"
-        onerror="this.onerror=null; this.src=createHoodiePortraitDataUrl();"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/50 to-transparent"></div>
+    <!-- SECOND (BOTTOM) FULL-BLEED BANNER: HOODIE EDITORIAL (Female model removed) -->
+    <section aria-label="Bottom Hoodie Banner" class="relative w-full h-[58vh] sm:h-[66vh] min-h-[420px] overflow-hidden bg-obsidian">
+      <div
+        class="absolute inset-0"
+        style="background: radial-gradient(circle at 75% 40%, rgba(200, 162, 74, 0.14) 0%, rgba(21, 21, 24, 0.94) 55%, #0B0B0C 100%);"
+      ></div>
       <div class="relative z-10 max-w-[1600px] mx-auto h-full px-5 sm:px-10 lg:px-14 flex flex-col justify-center">
-        <div class="max-w-xl">
-          <span id="secondaryEyebrow" class="text-[11px] uppercase tracking-editorial text-goldLight">
-            Core Wardrobe
-          </span>
-          <h2 id="secondaryTitle" class="font-serif text-3xl sm:text-5xl text-paper mt-2 leading-tight">
-            Everyday Essentials in Obsidian &amp; Sand
-          </h2>
-          <p id="secondaryCopy" class="text-sm text-offwhite/85 mt-3 leading-relaxed">
-            Heavyweight tees, relaxed pleated trousers, and structured overshirts crafted for daily rotation.
-          </p>
-          <button
-            id="secondaryCtaBtn"
-            type="button"
-            class="mt-6 px-6 py-3 border border-gold text-goldLight hover:bg-gold hover:text-obsidian text-xs uppercase tracking-editorial font-medium transition-colors cursor-pointer"
-          >
-            View Essentials
-          </button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+          <div class="lg:col-span-7 max-w-xl">
+            <span id="secondaryEyebrow" class="text-[11px] uppercase tracking-editorial text-goldLight">
+              Hoodie Capsule • Sculpted Hood
+            </span>
+            <h2 id="secondaryTitle" class="font-serif text-3xl sm:text-5xl text-paper mt-2 leading-tight">
+              Heavyweight Hoodie &amp; Structured Hood
+            </h2>
+            <p id="secondaryCopy" class="text-sm text-offwhite/85 mt-3 leading-relaxed">
+              Designed with a double-lined structured hood and brushed heavyweight fleece for clean street-editorial presence.
+            </p>
+            <button
+              id="secondaryCtaBtn"
+              type="button"
+              class="mt-6 px-6 py-3 border border-gold text-goldLight hover:bg-gold hover:text-obsidian text-xs uppercase tracking-editorial font-medium transition-colors cursor-pointer"
+            >
+              View Essentials
+            </button>
+          </div>
+
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="w-full max-w-sm p-6 sm:p-8 bg-charcoal/90 border border-gold/40 text-center">
+              <div class="w-16 h-16 mx-auto rounded-full overflow-hidden border border-gold/60 bg-obsidian">
+                <img
+                  src="WhatsApp Image 2026-12-10 at 9.03.06 PM.jpeg"
+                  alt="HORUS WEAR Emblem"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none';"
+                />
+              </div>
+              <p class="mt-4 text-[11px] uppercase tracking-editorial text-goldLight">HORUS HOODIE STUDY</p>
+              <p class="mt-2 text-xs text-offwhite/75 leading-relaxed">
+                Replace this frame's source URL anytime with your photo of the young man in a hoodie holding the hood in hand.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -359,9 +401,10 @@
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-full overflow-hidden border border-gold/60 bg-charcoal shrink-0">
             <img
-              id="footerLogoImg"
+              src="WhatsApp Image 2026-12-10 at 9.03.06 PM.jpeg"
               alt="HORUS WEAR Emblem"
               class="w-full h-full object-cover"
+              onerror="this.style.display='none';"
             />
           </div>
           <div>
@@ -407,6 +450,7 @@
     aria-labelledby="qvTitle"
   >
     <div id="quickViewCard" class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-paper text-ink border border-gold/40 shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <!-- Close Button -->
       <button
         id="closeQuickViewBtn"
         type="button"
@@ -418,6 +462,7 @@
         </svg>
       </button>
 
+      <!-- Left: Product Image -->
       <div class="md:col-span-6 bg-offwhite relative min-h-[300px] sm:min-h-[420px]">
         <img
           id="qvImage"
@@ -428,6 +473,7 @@
         <span id="qvTag" class="absolute bottom-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial"></span>
       </div>
 
+      <!-- Right: Details, Color/Finish, Size, Add to Bag -->
       <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <p id="qvCategory" class="text-[11px] uppercase tracking-editorial text-goldDark font-medium"></p>
@@ -436,11 +482,13 @@
 
           <p id="qvDescription" class="text-xs sm:text-sm text-muted mt-4 leading-relaxed"></p>
 
+          <!-- Styling Note -->
           <div class="mt-4 p-3 bg-offwhite border-l-2 rtl:border-l-0 rtl:border-r-2 border-gold">
             <span id="qvStylingLabel" class="text-[10px] uppercase tracking-editorial text-goldDark font-semibold block">Styling Note</span>
             <p id="qvStyling" class="text-xs text-ink/85 mt-1 leading-relaxed"></p>
           </div>
 
+          <!-- Color / Finish Selector (Obsidian Black & Warm Metallic Gold accents) -->
           <div class="mt-5">
             <div class="flex items-center justify-between text-xs uppercase tracking-wideLabel mb-2">
               <span id="qvColorLabel" class="text-muted">Color / Finish</span>
@@ -449,16 +497,18 @@
             <div id="qvColorOptions" class="flex flex-wrap items-center gap-2.5"></div>
           </div>
 
+          <!-- Size Selector -->
           <div class="mt-5">
             <div class="flex items-center justify-between text-xs uppercase tracking-wideLabel mb-2">
               <span id="qvSizeLabel" class="text-muted">Select Size</span>
-              <span id="qvFitNote" class="text-[11px] text-goldDark">Relaxed editorial fit</span>
+              <span id="qvFitNote" class="text-[11px] text-goldDark">True to size</span>
             </div>
             <div id="qvSizeOptions" class="grid grid-cols-4 gap-2"></div>
           </div>
         </div>
 
-        <div class="mt-7 pt-4 border-t border-hairline flex flex-col gap-2.5">
+        <!-- Add to Bag Action -->
+        <div class="mt-7 pt-4 border-t border-hairline">
           <button
             id="qvAddToBagBtn"
             type="button"
@@ -466,20 +516,13 @@
           >
             Add to Shopping Bag
           </button>
-          <button
-            id="qvEditProductBtn"
-            type="button"
-            class="hidden w-full py-2.5 px-4 border border-obsidian text-obsidian hover:bg-offwhite text-[11px] uppercase tracking-editorial font-semibold transition-all cursor-pointer"
-          >
-            Edit Product (Admin)
-          </button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE-OVER SHOPPING BAG DRAWER WITH ORDER CHECKOUT                    -->
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER                                        -->
   <!-- ===================================================================== -->
   <div
     id="bagBackdrop"
@@ -491,6 +534,7 @@
     aria-label="Shopping Bag"
     class="fixed top-0 bottom-0 right-0 rtl:right-auto rtl:left-0 z-50 w-full max-w-md bg-paper text-ink border-l rtl:border-l-0 rtl:border-r border-gold/40 shadow-2xl flex flex-col translate-x-full rtl:-translate-x-full drawer-panel-ltr"
   >
+    <!-- Drawer Header -->
     <div class="px-6 py-5 border-b border-hairline flex items-center justify-between bg-obsidian text-offwhite">
       <div class="flex items-center gap-2.5">
         <span id="bagDrawerTitle" class="font-serif text-xl tracking-wide text-paper">Shopping Bag</span>
@@ -508,12 +552,16 @@
       </button>
     </div>
 
-    <div id="bagItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 divide-y divide-hairline"></div>
+    <!-- Drawer Items -->
+    <div id="bagItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 divide-y divide-hairline">
+      <!-- Populated dynamically -->
+    </div>
 
-    <div class="p-6 bg-offwhite border-t border-hairline overflow-y-auto max-h-[60vh]">
+    <!-- Drawer Footer / Subtotal & Checkout Message -->
+    <div class="p-6 bg-offwhite border-t border-hairline">
       <div class="flex items-center justify-between text-xs uppercase tracking-wideLabel text-muted mb-2">
         <span id="bagShippingLabel">Shipping</span>
-        <span id="bagShippingValue" class="text-obsidian font-medium">Complimentary over 3,500 EGP</span>
+        <span id="bagShippingValue" class="text-obsidian font-medium">Calculated at checkout</span>
       </div>
       <div class="flex items-baseline justify-between pt-2 border-t border-hairline">
         <span id="bagSubtotalLabel" class="text-xs uppercase tracking-editorial font-semibold text-obsidian">Subtotal</span>
@@ -523,328 +571,29 @@
       <button
         id="checkoutBtn"
         type="button"
-        class="mt-4 w-full py-3.5 px-5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/60 text-xs uppercase tracking-editorial font-semibold transition-colors cursor-pointer"
+        class="mt-5 w-full py-3.5 px-5 bg-obsidian hover:bg-charcoal text-goldLight border border-gold/60 text-xs uppercase tracking-editorial font-semibold transition-colors cursor-pointer"
       >
         Proceed to Checkout
       </button>
 
-      <form id="checkoutForm" class="hidden mt-4 space-y-2.5 bg-paper p-3.5 border border-hairline">
-        <input id="custName" type="text" required placeholder="Full Name" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite focus:outline-none focus:border-obsidian" />
-        <input id="custPhone" type="tel" required placeholder="Phone (e.g. 010xxxxxxxx)" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite focus:outline-none focus:border-obsidian" />
-        <input id="custAddress" type="text" required placeholder="Governorate / Address" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite focus:outline-none focus:border-obsidian" />
-        <select id="custPayment" class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite focus:outline-none focus:border-obsidian">
-          <option value="COD">Cash on Delivery</option>
-          <option value="InstaPay">InstaPay</option>
-          <option value="Vodafone Cash">Vodafone Cash</option>
-          <option value="Card">VISA / MasterCard</option>
-        </select>
-        <button
-          type="submit"
-          id="confirmOrderBtn"
-          class="w-full py-3 bg-gold text-obsidian hover:bg-goldLight text-xs uppercase tracking-editorial font-semibold transition-colors cursor-pointer"
-        >
-          Confirm Order
-        </button>
-      </form>
-
+      <!-- Non-intrusive inline status message instead of alert() -->
       <div id="bagStatusBanner" class="hidden mt-3 p-3 bg-obsidian text-goldLight text-xs leading-relaxed border border-gold/40"></div>
     </div>
   </aside>
 
-  <!-- ===================================================================== -->
-  <!-- ADMIN PRODUCT STUDIO MODAL (ADD / EDIT + COLOR IMAGE COMPRESSION)     -->
-  <!-- ===================================================================== -->
-  <div
-    id="productEditorModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl p-6 sm:p-8">
-      <div class="flex items-center justify-between pb-4 border-b border-hairline">
-        <h3 id="productEditorTitle" class="font-serif text-2xl text-obsidian">Add Product</h3>
-        <button
-          id="closeProductEditorBtn"
-          type="button"
-          class="w-8 h-8 rounded-full border border-hairline text-obsidian hover:bg-obsidian hover:text-goldLight flex items-center justify-center cursor-pointer"
-        >
-          ✕
-        </button>
-      </div>
-
-      <form id="productEditorForm" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="hidden" id="editProdId" />
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Title (English)</label>
-          <input id="editTitleEn" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">الاسم (عربي)</label>
-          <input id="editTitleAr" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Price (EGP)</label>
-          <input id="editPriceEGP" type="number" min="1" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Sizes (comma separated)</label>
-          <input id="editSizes" type="text" value="S, M, L, XL" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div class="sm:col-span-2">
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1.5">Categories</label>
-          <div class="flex flex-wrap gap-3 text-xs">
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="new" checked /> New</label>
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="menswear" checked /> Menswear</label>
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="womenswear" /> Womenswear</label>
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="essentials" /> Essentials</label>
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="edit-cat-cb" value="editorial" /> Editorial</label>
-          </div>
-        </div>
-
-        <div class="sm:col-span-2 bg-offwhite p-4 border border-hairline">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wideLabel text-obsidian">Colors &amp; Compressed Images</span>
-            <button id="addVariantRowBtn" type="button" class="px-3 py-1 bg-obsidian text-goldLight text-[11px] uppercase tracking-wideLabel cursor-pointer">+ Add Color</button>
-          </div>
-          <div id="variantRowsContainer" class="space-y-2.5"></div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Description (EN)</label>
-          <textarea id="editDescEn" rows="2" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">الوصف (عربي)</label>
-          <textarea id="editDescAr" rows="2" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">Styling Note (EN)</label>
-          <input id="editStylingEn" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-wideLabel text-muted mb-1">تنسيق الإطلالة (عربي)</label>
-          <input id="editStylingAr" type="text" required class="w-full px-3 py-2 text-xs border border-hairline bg-offwhite" />
-        </div>
-
-        <div class="sm:col-span-2 pt-3 border-t border-hairline flex items-center justify-between gap-3">
-          <button
-            id="deleteProductBtn"
-            type="button"
-            class="hidden px-4 py-2.5 border border-red-700 text-red-700 hover:bg-red-50 text-xs uppercase tracking-wideLabel cursor-pointer"
-          >
-            Delete
-          </button>
-          <div class="flex items-center gap-2.5 ms-auto">
-            <button type="button" id="cancelProductEditorBtn" class="px-4 py-2.5 border border-hairline text-xs uppercase tracking-wideLabel cursor-pointer">Cancel</button>
-            <button type="submit" class="px-6 py-2.5 bg-obsidian text-goldLight hover:bg-charcoal text-xs uppercase tracking-editorial font-semibold cursor-pointer">Save Product</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- ADMIN ORDERS MODAL                                                    -->
-  <!-- ===================================================================== -->
-  <div
-    id="ordersModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-paper text-ink border border-gold/50 shadow-2xl p-6 sm:p-8">
-      <div class="flex items-center justify-between pb-4 border-b border-hairline">
-        <h3 class="font-serif text-2xl text-obsidian">Orders</h3>
-        <button id="closeOrdersBtn" type="button" class="w-8 h-8 rounded-full border border-hairline text-obsidian hover:bg-obsidian hover:text-goldLight flex items-center justify-center cursor-pointer">✕</button>
-      </div>
-      <div id="ordersListContainer" class="mt-4 space-y-3"></div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
+  <!-- Subtle Toast Notification when adding items -->
   <div
     id="toastNotification"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 bg-obsidian text-offwhite border border-gold/60 shadow-xl text-xs tracking-wideLabel items-center gap-2.5"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 bg-obsidian text-offwhite border border-gold/60 shadow-xl text-xs tracking-wideLabel flex items-center gap-2.5"
   >
     <span class="w-2 h-2 rounded-full bg-gold"></span>
     <span id="toastMessage">Added to bag</span>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      deleteDoc,
-      addDoc,
-      onSnapshot,
-      query,
-      orderBy
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const ADMIN_PIN = "2026";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyB9mvQIwQe8dMwsJE2FCnHmmXrOgD8NLJ0",
-      authDomain: "horus-wear.firebaseapp.com",
-      projectId: "horus-wear",
-      storageBucket: "horus-wear.firebasestorage.app",
-      messagingSenderId: "649285597583",
-      appId: "1:649285597583:web:68194395dea27012a2f3fa",
-      measurementId: "G-35SX1K2396"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const productsColRef = collection(db, "products");
-    const ordersColRef = collection(db, "orders");
-
-    function createHorusEmblemDataUrl() {
-      const c = document.createElement("canvas");
-      c.width = 400;
-      c.height = 400;
-      const ctx = c.getContext("2d");
-
-      ctx.fillStyle = "#0B0B0C";
-      ctx.beginPath();
-      ctx.arc(200, 200, 196, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#C8A24A";
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.arc(200, 200, 180, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(200, 200, 150, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = "#DFC078";
-      ctx.fillStyle = "#DFC078";
-      ctx.lineWidth = 9;
-      ctx.beginPath();
-      ctx.moveTo(108, 185);
-      ctx.quadraticCurveTo(200, 122, 290, 178);
-      ctx.quadraticCurveTo(208, 220, 108, 185);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(200, 176, 22, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(192, 198);
-      ctx.lineTo(192, 248);
-      ctx.quadraticCurveTo(192, 270, 166, 270);
-      ctx.stroke();
-
-      ctx.fillStyle = "#C8A24A";
-      ctx.font = "700 28px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("HORUS", 200, 318);
-      ctx.font = "600 16px sans-serif";
-      ctx.fillText("WEAR", 200, 342);
-
-      return c.toDataURL("image/png");
-    }
-
-    window.createHoodiePortraitDataUrl = function() {
-      const c = document.createElement("canvas");
-      c.width = 1200;
-      c.height = 800;
-      const ctx = c.getContext("2d");
-
-      ctx.fillStyle = "#151518";
-      ctx.fillRect(0, 0, 1200, 800);
-
-      // Hoodie hood silhouette holding face
-      ctx.fillStyle = "#0B0B0C";
-      ctx.beginPath();
-      ctx.ellipse(600, 410, 230, 285, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Face close-up inside hood
-      ctx.fillStyle = "#C69C72";
-      ctx.beginPath();
-      ctx.ellipse(600, 405, 130, 175, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Hand holding hood edge
-      ctx.fillStyle = "#B88C62";
-      ctx.beginPath();
-      ctx.ellipse(415, 420, 42, 75, -0.25, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#C8A24A";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(32, 32, 1136, 736);
-
-      ctx.fillStyle = "#DFC078";
-      ctx.font = "600 24px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("HORUS WEAR • HOODIE EDITORIAL", 600, 725);
-
-      return c.toDataURL("image/jpeg", 0.85);
-    };
-
-    window.createFallbackEditorialDataUrl = function(labelText, bgHex, accentHex) {
-      const c = document.createElement("canvas");
-      c.width = 900;
-      c.height = 1125;
-      const ctx = c.getContext("2d");
-
-      ctx.fillStyle = bgHex;
-      ctx.fillRect(0, 0, 900, 1125);
-
-      ctx.strokeStyle = accentHex;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(36, 36, 828, 1053);
-
-      ctx.fillStyle = accentHex;
-      ctx.font = "600 22px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(labelText, 450, 980);
-
-      return c.toDataURL("image/jpeg", 0.82);
-    };
-
-    function compressImageFile(file, maxWidth = 760, quality = 0.72) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    const HORUS_EMBLEM = createHorusEmblemDataUrl();
-    document.getElementById("heroImage").src = HORUS_EMBLEM;
-    document.getElementById("headerLogoImg").src = HORUS_EMBLEM;
-    document.getElementById("bannerLogoImg").src = HORUS_EMBLEM;
-    document.getElementById("footerLogoImg").src = HORUS_EMBLEM;
-
+  <script>
+    // =======================================================================
+    // 1. BILINGUAL DICTIONARY & PRODUCT CATALOG DATA (EN / AR)
+    // =======================================================================
     const I18N = {
       en: {
         langToggle: 'العربية',
@@ -880,9 +629,9 @@
         editorialBannerTitle: 'The Discipline of Shadow & Gold Thread',
         editorialBannerText: 'Photographed in high-contrast daylight and deep interior shade, this editorial study explores how structured outerwear and fluid jersey move without excess ornament—punctuated only by quiet metallic gold details.',
         editorialShopLooksBtn: 'Shop Featured Looks',
-        secondaryEyebrow: 'Core Wardrobe',
-        secondaryTitle: 'Everyday Essentials in Obsidian & Sand',
-        secondaryCopy: 'Heavyweight tees, relaxed pleated trousers, and structured overshirts crafted for daily rotation.',
+        secondaryEyebrow: 'Hoodie Capsule • Sculpted Hood',
+        secondaryTitle: 'Heavyweight Hoodie & Structured Hood',
+        secondaryCopy: 'Designed with a double-lined structured hood and brushed heavyweight fleece for clean street-editorial presence.',
         secondaryCtaBtn: 'View Essentials',
         footerDesc: 'An independent contemporary fashion house uniting clean architectural tailoring with symbolic golden precision.',
         footerCol1Title: 'Departments',
@@ -902,14 +651,9 @@
         shippingValue: 'Complimentary over 3,500 EGP',
         subtotalLabel: 'Subtotal',
         checkoutBtn: 'Proceed to Checkout',
-        confirmOrderBtn: 'Confirm Order',
-        orderSavedMsg: 'Order confirmed and saved to Firebase!',
+        checkoutNotice: 'Prototype reservation ready: {count} item(s) totaling {total}. Connect your checkout endpoint to finalize orders.',
         removeBtn: 'Remove',
-        adminLogin: 'Admin',
-        adminLogout: 'Logout',
-        addProduct: '+ Add',
-        ordersLabel: 'Orders',
-        editProduct: 'Edit Product (Admin)',
+        currency: 'EGP',
       },
       ar: {
         langToggle: 'English',
@@ -945,9 +689,9 @@
         editorialBannerTitle: 'انضباط الظل وخيط الذهب',
         editorialBannerText: 'صُوّرت هذه السلسلة تحت ضوء النهار المباشر وفي عمق الظلال لتبرز حركة المعاطف المنظمة والملابس الانسيابية دون تكلف، مع لمسات ذهبية مدروسة.',
         editorialShopLooksBtn: 'تسوق إطلالات المختارات',
-        secondaryEyebrow: 'خزانة يومية',
-        secondaryTitle: 'أساسيات يومية بالأوبسيديان والرملي',
-        secondaryCopy: 'تيشيرتات ثقيلة، بنطلونات بليسيه مريحة، وقمصان خارجية مصممة للاستخدام اليومي المتواصل.',
+        secondaryEyebrow: 'كبسولة الهودي • كابشوه منسق',
+        secondaryTitle: 'هودي ثقيل بكابشوه مهيكل',
+        secondaryCopy: 'مصمم بقماش فليس ثقيل وكابشوه مبطن ومنسق لحضور عصري واضح بطابع إديتوريال.',
         secondaryCtaBtn: 'عرض الأساسيات',
         footerDesc: 'دار أزياء معاصرة تجمع بين التفصيل المعماري الهادئ والدقة الذهبية الرمزية.',
         footerCol1Title: 'الأقسام',
@@ -967,18 +711,13 @@
         shippingValue: 'مجاني للطلبات فوق ٣,٥٠٠ ج.م',
         subtotalLabel: 'المجموع الفرعي',
         checkoutBtn: 'إتمام الطلب',
-        confirmOrderBtn: 'تأكيد الطلب',
-        orderSavedMsg: 'تم تأكيد الطلب وحفظه في السحابة بنجاح!',
+        checkoutNotice: 'تم تجهيز ملخص الطلب التجريبي: {count} عنصر بإجمالي {total}. يمكنك ربط بوابة الدفع لإتمام الطلب.',
         removeBtn: 'حذف',
-        adminLogin: 'الإدارة',
-        adminLogout: 'خروج',
-        addProduct: '+ إضافة',
-        ordersLabel: 'الطلبات',
-        editProduct: 'تعديل المنتج (إدارة)',
+        currency: 'ج.م',
       },
     };
 
-    const DEFAULT_PRODUCTS = [
+    const PRODUCTS = [
       {
         id: 'solar-peak-coat',
         categories: ['new', 'menswear', 'editorial'],
@@ -995,35 +734,35 @@
           ar: 'يُنسّق فوق تيشيرت أوبسيديان ثقيل بياقة عالية وبنطلون واسع بقصة متقنة لإطلالة مسائية لافتة.',
         },
         image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+        fallbackImage: 'https://placehold.co/800x1000/151518/C8A24A?text=HORUS+WEAR+%7C+OVERCOAT',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Brushed Gold Trim', ar: 'ذهبي مصقول' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C' },
+          { name: { en: 'Brushed Gold Trim', ar: 'ذهبي مصقول' }, swatch: '#C8A24A' },
         ],
         sizes: ['S', 'M', 'L', 'XL'],
-        updatedAt: 1700000008
       },
       {
         id: 'gilded-column-blazer',
-        categories: ['new', 'menswear', 'editorial'],
+        categories: ['new', 'womenswear', 'editorial'],
         priceEGP: 5900,
         tag: { en: 'Editorial', ar: 'إديتوريال' },
-        title: { en: 'Gilded Column Tailored Blazer', ar: 'بليزر كولومن مفصل بلمسة ذهبية' },
-        categoryLabel: { en: 'Menswear • Tailoring', ar: 'رجالي • تفصيل راقٍ' },
+        title: { en: 'Gilded Column Belted Blazer', ar: 'بليزر كولومن بحزام ولمسة ذهبية' },
+        categoryLabel: { en: 'Womenswear • Tailoring', ar: 'نسائي • تفصيل راقٍ' },
         description: {
-          en: 'Structured tailored blazer with clean lapels, obsidian weave, and subtle brushed gold hardware.',
-          ar: 'بليزر مفصل بقصة متزنة وأقمشة سوداء عميقة مع لمسة ذهبية مصقولة.',
+          en: 'Fluid draped crepe blazer cinching at the waist with an adjustable brushed gold buckle belt and elongated cuffs.',
+          ar: 'بليزر كريب انسيابي يحدد الخصر بحزام بإبزيم ذهبي مصقول وأساور طويلة بتصميم متوازن.',
         },
         styling: {
-          en: 'Pair with crisp trousers and minimal leather footwear for an editorial look.',
-          ar: 'يتناغم مع بنطلون أنيق وحذاء جلدي لإطلالة متكاملة.',
+          en: 'Pair with monochrome straight trousers and pointed leather mules to elongate the vertical line.',
+          ar: 'يتناغم مع بنطلون مستقيم أحادي اللون وحذاء جلدي لإبراز الطول والانسيابية.',
         },
-        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
+        image: 'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=900&q=80',
+        fallbackImage: 'https://placehold.co/800x1000/151518/C8A24A?text=HORUS+WEAR+%7C+BLAZER',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Warm Metallic Gold', ar: 'ذهبي معدني دافئ' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C' },
+          { name: { en: 'Warm Metallic Gold', ar: 'ذهبي معدني دافئ' }, swatch: '#C8A24A' },
         ],
-        sizes: ['S', 'M', 'L', 'XL'],
-        updatedAt: 1700000007
+        sizes: ['XS', 'S', 'M', 'L'],
       },
       {
         id: 'horus-heavy-tee',
@@ -1041,12 +780,12 @@
           ar: 'يُرتدى بقصة مريحة مع بنطلون كتان رملي أو تحت قميص خارجي غير مبطن.',
         },
         image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
+        fallbackImage: 'https://placehold.co/800x1000/0B0B0C/C8A24A?text=HORUS+WEAR+%7C+HEAVY+TEE',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Gold Crest Edition', ar: 'إصدار التاج الذهبي' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C' },
+          { name: { en: 'Gold Crest Edition', ar: 'إصدار التاج الذهبي' }, swatch: '#C8A24A' },
         ],
         sizes: ['S', 'M', 'L', 'XL'],
-        updatedAt: 1700000006
       },
       {
         id: 'nile-pleated-trouser',
@@ -1064,35 +803,35 @@
           ar: 'ينسق مع أحذية ديربي سوداء بسيطة أو صندل جلدي في الأيام الدافئة.',
         },
         image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=900&q=80',
+        fallbackImage: 'https://placehold.co/800x1000/151518/C8A24A?text=HORUS+WEAR+%7C+TROUSER',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Metallic Gold Accent', ar: 'لمسة ذهبية' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C' },
+          { name: { en: 'Metallic Gold Accent', ar: 'لمسة ذهبية' }, swatch: '#C8A24A' },
         ],
         sizes: ['S', 'M', 'L', 'XL'],
-        updatedAt: 1700000005
       },
       {
-        id: 'cartouche-field-jacket',
-        categories: ['menswear', 'editorial', 'new'],
+        id: 'cartouche-silk-dress',
+        categories: ['womenswear', 'editorial', 'new'],
         priceEGP: 5200,
         tag: { en: 'Limited', ar: 'إصدار محدود' },
-        title: { en: 'Cartouche Structured Field Jacket', ar: 'جاكيت كارتوش منظم بإصدار محدود' },
-        categoryLabel: { en: 'Menswear • Outerwear', ar: 'رجالي • معاطف خفيفة' },
+        title: { en: 'Cartouche Draped Midi Dress', ar: 'فستان كارتوش ميدي انسيابي' },
+        categoryLabel: { en: 'Womenswear • Dresses', ar: 'نسائي • فساتين' },
         description: {
-          en: 'Structured outerwear piece with clean pockets and subtle gold-tone detailing.',
-          ar: 'قطعة خارجية منظمة بجيوب عملية ولمسات ذهبية راقية.',
+          en: 'Bias-cut satin-backed crepe dress with an asymmetric neckline and subtle gold-plated collar hardware.',
+          ar: 'فستان بقصة مائلة بقماش كريب ناعم مع ياقة غير متماثلة وحلية معدنية ذهبية راقية.',
         },
         styling: {
-          en: 'Style with a dark knit and clean trousers for everyday contrast.',
-          ar: 'يُنسّق مع كنزة داكنة وبنطلون منسق لإطلالة متوازنة.',
+          en: 'Style with an obsidian structured clutch and minimal gold hoop earrings.',
+          ar: 'يُنسّق مع حقيبة كلاتش سوداء منظمة وأقراط ذهبية ناعمة.',
         },
-        image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80',
+        image: 'https://images.unsplash.com/photo-1539008835657-5e8e960a0afe?auto=format&fit=crop&w=900&q=80',
+        fallbackImage: 'https://placehold.co/800x1000/0B0B0C/C8A24A?text=HORUS+WEAR+%7C+MIDI+DRESS',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Antique Gold Hardware', ar: 'تفاصيل ذهبية عتيقة' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C' },
+          { name: { en: 'Antique Gold Hardware', ar: 'تفاصيل ذهبية عتيقة' }, swatch: '#C8A24A' },
         ],
-        sizes: ['S', 'M', 'L', 'XL'],
-        updatedAt: 1700000004
+        sizes: ['XS', 'S', 'M', 'L'],
       },
       {
         id: 'sanctuary-overshirt',
@@ -1110,12 +849,12 @@
           ar: 'يمكن ارتداؤه مغلقاً كقميص أنيق أو مفتوحاً فوق تانك مضلع لإطلالة طبقات مرنة.',
         },
         image: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80',
+        fallbackImage: 'https://placehold.co/800x1000/151518/C8A24A?text=HORUS+WEAR+%7C+OVERSHIRT',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Gold Snap Finish', ar: 'أزرار ذهبية' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C' },
+          { name: { en: 'Gold Snap Finish', ar: 'أزرار ذهبية' }, swatch: '#C8A24A' },
         ],
         sizes: ['S', 'M', 'L', 'XL'],
-        updatedAt: 1700000003
       },
       {
         id: 'scarab-sculpt-top',
@@ -1133,12 +872,12 @@
           ar: 'يُنسّق مع بنطلون واسع عالي الخصر أو تنورة طويلة بسيطة.',
         },
         image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80',
+        fallbackImage: 'https://placehold.co/800x1000/0B0B0C/C8A24A?text=HORUS+WEAR+%7C+SCULPT+TOP',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Gilded Trim', ar: 'حافة ذهبية' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C' },
+          { name: { en: 'Gilded Trim', ar: 'حافة ذهبية' }, swatch: '#C8A24A' },
         ],
         sizes: ['XS', 'S', 'M', 'L'],
-        updatedAt: 1700000002
       },
       {
         id: 'monolith-leather-tote',
@@ -1156,54 +895,38 @@
           ar: 'مصممة لحمل مستلزمات العمل اليومية أو السفر بثبات وأناقة واضحة.',
         },
         image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
+        fallbackImage: 'https://placehold.co/800x1000/151518/C8A24A?text=HORUS+WEAR+%7C+LEATHER+TOTE',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Brushed Gold Hardware', ar: 'إكسسوار ذهبي مصقول' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80' },
+          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C' },
+          { name: { en: 'Brushed Gold Hardware', ar: 'إكسسوار ذهبي مصقول' }, swatch: '#C8A24A' },
         ],
         sizes: ['OS'],
-        updatedAt: 1700000001
       },
     ];
 
+    // =======================================================================
+    // 2. APPLICATION STATE
+    // =======================================================================
     const state = {
-      lang: 'en',
-      activeCategory: 'all',
-      isAdmin: sessionStorage.getItem('horus_admin_2026') === '1',
-      products: JSON.parse(localStorage.getItem('horus_editorial_products_cache') || 'null') || DEFAULT_PRODUCTS,
-      orders: [],
-      bag: JSON.parse(localStorage.getItem('horus_editorial_bag_cache') || '[]'),
+      lang: 'en', // 'en' or 'ar'
+      activeCategory: 'all', // 'all' | 'new' | 'menswear' | 'womenswear' | 'essentials' | 'editorial'
+      bag: [], // { productId, colorIndex, size, qty }
       quickViewProductId: null,
       qvSelectedColorIndex: 0,
       qvSelectedSize: null,
     };
 
-    function persistLocalState() {
-      try {
-        localStorage.setItem('horus_editorial_products_cache', JSON.stringify(state.products));
-        localStorage.setItem('horus_editorial_bag_cache', JSON.stringify(state.bag));
-      } catch (_) {}
-    }
-
+    // =======================================================================
+    // 3. FORMATTING HELPERS
+    // =======================================================================
     function formatEGP(amount) {
       const formattedNumber = Number(amount).toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US');
       return state.lang === 'ar' ? `${formattedNumber} ج.م` : `${formattedNumber} EGP`;
     }
 
-    function updateAdminButtons() {
-      const t = I18N[state.lang];
-      document.getElementById('adminBtnLabel').textContent = state.isAdmin ? t.adminLogout : t.adminLogin;
-      document.getElementById('addProductBtn').classList.toggle('hidden', !state.isAdmin);
-      document.getElementById('addProductBtnLabel').textContent = t.addProduct;
-      document.getElementById('openOrdersBtn').classList.toggle('hidden', !state.isAdmin);
-      document.getElementById('openOrdersBtn').classList.toggle('flex', state.isAdmin);
-      document.getElementById('ordersBtnLabel').textContent = t.ordersLabel;
-      document.getElementById('ordersCountBadge').textContent = String(state.orders.length);
-
-      const editQvBtn = document.getElementById('qvEditProductBtn');
-      editQvBtn.classList.toggle('hidden', !state.isAdmin);
-      editQvBtn.textContent = t.editProduct;
-    }
-
+    // =======================================================================
+    // 4. LANGUAGE & RTL/LTR RENDERING
+    // =======================================================================
     function applyLanguage() {
       const htmlEl = document.documentElement;
       const isAr = state.lang === 'ar';
@@ -1215,6 +938,7 @@
       document.getElementById('langToggleLabel').textContent = t.langToggle;
       document.getElementById('announcementText').textContent = t.announcement;
 
+      // Desktop & Mobile nav labels
       ['all', 'new', 'menswear', 'womenswear', 'essentials', 'editorial'].forEach((cat) => {
         const dTab = document.getElementById(`nav-${cat}`);
         const mTab = document.getElementById(`mnav-${cat}`);
@@ -1224,6 +948,7 @@
         if (fLink) fLink.textContent = t.nav[cat];
       });
 
+      // Hero & Editorial sections
       document.getElementById('heroEyebrow').textContent = t.heroEyebrow;
       document.getElementById('heroTitle').textContent = t.heroTitle;
       document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
@@ -1251,32 +976,35 @@
       document.getElementById('footerCol2Title').textContent = t.footerCol2Title;
       document.getElementById('footerConciergeText').textContent = t.footerConciergeText;
 
+      // Bag drawer static labels
       document.getElementById('bagBtnLabel').textContent = t.bagTitle;
       document.getElementById('bagDrawerTitle').textContent = t.bagTitle;
       document.getElementById('bagShippingLabel').textContent = t.shippingLabel;
       document.getElementById('bagShippingValue').textContent = t.shippingValue;
       document.getElementById('bagSubtotalLabel').textContent = t.subtotalLabel;
       document.getElementById('checkoutBtn').textContent = t.checkoutBtn;
-      document.getElementById('confirmOrderBtn').textContent = t.confirmOrderBtn;
 
+      // Quick view static labels
       document.getElementById('qvColorLabel').textContent = t.colorLabel;
       document.getElementById('qvSizeLabel').textContent = t.sizeLabel;
       document.getElementById('qvFitNote').textContent = t.fitNote;
       document.getElementById('qvStylingLabel').textContent = t.stylingLabel;
       document.getElementById('qvAddToBagBtn').textContent = t.addToBagBtn;
 
-      updateAdminButtons();
       renderCatalog();
       renderBagDrawer();
-      renderOrders();
       if (state.quickViewProductId) {
         renderQuickView(state.quickViewProductId);
       }
     }
 
+    // =======================================================================
+    // 5. CATALOG & CATEGORY FILTERING
+    // =======================================================================
     function setActiveCategory(category) {
       state.activeCategory = category;
 
+      // Update desktop nav active state
       document.querySelectorAll('.nav-tab').forEach((btn) => {
         const isCurrent = btn.getAttribute('data-nav-cat') === category;
         btn.classList.toggle('border-obsidian', isCurrent);
@@ -1286,6 +1014,7 @@
         btn.classList.toggle('text-muted', !isCurrent);
       });
 
+      // Update mobile nav active state
       document.querySelectorAll('.mobile-nav-tab').forEach((btn) => {
         const isCurrent = btn.getAttribute('data-nav-cat') === category;
         btn.classList.toggle('bg-obsidian', isCurrent);
@@ -1297,8 +1026,13 @@
         btn.classList.toggle('border-hairline', !isCurrent);
       });
 
-      document.getElementById('editorialNoteBanner').classList.toggle('hidden', category !== 'editorial');
-      document.getElementById('resetFilterBtn').classList.toggle('hidden', category === 'all');
+      // Toggle Editorial Note banner when Editorial tab is selected
+      const editorialBanner = document.getElementById('editorialNoteBanner');
+      editorialBanner.classList.toggle('hidden', category !== 'editorial');
+
+      // Toggle Reset button when filtered
+      const resetBtn = document.getElementById('resetFilterBtn');
+      resetBtn.classList.toggle('hidden', category === 'all');
 
       renderCatalog();
     }
@@ -1312,8 +1046,8 @@
       heading.textContent = t.catalogHeadings[state.activeCategory] || t.catalogHeadings.all;
 
       const filtered = state.activeCategory === 'all'
-        ? state.products
-        : state.products.filter((item) => (item.categories || []).includes(state.activeCategory));
+        ? PRODUCTS
+        : PRODUCTS.filter((item) => item.categories.includes(state.activeCategory));
 
       const countWord = filtered.length === 1 ? t.pieceSingular : t.piecePlural;
       countEl.textContent = `${filtered.length} ${countWord}`;
@@ -1324,34 +1058,26 @@
         const card = document.createElement('article');
         card.className = 'product-card group flex flex-col bg-paper border border-hairline/80 hover:border-gold/70 transition-colors';
 
-        const colors = product.colors && product.colors.length
-          ? product.colors
-          : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, swatch: '#0B0B0C', image: product.image }];
-        const coverImg = colors[0].image || product.image || createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
-
-        const swatchesHtml = colors
+        const swatchesHtml = product.colors
           .map(
             (c, idx) =>
-              `<span title="${c.name[state.lang] || c.name.en}" class="w-3.5 h-3.5 rounded-full inline-block border ${
+              `<span title="${c.name[state.lang]}" class="w-3.5 h-3.5 rounded-full inline-block border ${
                 idx === 1 ? 'border-goldDark ring-1 ring-gold/40' : 'border-obsidian/30'
               }" style="background-color: ${c.swatch};"></span>`
           )
           .join('');
 
-        const tagText = (product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS';
-        const catText = (product.categoryLabel && (product.categoryLabel[state.lang] || product.categoryLabel.en)) || product.categories.join(' • ');
-        const titleText = product.title[state.lang] || product.title.en;
-
         card.innerHTML = `
           <div class="relative aspect-[4/5] w-full overflow-hidden bg-offwhite">
             <img
-              src="${coverImg}"
-              alt="${titleText}"
+              src="${product.image}"
+              alt="${product.title[state.lang]}"
               loading="lazy"
-              class="editorial-img w-full h-full object-cover object-center cursor-pointer"
+              class="editorial-img w-full h-full object-cover object-center"
+              onerror="this.onerror=null; this.src='${product.fallbackImage}';"
             />
             <span class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial">
-              ${tagText}
+              ${product.tag[state.lang]}
             </span>
             <button
               type="button"
@@ -1364,26 +1090,22 @@
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] uppercase tracking-wideLabel text-muted">${catText}</span>
+                <span class="text-[10px] uppercase tracking-wideLabel text-muted">${product.categoryLabel[state.lang]}</span>
                 <div class="flex items-center gap-1.5">${swatchesHtml}</div>
               </div>
-              <h3 class="font-serif text-xl text-obsidian mt-1.5 leading-snug group-hover:text-goldDark transition-colors cursor-pointer">
-                ${titleText}
+              <h3 class="font-serif text-xl text-obsidian mt-1.5 leading-snug group-hover:text-goldDark transition-colors">
+                ${product.title[state.lang]}
               </h3>
             </div>
             <div class="mt-3 pt-2.5 border-t border-hairline/70 flex items-center justify-between">
               <span class="text-sm font-medium text-obsidian tabular-nums">${formatEGP(product.priceEGP)}</span>
-              <span class="text-[11px] text-muted uppercase tracking-wideLabel">${(product.sizes || ['M']).join(' · ')}</span>
+              <span class="text-[11px] text-muted uppercase tracking-wideLabel">${product.sizes.join(' · ')}</span>
             </div>
           </div>
         `;
 
-        const imgNode = card.querySelector('.editorial-img');
-        imgNode.onerror = function () {
-          this.onerror = null;
-          this.src = createFallbackEditorialDataUrl(titleText, '#151518', '#C8A24A');
-        };
-        imgNode.addEventListener('click', () => openQuickView(product.id));
+        // Clicking image or title also opens Quick View
+        card.querySelector('.editorial-img').addEventListener('click', () => openQuickView(product.id));
         card.querySelector('h3').addEventListener('click', () => openQuickView(product.id));
         card.querySelector('.qv-trigger').addEventListener('click', () => openQuickView(product.id));
 
@@ -1391,14 +1113,16 @@
       });
     }
 
+    // =======================================================================
+    // 6. QUICK VIEW MODAL LOGIC
+    // =======================================================================
     function openQuickView(productId) {
-      const product = state.products.find((p) => p.id === productId);
+      const product = PRODUCTS.find((p) => p.id === productId);
       if (!product) return;
 
       state.quickViewProductId = productId;
       state.qvSelectedColorIndex = 0;
-      const sizes = product.sizes && product.sizes.length ? product.sizes : ['M'];
-      state.qvSelectedSize = sizes[Math.min(1, sizes.length - 1)] || sizes[0];
+      state.qvSelectedSize = product.sizes[Math.min(1, product.sizes.length - 1)] || product.sizes[0];
 
       renderQuickView(productId);
 
@@ -1409,35 +1133,32 @@
     }
 
     function renderQuickView(productId) {
-      const product = state.products.find((p) => p.id === productId);
+      const product = PRODUCTS.find((p) => p.id === productId);
       if (!product) return;
 
       const t = I18N[state.lang];
-      const colors = product.colors && product.colors.length
-        ? product.colors
-        : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, swatch: '#0B0B0C', image: product.image }];
-      const activeColor = colors[state.qvSelectedColorIndex] || colors[0];
-      const activeImg = activeColor.image || product.image || createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
-
       const imgEl = document.getElementById('qvImage');
-      imgEl.src = activeImg;
-      imgEl.alt = product.title[state.lang] || product.title.en;
+      imgEl.src = product.image;
+      imgEl.alt = product.title[state.lang];
       imgEl.onerror = function () {
         this.onerror = null;
-        this.src = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+        this.src = product.fallbackImage;
       };
 
-      document.getElementById('qvTag').textContent = (product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS';
-      document.getElementById('qvCategory').textContent = (product.categoryLabel && (product.categoryLabel[state.lang] || product.categoryLabel.en)) || product.categories.join(' • ');
-      document.getElementById('qvTitle').textContent = product.title[state.lang] || product.title.en;
+      document.getElementById('qvTag').textContent = product.tag[state.lang];
+      document.getElementById('qvCategory').textContent = product.categoryLabel[state.lang];
+      document.getElementById('qvTitle').textContent = product.title[state.lang];
       document.getElementById('qvPrice').textContent = formatEGP(product.priceEGP);
-      document.getElementById('qvDescription').textContent = product.description[state.lang] || product.description.en;
-      document.getElementById('qvStyling').textContent = product.styling[state.lang] || product.styling.en;
-      document.getElementById('qvSelectedColorName').textContent = activeColor.name[state.lang] || activeColor.name.en;
+      document.getElementById('qvDescription').textContent = product.description[state.lang];
+      document.getElementById('qvStyling').textContent = product.styling[state.lang];
 
+      const activeColor = product.colors[state.qvSelectedColorIndex] || product.colors[0];
+      document.getElementById('qvSelectedColorName').textContent = activeColor.name[state.lang];
+
+      // Render color swatches (Obsidian & Gold accent)
       const colorContainer = document.getElementById('qvColorOptions');
       colorContainer.innerHTML = '';
-      colors.forEach((col, idx) => {
+      product.colors.forEach((col, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         const isSelected = idx === state.qvSelectedColorIndex;
@@ -1448,7 +1169,7 @@
         }`;
         btn.innerHTML = `
           <span class="w-3.5 h-3.5 rounded-full border border-gold/60 shrink-0" style="background-color:${col.swatch}"></span>
-          <span>${col.name[state.lang] || col.name.en}</span>
+          <span>${col.name[state.lang]}</span>
         `;
         btn.addEventListener('click', () => {
           state.qvSelectedColorIndex = idx;
@@ -1457,10 +1178,10 @@
         colorContainer.appendChild(btn);
       });
 
-      const sizes = product.sizes && product.sizes.length ? product.sizes : ['M'];
+      // Render size buttons
       const sizeContainer = document.getElementById('qvSizeOptions');
       sizeContainer.innerHTML = '';
-      sizes.forEach((sz) => {
+      product.sizes.forEach((sz) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         const isSelected = sz === state.qvSelectedSize;
@@ -1478,14 +1199,6 @@
       });
 
       document.getElementById('qvAddToBagBtn').textContent = t.addToBagBtn;
-      const editBtn = document.getElementById('qvEditProductBtn');
-      editBtn.classList.toggle('hidden', !state.isAdmin);
-      editBtn.textContent = t.editProduct;
-      editBtn.onclick = () => {
-        const targetId = state.quickViewProductId;
-        closeQuickView();
-        openProductEditor(targetId);
-      };
     }
 
     function closeQuickView() {
@@ -1498,6 +1211,9 @@
       }
     }
 
+    // =======================================================================
+    // 7. SHOPPING BAG DRAWER & CART STATE
+    // =======================================================================
     function isBagOpen() {
       const drawer = document.getElementById('bagDrawer');
       return !drawer.classList.contains('translate-x-full') && !drawer.classList.contains('rtl:-translate-x-full');
@@ -1540,7 +1256,6 @@
       } else {
         state.bag.push({ productId, colorIndex, size, qty: 1 });
       }
-      persistLocalState();
       renderBagDrawer();
       showToast(I18N[state.lang].addedToast);
     }
@@ -1552,13 +1267,11 @@
       if (item.qty <= 0) {
         state.bag.splice(index, 1);
       }
-      persistLocalState();
       renderBagDrawer();
     }
 
     function removeBagItem(index) {
       state.bag.splice(index, 1);
-      persistLocalState();
       renderBagDrawer();
     }
 
@@ -1566,8 +1279,8 @@
       const t = I18N[state.lang];
       const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
       const subtotal = state.bag.reduce((sum, item) => {
-        const prod = state.products.find((p) => p.id === item.productId);
-        return sum + (prod ? Number(prod.priceEGP) * item.qty : 0);
+        const prod = PRODUCTS.find((p) => p.id === item.productId);
+        return sum + (prod ? prod.priceEGP * item.qty : 0);
       }, 0);
 
       document.getElementById('bagCountBadge').textContent = String(totalCount);
@@ -1587,23 +1300,25 @@
 
       container.innerHTML = '';
       state.bag.forEach((item, idx) => {
-        const prod = state.products.find((p) => p.id === item.productId);
+        const prod = PRODUCTS.find((p) => p.id === item.productId);
         if (!prod) return;
-        const colors = prod.colors && prod.colors.length ? prod.colors : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, image: prod.image }];
-        const col = colors[item.colorIndex] || colors[0];
-        const thumb = col.image || prod.image || createFallbackEditorialDataUrl(prod.title.en, '#151518', '#C8A24A');
-        const title = prod.title[state.lang] || prod.title.en;
+        const col = prod.colors[item.colorIndex] || prod.colors[0];
 
         const row = document.createElement('div');
         row.className = 'py-4 flex gap-4';
         row.innerHTML = `
           <div class="w-20 h-24 bg-offwhite border border-hairline shrink-0 overflow-hidden">
-            <img src="${thumb}" alt="${title}" class="w-full h-full object-cover" />
+            <img
+              src="${prod.image}"
+              alt="${prod.title[state.lang]}"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null; this.src='${prod.fallbackImage}';"
+            />
           </div>
           <div class="flex-1 min-w-0 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-2">
-                <h4 class="font-serif text-base text-obsidian leading-snug truncate">${title}</h4>
+                <h4 class="font-serif text-base text-obsidian leading-snug truncate">${prod.title[state.lang]}</h4>
                 <button
                   type="button"
                   data-remove-idx="${idx}"
@@ -1613,16 +1328,16 @@
                 </button>
               </div>
               <p class="text-[11px] text-muted mt-1">
-                ${col.name[state.lang] || col.name.en} • <span class="text-obsidian font-medium">${item.size}</span>
+                ${col.name[state.lang]} • <span class="text-obsidian font-medium">${item.size}</span>
               </p>
             </div>
             <div class="mt-3 flex items-center justify-between">
               <div class="inline-flex items-center border border-hairline bg-offwhite">
-                <button type="button" class="dec-btn w-7 h-7 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">−</button>
+                <button type="button" data-dec-idx="${idx}" class="dec-btn w-7 h-7 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">−</button>
                 <span class="px-2.5 text-xs font-medium tabular-nums">${item.qty}</span>
-                <button type="button" class="inc-btn w-7 h-7 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">+</button>
+                <button type="button" data-inc-idx="${idx}" class="inc-btn w-7 h-7 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-goldLight text-xs cursor-pointer">+</button>
               </div>
-              <span class="text-xs sm:text-sm font-medium text-obsidian tabular-nums">${formatEGP(Number(prod.priceEGP) * item.qty)}</span>
+              <span class="text-xs sm:text-sm font-medium text-obsidian tabular-nums">${formatEGP(prod.priceEGP * item.qty)}</span>
             </div>
           </div>
         `;
@@ -1635,110 +1350,9 @@
       });
     }
 
-    function addVariantRow(nameEn = '', nameAr = '', swatch = '#0B0B0C', image = '') {
-      const container = document.getElementById('variantRowsContainer');
-      const row = document.createElement('div');
-      row.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-paper p-2.5 border border-hairline';
-
-      row.innerHTML = `
-        <input type="color" value="${swatch || '#0B0B0C'}" class="var-swatch w-10 h-9 border border-hairline cursor-pointer sm:col-span-1" />
-        <input type="text" value="${nameEn.replace(/"/g, '&quot;')}" placeholder="Color EN" class="var-name-en px-2.5 py-2 text-xs border border-hairline bg-offwhite sm:col-span-2" />
-        <input type="text" value="${nameAr.replace(/"/g, '&quot;')}" placeholder="اللون عربي" class="var-name-ar px-2.5 py-2 text-xs border border-hairline bg-offwhite sm:col-span-2" />
-        <input type="text" value="${image.replace(/"/g, '&quot;')}" placeholder="Image URL or upload" class="var-img-url px-2.5 py-2 text-xs border border-hairline bg-offwhite sm:col-span-4" />
-        <label class="px-2.5 py-2 bg-offwhite border border-hairline hover:border-obsidian text-[11px] text-center cursor-pointer sm:col-span-2">
-          Upload
-          <input type="file" accept="image/*" class="var-file hidden" />
-        </label>
-        <button type="button" class="var-remove px-2 py-2 text-xs text-red-700 hover:bg-red-50 border border-red-200 cursor-pointer sm:col-span-1">✕</button>
-      `;
-
-      const fileInput = row.querySelector('.var-file');
-      const urlInput = row.querySelector('.var-img-url');
-      fileInput.addEventListener('change', async () => {
-        if (fileInput.files && fileInput.files[0]) {
-          urlInput.value = await compressImageFile(fileInput.files[0]);
-          showToast('Image compressed');
-        }
-      });
-
-      row.querySelector('.var-remove').addEventListener('click', () => {
-        if (container.children.length > 1) row.remove();
-      });
-
-      container.appendChild(row);
-    }
-
-    function openProductEditor(productId = null) {
-      if (!state.isAdmin) return;
-      const modal = document.getElementById('productEditorModal');
-      const form = document.getElementById('productEditorForm');
-      form.reset();
-
-      const variantsBox = document.getElementById('variantRowsContainer');
-      variantsBox.innerHTML = '';
-
-      if (productId) {
-        const p = state.products.find((item) => item.id === productId);
-        if (!p) return;
-        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'تعديل المنتج' : 'Edit Product';
-        document.getElementById('editProdId').value = p.id;
-        document.getElementById('editTitleEn').value = p.title.en || '';
-        document.getElementById('editTitleAr').value = p.title.ar || '';
-        document.getElementById('editPriceEGP').value = p.priceEGP || 0;
-        document.getElementById('editSizes').value = (p.sizes || ['M']).join(', ');
-        document.getElementById('editDescEn').value = p.description.en || '';
-        document.getElementById('editDescAr').value = p.description.ar || '';
-        document.getElementById('editStylingEn').value = p.styling.en || '';
-        document.getElementById('editStylingAr').value = p.styling.ar || '';
-        document.getElementById('deleteProductBtn').classList.remove('hidden');
-
-        document.querySelectorAll('.edit-cat-cb').forEach((cb) => {
-          cb.checked = (p.categories || []).includes(cb.value);
-        });
-
-        (p.colors || []).forEach((c) => {
-          addVariantRow(c.name?.en || 'Obsidian', c.name?.ar || 'أوبسيديان', c.swatch || '#0B0B0C', c.image || p.image || '');
-        });
-      } else {
-        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'إضافة منتج جديد' : 'Add Product';
-        document.getElementById('editProdId').value = '';
-        document.getElementById('deleteProductBtn').classList.add('hidden');
-        addVariantRow('Obsidian Black', 'أسود أوبسيديان', '#0B0B0C', '');
-        addVariantRow('Brushed Gold', 'ذهبي مصقول', '#C8A24A', '');
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProductEditor() {
-      const modal = document.getElementById('productEditorModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderOrders() {
-      document.getElementById('ordersCountBadge').textContent = String(state.orders.length);
-      const container = document.getElementById('ordersListContainer');
-      if (!state.orders.length) {
-        container.innerHTML = `<p class="text-xs text-muted">${state.lang === 'ar' ? 'لا توجد طلبات مسجلة حتى الآن.' : 'No orders recorded yet.'}</p>`;
-        return;
-      }
-
-      container.innerHTML = state.orders.map((ord) => `
-        <div class="p-4 bg-offwhite border border-hairline text-xs space-y-1.5">
-          <div class="flex items-center justify-between font-semibold text-obsidian">
-            <span>${ord.customerName} • ${ord.customerPhone}</span>
-            <span>${formatEGP(ord.total || 0)}</span>
-          </div>
-          <p class="text-muted">${ord.customerAddress} — ${ord.paymentMethod}</p>
-          <div class="text-ink/85 pt-1 border-t border-hairline">
-            ${(ord.items || []).map((i) => `<div>• ${i.title} (${i.color} / ${i.size}) × ${i.qty}</div>`).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
+    // =======================================================================
+    // 8. TOAST & EVENT LISTENERS
+    // =======================================================================
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toastNotification');
@@ -1753,22 +1367,27 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      // Set current year
       document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
 
+      // Language toggle
       document.getElementById('langToggleBtn').addEventListener('click', () => {
         state.lang = state.lang === 'en' ? 'ar' : 'en';
         applyLanguage();
       });
 
+      // Category navigation tabs (Desktop, Mobile, Footer)
       document.querySelectorAll('[data-nav-cat]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          setActiveCategory(btn.getAttribute('data-nav-cat'));
+          const cat = btn.getAttribute('data-nav-cat');
+          setActiveCategory(cat);
           document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
 
       document.getElementById('resetFilterBtn').addEventListener('click', () => setActiveCategory('all'));
 
+      // Hero & secondary CTA buttons
       document.getElementById('heroShopBtn').addEventListener('click', () => {
         setActiveCategory('new');
         document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1788,6 +1407,7 @@
         document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
+      // Quick View modal events
       document.getElementById('closeQuickViewBtn').addEventListener('click', closeQuickView);
       document.getElementById('quickViewModal').addEventListener('click', (e) => {
         if (e.target.id === 'quickViewModal') closeQuickView();
@@ -1800,202 +1420,39 @@
         openBag();
       });
 
+      // Bag drawer events
       document.getElementById('openBagBtn').addEventListener('click', openBag);
       document.getElementById('closeBagBtn').addEventListener('click', closeBag);
       document.getElementById('bagBackdrop').addEventListener('click', closeBag);
 
       document.getElementById('checkoutBtn').addEventListener('click', () => {
         const banner = document.getElementById('bagStatusBanner');
-        const form = document.getElementById('checkoutForm');
-        if (state.bag.length === 0) {
-          banner.textContent = I18N[state.lang].bagEmpty;
-          banner.classList.remove('hidden');
-          form.classList.add('hidden');
-          return;
+        const t = I18N[state.lang];
+        const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = state.bag.reduce((sum, item) => {
+          const prod = PRODUCTS.find((p) => p.id === item.productId);
+          return sum + (prod ? prod.priceEGP * item.qty : 0);
+        }, 0);
+
+        if (totalCount === 0) {
+          banner.textContent = t.bagEmpty;
+        } else {
+          banner.textContent = t.checkoutNotice
+            .replace('{count}', String(totalCount))
+            .replace('{total}', formatEGP(subtotal));
         }
-        banner.classList.add('hidden');
-        form.classList.toggle('hidden');
+        banner.classList.remove('hidden');
       });
 
-      document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!state.bag.length) return;
-
-        const items = state.bag.map((item) => {
-          const prod = state.products.find((p) => p.id === item.productId);
-          const col = prod?.colors?.[item.colorIndex] || prod?.colors?.[0];
-          return {
-            title: prod?.title?.[state.lang] || prod?.title?.en || item.productId,
-            color: col?.name?.[state.lang] || col?.name?.en || 'Obsidian',
-            size: item.size,
-            qty: item.qty,
-            priceEGP: Number(prod?.priceEGP || 0)
-          };
-        });
-
-        const total = items.reduce((s, i) => s + i.priceEGP * i.qty, 0);
-
-        const orderDoc = {
-          customerName: document.getElementById('custName').value.trim(),
-          customerPhone: document.getElementById('custPhone').value.trim(),
-          customerAddress: document.getElementById('custAddress').value.trim(),
-          paymentMethod: document.getElementById('custPayment').value,
-          items,
-          total,
-          createdAt: Date.now()
-        };
-
-        try {
-          await addDoc(ordersColRef, orderDoc);
-          state.bag = [];
-          persistLocalState();
-          renderBagDrawer();
-          e.target.reset();
-          e.target.classList.add('hidden');
-          const banner = document.getElementById('bagStatusBanner');
-          banner.textContent = I18N[state.lang].orderSavedMsg;
-          banner.classList.remove('hidden');
-          showToast(I18N[state.lang].orderSavedMsg);
-        } catch (_) {
-          showToast('Firestore checkout error');
-        }
-      });
-
-      document.getElementById('adminToggleBtn').addEventListener('click', () => {
-        if (state.isAdmin) {
-          state.isAdmin = false;
-          sessionStorage.removeItem('horus_admin_2026');
-          updateAdminButtons();
-          showToast(state.lang === 'ar' ? 'تم خروج الإدارة' : 'Admin locked');
-          return;
-        }
-        const pin = prompt('PIN:');
-        if (pin === ADMIN_PIN) {
-          state.isAdmin = true;
-          sessionStorage.setItem('horus_admin_2026', '1');
-          updateAdminButtons();
-          showToast(state.lang === 'ar' ? 'تم تفعيل وضع الإدارة' : 'Admin mode unlocked');
-        } else if (pin !== null) {
-          showToast(state.lang === 'ar' ? 'الرقم السري غير صحيح' : 'Invalid PIN');
-        }
-      });
-
-      document.getElementById('addProductBtn').addEventListener('click', () => openProductEditor(null));
-      document.getElementById('addVariantRowBtn').addEventListener('click', () => addVariantRow('', '', '#0B0B0C', ''));
-      document.getElementById('closeProductEditorBtn').addEventListener('click', closeProductEditor);
-      document.getElementById('cancelProductEditorBtn').addEventListener('click', closeProductEditor);
-
-      document.getElementById('deleteProductBtn').addEventListener('click', async () => {
-        const id = document.getElementById('editProdId').value;
-        if (!id || !state.isAdmin) return;
-        await deleteDoc(doc(db, 'products', id)).catch(() => {});
-        closeProductEditor();
-        showToast(state.lang === 'ar' ? 'تم حذف المنتج' : 'Product deleted');
-      });
-
-      document.getElementById('productEditorForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!state.isAdmin) return;
-
-        const existingId = document.getElementById('editProdId').value;
-        const id = existingId || ('hw-' + Date.now());
-        const titleEn = document.getElementById('editTitleEn').value.trim();
-        const titleAr = document.getElementById('editTitleAr').value.trim();
-        const priceEGP = Number(document.getElementById('editPriceEGP').value);
-        const sizes = document.getElementById('editSizes').value.split(',').map((s) => s.trim()).filter(Boolean);
-        const categories = Array.from(document.querySelectorAll('.edit-cat-cb:checked')).map((cb) => cb.value);
-
-        const rows = Array.from(document.querySelectorAll('#variantRowsContainer > div'));
-        const colors = rows.map((r) => {
-          const swatch = r.querySelector('.var-swatch').value || '#0B0B0C';
-          const nEn = r.querySelector('.var-name-en').value.trim() || 'Obsidian';
-          const nAr = r.querySelector('.var-name-ar').value.trim() || 'أوبسيديان';
-          const imgVal = r.querySelector('.var-img-url').value.trim() || createFallbackEditorialDataUrl(`${titleEn} ${nEn}`, swatch, '#C8A24A');
-          return { name: { en: nEn, ar: nAr }, swatch, image: imgVal };
-        });
-
-        const payload = {
-          id,
-          categories: categories.length ? categories : ['new'],
-          priceEGP,
-          tag: { en: 'Collection', ar: 'المجموعة' },
-          title: { en: titleEn, ar: titleAr },
-          categoryLabel: { en: (categories[0] || 'Collection').toUpperCase(), ar: (categories[0] || 'المجموعة') },
-          description: {
-            en: document.getElementById('editDescEn').value.trim(),
-            ar: document.getElementById('editDescAr').value.trim()
-          },
-          styling: {
-            en: document.getElementById('editStylingEn').value.trim(),
-            ar: document.getElementById('editStylingAr').value.trim()
-          },
-          colors,
-          image: colors[0]?.image || createFallbackEditorialDataUrl(titleEn, '#151518', '#C8A24A'),
-          sizes: sizes.length ? sizes : ['M'],
-          updatedAt: Date.now()
-        };
-
-        await setDoc(doc(db, 'products', id), payload).catch(() => {});
-        closeProductEditor();
-        showToast(state.lang === 'ar' ? 'تم حفظ المنتج بنجاح' : 'Product saved');
-      });
-
-      document.getElementById('openOrdersBtn').addEventListener('click', () => {
-        if (!state.isAdmin) return;
-        const m = document.getElementById('ordersModal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      });
-      document.getElementById('closeOrdersBtn').addEventListener('click', () => {
-        const m = document.getElementById('ordersModal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      });
-
+      // Escape key closes open modal or bag
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (state.quickViewProductId) closeQuickView();
           else if (isBagOpen()) closeBag();
-          else closeProductEditor();
         }
       });
 
-      onSnapshot(
-        productsColRef,
-        (snap) => {
-          if (!snap.empty) {
-            const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-            state.products = list;
-            persistLocalState();
-            renderCatalog();
-            renderBagDrawer();
-          } else if (state.isAdmin) {
-            DEFAULT_PRODUCTS.forEach((p) => {
-              setDoc(doc(db, 'products', p.id), p).catch(() => {});
-            });
-          }
-          document.getElementById('syncBadge').textContent = state.lang === 'ar' ? 'مرتبط بـ Firebase' : 'Firebase Synced';
-        },
-        () => {
-          document.getElementById('syncBadge').textContent = state.lang === 'ar' ? 'وضع محلي' : 'Local Cache';
-        }
-      );
-
-      onSnapshot(
-        query(ordersColRef, orderBy('createdAt', 'desc')),
-        (snap) => {
-          state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderOrders();
-        },
-        () => {
-          onSnapshot(ordersColRef, (snap) => {
-            state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderOrders();
-          });
-        }
-      );
-
+      // Initial render
       applyLanguage();
     });
   </script>
