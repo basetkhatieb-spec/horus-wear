@@ -61,10 +61,15 @@
     }
 
     .editorial-img {
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
-    .product-card:hover .editorial-img {
+    .product-card:hover .editorial-img-primary {
+      transform: scale(1.035);
+    }
+
+    .product-card:hover .editorial-img-hover {
+      opacity: 1;
       transform: scale(1.035);
     }
 
@@ -513,7 +518,7 @@
     </div>
   </footer>
 
-  <!-- INTERACTIVE PRODUCT QUICK-VIEW MODAL -->
+  <!-- INTERACTIVE PRODUCT QUICK-VIEW MODAL WITH MULTI-ANGLE GALLERY PER COLOR -->
   <div
     id="quickViewModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
@@ -533,16 +538,46 @@
         </svg>
       </button>
 
-      <div class="md:col-span-6 bg-offwhite relative min-h-[300px] sm:min-h-[420px]">
-        <img
-          id="qvImage"
-          src=""
-          alt=""
-          class="w-full h-full object-cover"
-        />
-        <span id="qvTag" class="absolute bottom-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial"></span>
+      <!-- Left Column: Multi-Angle Main Image + Angle Arrows + Thumbnails Strip -->
+      <div class="md:col-span-6 bg-offwhite flex flex-col justify-between border-b md:border-b-0 md:border-e border-hairline">
+        <div class="relative flex-1 min-h-[310px] sm:min-h-[410px] overflow-hidden bg-offwhite group">
+          <img
+            id="qvImage"
+            src=""
+            alt=""
+            class="w-full h-full object-cover transition-all duration-300"
+          />
+          <span id="qvTag" class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial"></span>
+
+          <!-- Angle Badge (e.g. Front 1/3) -->
+          <span id="qvAngleBadge" class="absolute bottom-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/85 text-offwhite text-[10px] tracking-wideLabel">
+            Front • 1/1
+          </span>
+
+          <!-- Prev / Next Angle Buttons -->
+          <button
+            id="qvPrevAngleBtn"
+            type="button"
+            aria-label="Previous Angle"
+            class="hidden absolute top-1/2 -translate-y-1/2 left-2.5 w-8 h-8 rounded-full bg-obsidian/80 hover:bg-gold text-paper hover:text-obsidian items-center justify-center transition-colors cursor-pointer shadow"
+          >
+            ‹
+          </button>
+          <button
+            id="qvNextAngleBtn"
+            type="button"
+            aria-label="Next Angle"
+            class="hidden absolute top-1/2 -translate-y-1/2 right-2.5 w-8 h-8 rounded-full bg-obsidian/80 hover:bg-gold text-paper hover:text-obsidian items-center justify-center transition-colors cursor-pointer shadow"
+          >
+            ›
+          </button>
+        </div>
+
+        <!-- Angle Thumbnails Row -->
+        <div id="qvThumbnailsRow" class="p-2.5 bg-paper border-t border-hairline flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
       </div>
 
+      <!-- Right Column: Details, Color Switcher & Sizes -->
       <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
         <div>
           <p id="qvCategory" class="text-[11px] uppercase tracking-editorial text-goldDark font-medium"></p>
@@ -864,7 +899,7 @@
     </div>
   </aside>
 
-  <!-- ADMIN PRODUCT STUDIO MODAL -->
+  <!-- ADMIN PRODUCT STUDIO MODAL (MULTI-ANGLE IMAGES PER COLOR) -->
   <div
     id="productEditorModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/75 backdrop-blur-xs"
@@ -919,10 +954,13 @@
 
         <div class="sm:col-span-2 bg-offwhite p-4 border border-hairline">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wideLabel text-obsidian">Colors &amp; Compressed Images</span>
-            <button id="addVariantRowBtn" type="button" class="px-3 py-1 bg-obsidian text-goldLight text-[11px] uppercase tracking-wideLabel cursor-pointer">+ Add Color</button>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wideLabel text-obsidian block">Colors &amp; Multi-Angle Photos</span>
+              <span class="text-[11px] text-muted">أضف أكثر من زاوية (أمام / خلف / جنب) لكل لون أو شكل</span>
+            </div>
+            <button id="addVariantRowBtn" type="button" class="px-3 py-1.5 bg-obsidian text-goldLight text-[11px] uppercase tracking-wideLabel cursor-pointer">+ Add Color</button>
           </div>
-          <div id="variantRowsContainer" class="space-y-2.5"></div>
+          <div id="variantRowsContainer" class="space-y-3"></div>
         </div>
 
         <div>
@@ -1259,7 +1297,7 @@
       return c.toDataURL("image/jpeg", 0.82);
     };
 
-    function compressImageFile(file, maxWidth = 760, quality = 0.72) {
+    function compressImageFile(file, maxWidth = 720, quality = 0.68) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -1277,6 +1315,25 @@
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    // Helper: Normalize color gallery array (backward compatible with single `image`)
+    function getColorGallery(colorObj, fallbackImage) {
+      if (!colorObj) {
+        return [{ url: fallbackImage, label: { en: 'Front', ar: 'أمام' } }];
+      }
+      if (Array.isArray(colorObj.images) && colorObj.images.length > 0) {
+        return colorObj.images.map((item, idx) => {
+          if (typeof item === 'string') {
+            return { url: item, label: { en: `View ${idx + 1}`, ar: `زاوية ${idx + 1}` } };
+          }
+          return {
+            url: item.url || fallbackImage,
+            label: item.label || { en: `View ${idx + 1}`, ar: `زاوية ${idx + 1}` }
+          };
+        });
+      }
+      return [{ url: colorObj.image || fallbackImage, label: { en: 'Front', ar: 'أمام' } }];
     }
 
     const HORUS_EMBLEM = createHorusEmblemDataUrl();
@@ -1429,7 +1486,7 @@
         footerCol2Title: 'خدمة العملاء',
         footerConciergeText: 'جميع الأسعار معروضة بالجنيه المصري (EGP). الشحن خلال ٢٤ إلى ٤٨ ساعة بتغليف خاص.',
         quickViewBtn: 'معاينة سريعة',
-        colorLabel: 'اللون / التشطيب',
+        colorLabel: 'اللون / الشكل',
         sizeLabel: 'اختر المقاس',
         fitNote: 'قصة مريحة عصرية',
         stylingLabel: 'تنسيق الإطلالة',
@@ -1485,6 +1542,47 @@
 
     const DEFAULT_PRODUCTS = [
       {
+        id: 'horus-heavy-tee',
+        categories: ['essentials', 'menswear', 'new'],
+        priceEGP: 1850,
+        tag: { en: 'Multi-Angle', ar: 'متعدد الزوايا' },
+        title: { en: 'Horus Emblem Heavyweight Tee', ar: 'تيشيرت شعار حورس قطن ثقيل' },
+        categoryLabel: { en: 'Essentials • Jersey', ar: 'أساسيات • جيرسي' },
+        description: {
+          en: '280 GSM combed Egyptian cotton jersey with tonal chest print, back solar emblem, and side-seam woven Horus tab.',
+          ar: 'قطن مصري ممشط بوزن ٢٨٠ جرام بطباعة أمامية وخلفية لشعار حورس وتفصيلة جانبية منسوجة.',
+        },
+        styling: {
+          en: 'Inspect Front, Back, and Side angles for each color variant before selecting your size.',
+          ar: 'تصفح زوايا الأمام والخلف والجنب لكل لون قبل اختيار مقاسك.',
+        },
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
+        colors: [
+          {
+            name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' },
+            swatch: '#0B0B0C',
+            image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80',
+            images: [
+              { url: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } },
+              { url: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80', label: { en: 'Back', ar: 'خلف' } },
+              { url: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=80', label: { en: 'Side', ar: 'جنب' } }
+            ]
+          },
+          {
+            name: { en: 'Ivory & Gold Crest', ar: 'أبيض عاجي وتاج ذهبي' },
+            swatch: '#E5DEC9',
+            image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
+            images: [
+              { url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } },
+              { url: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=900&q=80', label: { en: 'Back', ar: 'خلف' } },
+              { url: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=900&q=80', label: { en: 'Side', ar: 'جنب' } }
+            ]
+          },
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        updatedAt: 1700000009
+      },
+      {
         id: 'solar-peak-coat',
         categories: ['new', 'menswear', 'editorial'],
         priceEGP: 6850,
@@ -1501,8 +1599,23 @@
         },
         image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
         colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Brushed Gold Trim', ar: 'ذهبي مصقول' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80' },
+          {
+            name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' },
+            swatch: '#0B0B0C',
+            image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+            images: [
+              { url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } },
+              { url: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80', label: { en: 'Side', ar: 'جنب' } }
+            ]
+          },
+          {
+            name: { en: 'Brushed Gold Trim', ar: 'ذهبي مصقول' },
+            swatch: '#C8A24A',
+            image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80',
+            images: [
+              { url: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', label: { en: 'Front', ar: 'أمام' } }
+            ]
+          },
         ],
         sizes: ['S', 'M', 'L', 'XL'],
         updatedAt: 1700000008
@@ -1529,29 +1642,6 @@
         ],
         sizes: ['S', 'M', 'L', 'XL'],
         updatedAt: 1700000007
-      },
-      {
-        id: 'horus-heavy-tee',
-        categories: ['essentials', 'menswear', 'new'],
-        priceEGP: 1850,
-        tag: { en: 'Essential', ar: 'أساسي' },
-        title: { en: 'Horus Emblem Heavyweight Tee', ar: 'تيشيرت شعار حورس قطن ثقيل' },
-        categoryLabel: { en: 'Essentials • Jersey', ar: 'أساسيات • جيرسي' },
-        description: {
-          en: '280 GSM combed Egyptian cotton jersey with a tonal chest print and metallic gold woven Horus Wear hem tab.',
-          ar: 'قطن مصري ممشط بوزن ٢٨٠ جرام مع طباعة هادئة وعلامة حورس وير الذهبية المنسوجة عند الحافة.',
-        },
-        styling: {
-          en: 'Wear boxy and un-tucked with sand linen cargo pants or layered under an unlined overshirt.',
-          ar: 'يُرتدى بقصة مريحة مع بنطلون كتان رملي أو تحت قميص خارجي غير مبطن.',
-        },
-        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
-        colors: [
-          { name: { en: 'Obsidian Black', ar: 'أسود أوبسيديان' }, swatch: '#0B0B0C', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80' },
-          { name: { en: 'Gold Crest Edition', ar: 'إصدار التاج الذهبي' }, swatch: '#C8A24A', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80' },
-        ],
-        sizes: ['S', 'M', 'L', 'XL'],
-        updatedAt: 1700000006
       },
       {
         id: 'nile-pleated-trouser',
@@ -1683,6 +1773,7 @@
       noteEnabled: false,
       quickViewProductId: null,
       qvSelectedColorIndex: 0,
+      qvSelectedImageIndex: 0,
       qvSelectedSize: null,
     };
 
@@ -2111,7 +2202,12 @@
         const colors = product.colors && product.colors.length
           ? product.colors
           : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, swatch: '#0B0B0C', image: product.image }];
-        const coverImg = colors[0].image || product.image || createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+        const fallbackImg = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+        const primaryGallery = getColorGallery(colors[0], product.image || fallbackImg);
+        const coverImg = primaryGallery[0]?.url || fallbackImg;
+        const secondAngleImg = primaryGallery[1]?.url || '';
+
+        const totalAnglesCount = colors.reduce((acc, c) => acc + getColorGallery(c, product.image || fallbackImg).length, 0);
 
         const swatchesHtml = colors
           .map(
@@ -2132,11 +2228,24 @@
               src="${coverImg}"
               alt="${titleText}"
               loading="lazy"
-              class="editorial-img w-full h-full object-cover object-center cursor-pointer"
+              class="editorial-img editorial-img-primary w-full h-full object-cover object-center cursor-pointer"
             />
+            ${secondAngleImg ? `
+              <img
+                src="${secondAngleImg}"
+                alt="${titleText} - alternate angle"
+                loading="lazy"
+                class="editorial-img editorial-img-hover absolute inset-0 w-full h-full object-cover object-center opacity-0 pointer-events-none"
+              />
+            ` : ''}
             <span class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 bg-obsidian/90 text-goldLight text-[10px] uppercase tracking-editorial">
               ${tagText}
             </span>
+            ${totalAnglesCount > 1 ? `
+              <span class="absolute top-3 right-3 rtl:right-auto rtl:left-3 px-2 py-0.5 bg-paper/90 text-obsidian border border-hairline text-[10px] font-medium">
+                ${totalAnglesCount} ${state.lang === 'ar' ? 'صور' : 'Views'}
+              </span>
+            ` : ''}
             <button
               type="button"
               data-qv-id="${product.id}"
@@ -2162,10 +2271,10 @@
           </div>
         `;
 
-        const imgNode = card.querySelector('.editorial-img');
+        const imgNode = card.querySelector('.editorial-img-primary');
         imgNode.onerror = function () {
           this.onerror = null;
-          this.src = createFallbackEditorialDataUrl(titleText, '#151518', '#C8A24A');
+          this.src = fallbackImg;
         };
         imgNode.addEventListener('click', () => openQuickView(product.id));
         card.querySelector('h3').addEventListener('click', () => openQuickView(product.id));
@@ -2181,6 +2290,7 @@
 
       state.quickViewProductId = productId;
       state.qvSelectedColorIndex = 0;
+      state.qvSelectedImageIndex = 0;
       const sizes = product.sizes && product.sizes.length ? product.sizes : ['M'];
       state.qvSelectedSize = sizes[Math.min(1, sizes.length - 1)] || sizes[0];
 
@@ -2201,15 +2311,72 @@
         ? product.colors
         : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, swatch: '#0B0B0C', image: product.image }];
       const activeColor = colors[state.qvSelectedColorIndex] || colors[0];
-      const activeImg = activeColor.image || product.image || createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+      const fallbackImg = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+      const gallery = getColorGallery(activeColor, product.image || fallbackImg);
+
+      if (state.qvSelectedImageIndex >= gallery.length || state.qvSelectedImageIndex < 0) {
+        state.qvSelectedImageIndex = 0;
+      }
+
+      const activeSlide = gallery[state.qvSelectedImageIndex] || gallery[0];
+      const activeImg = activeSlide?.url || fallbackImg;
+      const angleName = activeSlide?.label?.[state.lang] || activeSlide?.label?.en || '';
 
       const imgEl = document.getElementById('qvImage');
       imgEl.src = activeImg;
-      imgEl.alt = product.title[state.lang] || product.title.en;
+      imgEl.alt = `${product.title[state.lang] || product.title.en} - ${angleName}`;
       imgEl.onerror = function () {
         this.onerror = null;
-        this.src = createFallbackEditorialDataUrl(product.title.en, '#151518', '#C8A24A');
+        this.src = fallbackImg;
       };
+
+      // Update angle counter badge & prev/next buttons
+      const angleBadge = document.getElementById('qvAngleBadge');
+      angleBadge.textContent = `${angleName ? angleName + ' • ' : ''}${state.qvSelectedImageIndex + 1}/${gallery.length}`;
+
+      const prevBtn = document.getElementById('qvPrevAngleBtn');
+      const nextBtn = document.getElementById('qvNextAngleBtn');
+      if (gallery.length > 1) {
+        prevBtn.classList.remove('hidden');
+        prevBtn.classList.add('flex');
+        nextBtn.classList.remove('hidden');
+        nextBtn.classList.add('flex');
+        prevBtn.onclick = () => {
+          state.qvSelectedImageIndex = (state.qvSelectedImageIndex - 1 + gallery.length) % gallery.length;
+          renderQuickView(productId);
+        };
+        nextBtn.onclick = () => {
+          state.qvSelectedImageIndex = (state.qvSelectedImageIndex + 1) % gallery.length;
+          renderQuickView(productId);
+        };
+      } else {
+        prevBtn.classList.add('hidden');
+        prevBtn.classList.remove('flex');
+        nextBtn.classList.add('hidden');
+        nextBtn.classList.remove('flex');
+      }
+
+      // Render angle thumbnails strip
+      const thumbsRow = document.getElementById('qvThumbnailsRow');
+      thumbsRow.innerHTML = '';
+      gallery.forEach((slide, idx) => {
+        const isCurrent = idx === state.qvSelectedImageIndex;
+        const lbl = slide.label?.[state.lang] || slide.label?.en || `${idx + 1}`;
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.className = `shrink-0 flex flex-col items-center gap-1 p-1 border transition-all cursor-pointer ${
+          isCurrent ? 'border-obsidian bg-offwhite ring-1 ring-gold' : 'border-hairline opacity-70 hover:opacity-100'
+        }`;
+        thumbBtn.innerHTML = `
+          <img src="${slide.url}" alt="${lbl}" class="w-12 h-14 object-cover" />
+          <span class="text-[9px] font-medium text-obsidian max-w-[52px] truncate">${lbl}</span>
+        `;
+        thumbBtn.addEventListener('click', () => {
+          state.qvSelectedImageIndex = idx;
+          renderQuickView(productId);
+        });
+        thumbsRow.appendChild(thumbBtn);
+      });
 
       document.getElementById('qvTag').textContent = (product.tag && (product.tag[state.lang] || product.tag.en)) || 'HORUS';
       document.getElementById('qvCategory').textContent = (product.categoryLabel && (product.categoryLabel[state.lang] || product.categoryLabel.en)) || product.categories.join(' • ');
@@ -2225,6 +2392,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         const isSelected = idx === state.qvSelectedColorIndex;
+        const colAngles = getColorGallery(col, product.image || fallbackImg).length;
         btn.className = `flex items-center gap-2 px-3 py-2 border text-xs transition-all cursor-pointer ${
           isSelected
             ? 'border-obsidian bg-obsidian text-goldLight font-medium ring-1 ring-gold'
@@ -2233,9 +2401,11 @@
         btn.innerHTML = `
           <span class="w-3.5 h-3.5 rounded-full border border-gold/60 shrink-0" style="background-color:${col.swatch}"></span>
           <span>${col.name[state.lang] || col.name.en}</span>
+          ${colAngles > 1 ? `<span class="text-[10px] opacity-80">(${colAngles})</span>` : ''}
         `;
         btn.addEventListener('click', () => {
           state.qvSelectedColorIndex = idx;
+          state.qvSelectedImageIndex = 0; // Reset to primary angle of the newly chosen color
           renderQuickView(productId);
         });
         colorContainer.appendChild(btn);
@@ -2360,7 +2530,8 @@
       if (state.bag.length > 0) {
         const firstProd = state.products.find((p) => p.id === state.bag[0].productId);
         const firstCol = firstProd?.colors?.[state.bag[0].colorIndex] || firstProd?.colors?.[0];
-        const src = firstCol?.image || firstProd?.image;
+        const gal = getColorGallery(firstCol, firstProd?.image);
+        const src = gal[0]?.url || firstProd?.image;
         if (src) {
           thumbEl.src = src;
           thumbEl.classList.remove('hidden');
@@ -2405,7 +2576,8 @@
         if (!prod) return;
         const colors = prod.colors && prod.colors.length ? prod.colors : [{ name: { en: 'Obsidian', ar: 'أوبسيديان' }, image: prod.image }];
         const col = colors[item.colorIndex] || colors[0];
-        const thumb = col.image || prod.image || createFallbackEditorialDataUrl(prod.title.en, '#151518', '#C8A24A');
+        const fallbackImg = createFallbackEditorialDataUrl(prod.title.en, '#151518', '#C8A24A');
+        const thumb = getColorGallery(col, prod.image || fallbackImg)[0]?.url || fallbackImg;
         const title = prod.title[state.lang] || prod.title.en;
 
         const row = document.createElement('div');
@@ -2449,37 +2621,88 @@
       });
     }
 
-    function addVariantRow(nameEn = '', nameAr = '', swatch = '#0B0B0C', image = '') {
-      const container = document.getElementById('variantRowsContainer');
-      const row = document.createElement('div');
-      row.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-paper p-2.5 border border-hairline';
+    // Admin Editor: Add an angle image row inside a specific color variant card
+    function addAngleImageRow(anglesListEl, url = '', labelEn = 'Front', labelAr = 'أمام') {
+      const angleRow = document.createElement('div');
+      angleRow.className = 'angle-row grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-offwhite p-2 border border-hairline/80';
 
-      row.innerHTML = `
-        <input type="color" value="${swatch || '#0B0B0C'}" class="var-swatch w-10 h-9 border border-hairline cursor-pointer sm:col-span-1" />
-        <input type="text" value="${nameEn.replace(/"/g, '&quot;')}" placeholder="Color EN" class="var-name-en px-2.5 py-2 text-xs border border-hairline bg-offwhite sm:col-span-2" />
-        <input type="text" value="${nameAr.replace(/"/g, '&quot;')}" placeholder="اللون عربي" class="var-name-ar px-2.5 py-2 text-xs border border-hairline bg-offwhite sm:col-span-2" />
-        <input type="text" value="${image.replace(/"/g, '&quot;')}" placeholder="Image URL or upload" class="var-img-url px-2.5 py-2 text-xs border border-hairline bg-offwhite sm:col-span-4" />
-        <label class="px-2.5 py-2 bg-offwhite border border-hairline hover:border-obsidian text-[11px] text-center cursor-pointer sm:col-span-2">
+      angleRow.innerHTML = `
+        <input type="text" value="${escapeHtml(labelEn)}" placeholder="Angle EN (e.g. Front)" class="ang-label-en px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-2" />
+        <input type="text" value="${escapeHtml(labelAr)}" placeholder="الزاوية (أمام/خلف)" class="ang-label-ar px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-2" />
+        <input type="text" value="${escapeHtml(url)}" placeholder="Image URL or upload" class="ang-img-url px-2 py-1.5 text-[11px] border border-hairline bg-paper sm:col-span-5" />
+        <label class="px-2 py-1.5 bg-paper border border-hairline hover:border-obsidian text-[11px] text-center cursor-pointer sm:col-span-2">
           Upload
-          <input type="file" accept="image/*" class="var-file hidden" />
+          <input type="file" accept="image/*" class="ang-file hidden" />
         </label>
-        <button type="button" class="var-remove px-2 py-2 text-xs text-red-700 hover:bg-red-50 border border-red-200 cursor-pointer sm:col-span-1">✕</button>
+        <button type="button" class="ang-remove px-1.5 py-1.5 text-[11px] text-red-700 hover:bg-red-50 border border-red-200 cursor-pointer sm:col-span-1">✕</button>
       `;
 
-      const fileInput = row.querySelector('.var-file');
-      const urlInput = row.querySelector('.var-img-url');
+      const fileInput = angleRow.querySelector('.ang-file');
+      const urlInput = angleRow.querySelector('.ang-img-url');
       fileInput.addEventListener('change', async () => {
         if (fileInput.files && fileInput.files[0]) {
           urlInput.value = await compressImageFile(fileInput.files[0]);
-          showToast('Image compressed');
+          showToast(state.lang === 'ar' ? 'تم رفع وضغط الصورة' : 'Angle image compressed');
         }
       });
 
-      row.querySelector('.var-remove').addEventListener('click', () => {
-        if (container.children.length > 1) row.remove();
+      angleRow.querySelector('.ang-remove').addEventListener('click', () => {
+        if (anglesListEl.children.length > 1) {
+          angleRow.remove();
+        }
       });
 
-      container.appendChild(row);
+      anglesListEl.appendChild(angleRow);
+    }
+
+    function addVariantRow(nameEn = '', nameAr = '', swatch = '#0B0B0C', imagesList = []) {
+      const container = document.getElementById('variantRowsContainer');
+      const card = document.createElement('div');
+      card.className = 'variant-card bg-paper p-3 border border-hairline space-y-2.5';
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="color" value="${swatch || '#0B0B0C'}" class="var-swatch w-9 h-8 border border-hairline cursor-pointer shrink-0" />
+          <input type="text" value="${escapeHtml(nameEn)}" placeholder="Color EN (e.g. Obsidian Black)" class="var-name-en flex-1 min-w-[120px] px-2.5 py-1.5 text-xs border border-hairline bg-offwhite" />
+          <input type="text" value="${escapeHtml(nameAr)}" placeholder="اسم اللون/الشكل عربي" class="var-name-ar flex-1 min-w-[120px] px-2.5 py-1.5 text-xs border border-hairline bg-offwhite" />
+          <button type="button" class="add-angle-btn px-2.5 py-1.5 bg-obsidian text-goldLight text-[10px] uppercase tracking-wideLabel cursor-pointer">+ زاوية / صورة</button>
+          <button type="button" class="var-remove px-2.5 py-1.5 text-xs text-red-700 hover:bg-red-50 border border-red-200 cursor-pointer">حذف اللون</button>
+        </div>
+        <div class="angles-list space-y-1.5 ps-2 border-s-2 border-gold/60"></div>
+      `;
+
+      const anglesListEl = card.querySelector('.angles-list');
+      const normalizedImages = Array.isArray(imagesList) && imagesList.length
+        ? imagesList
+        : [
+            { url: '', label: { en: 'Front', ar: 'أمام' } },
+            { url: '', label: { en: 'Back', ar: 'خلف' } },
+            { url: '', label: { en: 'Side', ar: 'جنب' } }
+          ];
+
+      normalizedImages.forEach((imgObj, idx) => {
+        if (typeof imgObj === 'string') {
+          addAngleImageRow(anglesListEl, imgObj, `View ${idx + 1}`, `زاوية ${idx + 1}`);
+        } else {
+          addAngleImageRow(
+            anglesListEl,
+            imgObj.url || '',
+            imgObj.label?.en || `View ${idx + 1}`,
+            imgObj.label?.ar || `زاوية ${idx + 1}`
+          );
+        }
+      });
+
+      card.querySelector('.add-angle-btn').addEventListener('click', () => {
+        const nextNum = anglesListEl.children.length + 1;
+        addAngleImageRow(anglesListEl, '', `View ${nextNum}`, `زاوية ${nextNum}`);
+      });
+
+      card.querySelector('.var-remove').addEventListener('click', () => {
+        if (container.children.length > 1) card.remove();
+      });
+
+      container.appendChild(card);
     }
 
     function openProductEditor(productId = null) {
@@ -2494,7 +2717,7 @@
       if (productId) {
         const p = state.products.find((item) => item.id === productId);
         if (!p) return;
-        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'تعديل المنتج' : 'Edit Product';
+        document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'تعديل المنتج وزوايا الصور' : 'Edit Product & Angle Views';
         document.getElementById('editProdId').value = p.id;
         document.getElementById('editTitleEn').value = p.title.en || '';
         document.getElementById('editTitleAr').value = p.title.ar || '';
@@ -2511,14 +2734,22 @@
         });
 
         (p.colors || []).forEach((c) => {
-          addVariantRow(c.name?.en || 'Obsidian', c.name?.ar || 'أوبسيديان', c.swatch || '#0B0B0C', c.image || p.image || '');
+          const gal = getColorGallery(c, p.image || '');
+          addVariantRow(c.name?.en || 'Obsidian', c.name?.ar || 'أوبسيديان', c.swatch || '#0B0B0C', gal);
         });
       } else {
         document.getElementById('productEditorTitle').textContent = state.lang === 'ar' ? 'إضافة منتج جديد' : 'Add Product';
         document.getElementById('editProdId').value = '';
         document.getElementById('deleteProductBtn').classList.add('hidden');
-        addVariantRow('Obsidian Black', 'أسود أوبسيديان', '#0B0B0C', '');
-        addVariantRow('Brushed Gold', 'ذهبي مصقول', '#C8A24A', '');
+        addVariantRow('Obsidian Black', 'أسود أوبسيديان', '#0B0B0C', [
+          { url: '', label: { en: 'Front', ar: 'أمام' } },
+          { url: '', label: { en: 'Back', ar: 'خلف' } },
+          { url: '', label: { en: 'Side', ar: 'جنب' } }
+        ]);
+        addVariantRow('Ivory & Gold', 'أبيض وذهبي', '#DFC078', [
+          { url: '', label: { en: 'Front', ar: 'أمام' } },
+          { url: '', label: { en: 'Back', ar: 'خلف' } }
+        ]);
       }
 
       modal.classList.remove('hidden');
@@ -2897,7 +3128,7 @@
       });
 
       document.getElementById('addProductBtn').addEventListener('click', () => openProductEditor(null));
-      document.getElementById('addVariantRowBtn').addEventListener('click', () => addVariantRow('', '', '#0B0B0C', ''));
+      document.getElementById('addVariantRowBtn').addEventListener('click', () => addVariantRow('', '', '#0B0B0C', []));
       document.getElementById('closeProductEditorBtn').addEventListener('click', closeProductEditor);
       document.getElementById('cancelProductEditorBtn').addEventListener('click', closeProductEditor);
 
@@ -2921,13 +3152,27 @@
         const sizes = document.getElementById('editSizes').value.split(',').map((s) => s.trim()).filter(Boolean);
         const categories = Array.from(document.querySelectorAll('.edit-cat-cb:checked')).map((cb) => cb.value);
 
-        const rows = Array.from(document.querySelectorAll('#variantRowsContainer > div'));
-        const colors = rows.map((r) => {
-          const swatch = r.querySelector('.var-swatch').value || '#0B0B0C';
-          const nEn = r.querySelector('.var-name-en').value.trim() || 'Obsidian';
-          const nAr = r.querySelector('.var-name-ar').value.trim() || 'أوبسيديان';
-          const imgVal = r.querySelector('.var-img-url').value.trim() || createFallbackEditorialDataUrl(`${titleEn} ${nEn}`, swatch, '#C8A24A');
-          return { name: { en: nEn, ar: nAr }, swatch, image: imgVal };
+        const variantCards = Array.from(document.querySelectorAll('#variantRowsContainer > .variant-card'));
+        const colors = variantCards.map((card) => {
+          const swatch = card.querySelector('.var-swatch').value || '#0B0B0C';
+          const nEn = card.querySelector('.var-name-en').value.trim() || 'Obsidian';
+          const nAr = card.querySelector('.var-name-ar').value.trim() || 'أوبسيديان';
+
+          const angleRows = Array.from(card.querySelectorAll('.angles-list > .angle-row'));
+          const images = angleRows.map((arow, idx) => {
+            const aEn = arow.querySelector('.ang-label-en').value.trim() || `View ${idx + 1}`;
+            const aAr = arow.querySelector('.ang-label-ar').value.trim() || `زاوية ${idx + 1}`;
+            const rawUrl = arow.querySelector('.ang-img-url').value.trim();
+            const finalUrl = rawUrl || createFallbackEditorialDataUrl(`${titleEn} (${aEn})`, swatch, '#C8A24A');
+            return { url: finalUrl, label: { en: aEn, ar: aAr } };
+          });
+
+          return {
+            name: { en: nEn, ar: nAr },
+            swatch,
+            image: images[0]?.url || createFallbackEditorialDataUrl(`${titleEn} ${nEn}`, swatch, '#C8A24A'),
+            images
+          };
         });
 
         const payload = {
@@ -2953,7 +3198,7 @@
 
         await setDoc(doc(db, 'products', id), payload).catch(() => {});
         closeProductEditor();
-        showToast(state.lang === 'ar' ? 'تم حفظ المنتج بنجاح' : 'Product saved');
+        showToast(state.lang === 'ar' ? 'تم حفظ المنتج وزوايا الصور' : 'Product & angles saved');
       });
 
       document.getElementById('openOrdersBtn').addEventListener('click', () => {
